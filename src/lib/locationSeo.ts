@@ -85,20 +85,20 @@ export function getNearbyLocationSlugs(slug: string, limit = 4): string[] {
 }
 
 function buildDefaultUniqueIntro(area: ServiceArea): string {
-  return `Southern Container Solutions delivers shipping container offices and portable storage containers to ${area.city}, ${area.state} jobsites. Offices are finished, ground-level steel workspaces; storage units are Corten steel Conex boxes when you need secure laydown without an office build.`;
+  return `Southern Container Solutions delivers finished shipping container offices to ${area.city}, ${area.state} jobsites. Each unit is a ground-level, climate-controlled steel workspace built for commercial construction and industrial field operations—not a bare shipping box.`;
 }
 
 const FAR_FROM_COVINGTON_RENTAL_STATES = new Set(["TX", "MS", "AL", "FL"]);
 
 export function buildFarShopRentalsParagraph(city: string, state: string): string {
-  return `Browse shipping container offices for sale on our shop page. For secure laydown, request storage container pricing on our raw inventory page. Long-term container office rentals are available through our partner Big Rentals with transportation quoted by distance from our Covington yard—call (985) 251-2316 for a delivery quote to ${city}, ${state}.`;
+  return `Browse shipping container offices for sale on our shop page. Long-term container office rentals are available through our partner Big Rentals with transportation quoted by distance from our Covington yard—call (985) 251-2316 for a delivery quote to ${city}, ${state}.`;
 }
 
 function buildDefaultShopRentalsParagraph(area: ServiceArea): string {
   if (FAR_FROM_COVINGTON_RENTAL_STATES.has(area.state)) {
     return buildFarShopRentalsParagraph(area.city, area.state);
   }
-  return `Ready to buy? Browse published pricing on shipping container offices in our shop. Need secure storage without a full office build? Request a quote for storage containers and Conex boxes on our raw inventory page. For longer schedules, explore container office rentals on our rentals page or call (985) 251-2316.`;
+  return `Ready to buy? Browse published pricing on shipping container offices in our shop. For longer schedules, explore container office rentals on our rentals page or call (985) 251-2316.`;
 }
 
 export function enhanceServiceAreaForLocationPage(area: ServiceArea): ServiceArea {

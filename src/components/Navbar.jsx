@@ -10,7 +10,6 @@ export default function Navbar() {
 
   const primaryLinks = [
     { path: '/shop', label: 'Shop Products' },
-    { path: '/raw', label: 'Raw Containers' },
     { path: '/rentals', label: 'Rentals' },
     { path: '/custom-builds', label: 'Custom Builds' },
     { path: '/locations', label: 'Service Areas' },

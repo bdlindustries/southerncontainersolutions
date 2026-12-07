@@ -99,10 +99,10 @@ export default function SitePrepArticle() {
               <Truck className="w-8 h-8 text-slate-950"/>
             </div>
             <h3 className="text-2xl font-black text-white mb-4">Need a Container Dropped on Your Site?</h3>
-            <p className="text-slate-400 mb-8">Whether you need raw storage or a temporary commercial rental, we handle the logistics from our yard to your pad.</p>
+            <p className="text-slate-400 mb-8">Whether you need a finished container office or a temporary commercial rental, we handle the logistics from our yard to your pad.</p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <Link className="bg-amber-500 hover:bg-amber-400 text-slate-950 px-8 py-4 rounded font-black transition-colors" href="/raw">
-                Shop Raw Storage
+              <Link className="bg-amber-500 hover:bg-amber-400 text-slate-950 px-8 py-4 rounded font-black transition-colors" href="/shop">
+                Shop Container Offices
               </Link>
               <Link className="bg-slate-800 hover:bg-slate-700 text-white px-8 py-4 rounded font-bold transition-colors" href="/rentals">
                 View Commercial Rentals

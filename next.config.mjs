@@ -49,6 +49,16 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/raw',
+        destination: '/shop',
+        permanent: true,
+      },
+      {
+        source: '/raw/:path*',
+        destination: '/shop',
+        permanent: true,
+      },
+      {
         source: '/container-conversion-cost',
         destination: '/shop',
         permanent: true,

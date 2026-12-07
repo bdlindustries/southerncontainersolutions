@@ -190,12 +190,8 @@ export default function ServiceAreaLanding({ area }) {
               {area.localShopRentalsParagraph}{" "}
               <Link href="/shop" className="font-bold text-amber-700 hover:text-amber-800 underline">
                 Shop offices
-              </Link>
-              ,{" "}
-              <Link href="/raw" className="font-bold text-amber-700 hover:text-amber-800 underline">
-                raw storage containers
-              </Link>
-              , and{" "}
+              </Link>{" "}
+              and{" "}
               <Link href="/rentals" className="font-bold text-amber-700 hover:text-amber-800 underline">
                 rentals
               </Link>
@@ -208,7 +204,7 @@ export default function ServiceAreaLanding({ area }) {
           <section className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 md:p-10">
             <h2 className="text-2xl font-black text-slate-950 mb-4">Nearby Service Areas</h2>
             <p className="text-slate-600 mb-4">
-              We also deliver shipping container offices and storage containers to communities
+              We also deliver finished shipping container offices to communities
               around {area.city}:
             </p>
             <ul className="flex flex-wrap gap-3">

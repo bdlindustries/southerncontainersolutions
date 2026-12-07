@@ -5,7 +5,6 @@
 export const SITEMAP_LAST_MOD: Record<string, string> = {
   "/": "2026-01-15",
   "/shop": "2026-09-29",
-  "/raw": "2026-09-29",
   "/rentals": "2026-09-29",
   "/custom-builds": "2026-01-15",
   "/delivery": "2026-01-15",

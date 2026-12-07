@@ -70,18 +70,13 @@ export default async function HomePage() {
               Shipping Container Offices for Sale and Rent
             </h2>
             <p className="text-lg text-slate-600 leading-relaxed font-medium">
-              Buy finished container offices with published pricing, source Conex boxes for secure laydown, or rent a ground-level office for shorter Gulf South projects. We build in Covington, Louisiana and deliver across Louisiana, Texas, Mississippi, and Alabama.
+              Buy finished container offices with published pricing, or rent a ground-level office for shorter Gulf South projects. We build in Covington, Louisiana and deliver across Louisiana, Texas, Mississippi, and Alabama.
             </p>
           </div>
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
             <li>
               <Link href="/shop" className="block rounded-xl border border-slate-200 bg-slate-50 px-5 py-4 font-bold text-slate-900 hover:border-amber-400 hover:text-amber-700 transition-colors">
                 Shipping container offices for sale
-              </Link>
-            </li>
-            <li>
-              <Link href="/raw" className="block rounded-xl border border-slate-200 bg-slate-50 px-5 py-4 font-bold text-slate-900 hover:border-amber-400 hover:text-amber-700 transition-colors">
-                Storage containers and Conex boxes for sale
               </Link>
             </li>
             <li>
@@ -177,25 +172,12 @@ export default async function HomePage() {
           <div className="text-center mb-16 max-w-3xl mx-auto">
             <h2 className="text-4xl font-black text-slate-950 mb-6">Container Solutions for Every Build</h2>
             <p className="text-xl text-slate-600 font-medium leading-relaxed">
-              Whether you need raw storage, a temporary rental, or a custom engineered mobile workspace, we have the inventory and expertise to execute.
+              Whether you need a purchased office, a temporary rental, or a custom engineered mobile workspace, we have the inventory and expertise to execute.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-8 hover:shadow-xl transition-all group">
-              <div className="w-14 h-14 bg-slate-950 rounded-xl flex items-center justify-center mb-6 group-hover:-translate-y-1 transition-transform">
-                <span className="text-amber-500 font-black text-xl">RAW</span>
-              </div>
-              <h3 className="text-2xl font-black text-slate-950 mb-4">Raw Containers</h3>
-              <p className="text-slate-600 mb-8 leading-relaxed font-medium">
-                One trip and wind/water tight shipping containers perfect for agricultural storage, construction materials, or your own DIY build.
-              </p>
-              <Link href="/raw" className="inline-flex items-center text-slate-950 font-black group-hover:text-amber-600 transition-colors">
-                View Raw Inventory <ChevronRight className="w-5 h-5 ml-1" />
-              </Link>
-            </div>
-
-            <div className="bg-slate-950 border border-slate-800 rounded-2xl p-8 hover:shadow-xl transition-all shadow-lg group transform md:-translate-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <div className="bg-slate-950 border border-slate-800 rounded-2xl p-8 hover:shadow-xl transition-all shadow-lg group">
               <div className="w-14 h-14 bg-amber-500 rounded-xl flex items-center justify-center mb-6 group-hover:-translate-y-1 transition-transform">
                 <span className="text-slate-950 font-black text-xl">RNT</span>
               </div>

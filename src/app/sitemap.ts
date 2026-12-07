@@ -11,7 +11,6 @@ import {
 const CORE_PATHS = [
   "/",
   "/shop",
-  "/raw",
   "/rentals",
   "/custom-builds",
   "/delivery",
@@ -68,9 +67,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const freq =
         path === "/shop"
           ? "daily"
-          : path === "/raw"
-            ? "daily"
-            : path === "/" || path === "/custom-builds"
+          : path === "/" || path === "/custom-builds"
               ? "weekly"
               : path === "/delivery" || path === "/about"
                 ? "monthly"
