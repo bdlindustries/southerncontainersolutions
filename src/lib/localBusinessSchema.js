@@ -25,6 +25,7 @@ export function getLocalBusinessSchema() {
     "@id": organizationId,
     name: "Southern Container Solutions",
     url: BASE_URL,
+    sameAs: ["https://share.google/sEop9zpJxn5RcYcgU"],
     logo: `${BASE_URL}/favicon.svg`,
     image: `${BASE_URL}/favicon.svg`,
     telephone: "+1-985-251-2316",

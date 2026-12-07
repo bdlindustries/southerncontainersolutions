@@ -6,10 +6,6 @@ export default function Footer() {
 
   // TODO: Replace placeholder business hours with your published hours.
   const businessHours = "Mon–Fri, 8:00 AM – 5:00 PM CT";
-  // TODO: Add your Facebook page URL.
-  const facebookUrl = "https://www.facebook.com/";
-  // TODO: Add your LinkedIn company URL.
-  const linkedInUrl = "https://www.linkedin.com/";
 
   return (
     <footer className="bg-slate-950 text-slate-400 border-t border-slate-900">
@@ -31,24 +27,16 @@ export default function Footer() {
               <span className="font-medium text-slate-300">{businessHours}</span>
             </div>
           </div>
-          <div className="flex gap-4">
+          <div>
             <a
-              href={facebookUrl}
+              href="https://share.google/sEop9zpJxn5RcYcgU"
               className="inline-flex items-center gap-2 text-sm font-bold text-slate-400 hover:text-amber-500 transition-colors"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Southern Container Solutions on Google"
             >
               <ExternalLink className="w-4 h-4" aria-hidden />
-              Facebook
-            </a>
-            <a
-              href={linkedInUrl}
-              className="inline-flex items-center gap-2 text-sm font-bold text-slate-400 hover:text-amber-500 transition-colors"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <ExternalLink className="w-4 h-4" aria-hidden />
-              LinkedIn
+              Find us on Google
             </a>
           </div>
         </div>
