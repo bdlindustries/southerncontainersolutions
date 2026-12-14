@@ -9,6 +9,7 @@ import {
   HOME_META_DESCRIPTION,
 } from "@/lib/containerOfficesMetadata";
 import { getMinOfficePrice } from "@/lib/officeProducts";
+import ScsImage, { SCS_IMAGE_SIZES_CARD } from "@/components/ScsImage";
 
 export const dynamic = 'force-dynamic';
 
@@ -64,10 +65,13 @@ export default async function HomePage() {
         </div>
 
         <div className="relative w-full lg:w-[50%] xl:w-[48%] min-h-[260px] sm:min-h-[340px] lg:min-h-[85vh] order-1 lg:order-2 shrink-0 bg-slate-800">
-          <img
+          <ScsImage
             src="/hero-office-storage-combo.png"
             alt="40 foot container office and storage unit on a job site"
-            className="absolute inset-0 h-full w-full object-cover object-center"
+            fill
+            sizes="100vw"
+            priority
+            className="object-cover object-center"
           />
           <div
             className="absolute inset-0 bg-gradient-to-b from-slate-950/50 via-transparent to-slate-950 lg:bg-gradient-to-l lg:from-slate-950 lg:via-slate-950/25 lg:to-transparent"
@@ -155,11 +159,12 @@ export default async function HomePage() {
               <div key={product.id} className="bg-white rounded-2xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all group">
                 <div className="h-72 overflow-hidden relative bg-slate-100">
                   {imgUrl ? (
-                    <img
+                    <ScsImage
                       src={imgUrl}
                       alt={product.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                      referrerPolicy="no-referrer"
+                      fill
+                      sizes={SCS_IMAGE_SIZES_CARD}
+                      className="object-cover group-hover:scale-105 transition-transform duration-700"
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center bg-slate-200">

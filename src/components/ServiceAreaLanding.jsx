@@ -204,6 +204,17 @@ export default function ServiceAreaLanding({ area }) {
               </Link>
               .
             </p>
+            {normalizeLocationSlug(area.slug) === "alexandria-la" ? (
+              <p className="mt-4 text-slate-800 text-lg leading-relaxed">
+                <Link
+                  href="/climate-controlled-storage-containers"
+                  className="font-bold text-amber-700 hover:text-amber-800 underline"
+                >
+                  Climate-controlled storage containers for sale
+                </Link>{" "}
+                for central Louisiana jobsites and warehouse staging.
+              </p>
+            ) : null}
           </section>
         )}
 

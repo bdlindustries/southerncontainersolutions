@@ -6,39 +6,47 @@ import { getLiveInventory, getProductBySlug } from "@/lib/firebase";
 import { getYoutubeEmbedUrl } from "@/lib/youtube";
 import ProductPurchaseActions from "@/components/ProductPurchaseActions";
 import ProductImageGallery from "@/components/ProductImageGallery";
-import { buildShopProductJsonLd, productOpenGraphImages } from "@/lib/shopProductJsonLd";
+import { buildShopProductJsonLdGraph, productOpenGraphImages } from "@/lib/shopProductJsonLd";
 import { pageOpenGraph } from "@/lib/pageOpenGraph";
 import { LEGACY_SHOP_SLUG_BY_DOC_ID } from "@/lib/productSlugFixes";
 import { isOfficeCatalogProduct } from "@/lib/officeProducts";
+import {
+  buildProductCanonicalPath,
+  buildProductPageDescription,
+  buildProductPageTitle,
+} from "@/lib/productPageMetadata";
+import {
+  formatProductHeightLabel,
+  resolveProductHeight,
+} from "@/lib/productHeight";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const product = await getProductBySlug(slug);
   if (!product) return { title: 'Product Not Found' };
   
-  const path = `/shop/${getProductPathSlug(product)}`;
+  const path = buildProductCanonicalPath(product);
   const ogImages = productOpenGraphImages(product);
-  const pageTitle = `${product.title} | Southern Container Solutions`;
+  const pageTitle = buildProductPageTitle(product);
+  const description = buildProductPageDescription(product);
 
   return {
     title: pageTitle,
-    description: product.description,
+    description,
     alternates: {
       canonical: path,
     },
     openGraph: pageOpenGraph(path, {
       title: pageTitle,
-      description: product.description,
+      description,
       ...(ogImages ? { images: ogImages } : {}),
     }),
-    ...(ogImages
-      ? {
-          twitter: {
-            card: "summary_large_image",
-            images: ogImages.map((img) => img.url),
-          },
-        }
-      : {}),
+    twitter: {
+      card: ogImages ? "summary_large_image" : "summary",
+      title: pageTitle,
+      description,
+      ...(ogImages ? { images: ogImages.map((img) => img.url) } : {}),
+    },
   };
 }
 
@@ -66,7 +74,8 @@ export default async function ProductDetailPage({ params }) {
 
   const images = listingImageUrls(product);
   const youtubeEmbedUrl = getYoutubeEmbedUrl(product.youtubeUrl || product.videoUrl);
-  const productJsonLd = buildShopProductJsonLd(product);
+  const productJsonLd = buildShopProductJsonLdGraph(product);
+  const heightLabel = formatProductHeightLabel(resolveProductHeight(product));
 
   return (
     <div className="min-h-screen bg-slate-50 py-10 md:py-14">
@@ -135,6 +144,15 @@ export default async function ProductDetailPage({ params }) {
                 </p>
               ) : null}
 
+              {heightLabel ? (
+                <p className="mb-6 text-sm font-medium text-slate-700">
+                  <span className="font-black text-slate-950 uppercase tracking-wide text-xs">
+                    Height:{" "}
+                  </span>
+                  {heightLabel}
+                </p>
+              ) : null}
+
               <h2 className="text-sm font-black text-slate-950 uppercase tracking-widest border-b border-slate-200 pb-2 mb-4">
                 Standard features
               </h2>
@@ -148,6 +166,9 @@ export default async function ProductDetailPage({ params }) {
               </ul>
 
               <div className="mt-auto pt-6 border-t border-slate-100">
+                <p className="text-sm text-slate-600 mb-4 leading-relaxed">
+                  See this unit in person by appointment only. Call (985) 251-2316.
+                </p>
                 <ProductPurchaseActions
                   product={{
                     id: product.id,

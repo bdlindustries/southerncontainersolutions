@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Zap, ChevronRight, Phone } from "lucide-react";
+import ScsImage, { SCS_IMAGE_SIZES_CARD } from "@/components/ScsImage";
 import { getProductPathSlug, listingImageUrls } from "@/lib/data";
 import { getLiveInventory } from "@/lib/firebase";
 import { buildContainerOfficesMetadata } from "@/lib/containerOfficesMetadata";
@@ -104,13 +105,15 @@ export default async function ContainerOfficesPage() {
                       {product.availability}
                     </div>
                     {imgUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={imgUrl}
-                        alt={product.title}
-                        className="w-full h-64 lg:h-full min-h-[16rem] object-cover rounded-xl"
-                        referrerPolicy="no-referrer"
-                      />
+                      <div className="relative w-full h-64 lg:h-full min-h-[16rem] rounded-xl overflow-hidden">
+                        <ScsImage
+                          src={imgUrl}
+                          alt={product.title}
+                          fill
+                          sizes={SCS_IMAGE_SIZES_CARD}
+                          className="object-cover"
+                        />
+                      </div>
                     ) : (
                       <div className="w-full h-64 lg:min-h-[16rem] bg-slate-200 rounded-xl flex items-center justify-center text-slate-500 font-bold">
                         Photo coming soon
@@ -144,7 +147,7 @@ export default async function ContainerOfficesPage() {
               href={CLIMATE_STORAGE_LINK_TARGET}
               className="font-bold text-amber-700 underline hover:text-amber-800"
             >
-              Browse storage models on our shop page
+              climate-controlled storage containers
             </Link>
             .
           </p>

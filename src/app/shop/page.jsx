@@ -4,6 +4,8 @@ import { listingImageUrls, getProductPathSlug } from "@/lib/data";
 import { getLiveInventory } from "@/lib/firebase";
 import { pageOpenGraph } from "@/lib/pageOpenGraph";
 import { SHOP_BUYER_GUIDE_PARAGRAPHS } from "@/lib/shopPageContent";
+import { buildShopPageJsonLdGraph } from "@/lib/shopPageJsonLd";
+import ScsImage, { SCS_IMAGE_SIZES_CARD } from "@/components/ScsImage";
 
 const SHOP_TITLE = "Container Office & Climate Storage Prices | In-Stock Units";
 const SHOP_DESCRIPTION =
@@ -45,10 +47,24 @@ export default async function ShopPage() {
             <Link href="/container-offices" className="text-amber-400 font-bold underline hover:text-amber-300">
               See our guide to shipping container offices
             </Link>
+            . Need insulated storage?{" "}
+            <Link
+              href="/climate-controlled-storage-containers"
+              className="text-amber-400 font-bold underline hover:text-amber-300"
+            >
+              See climate-controlled storage containers
+            </Link>
             .
           </p>
         </div>
       </header>
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(buildShopPageJsonLdGraph(inventory)),
+        }}
+      />
 
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-16 md:py-20">
         {/* B2B specs */}
@@ -107,12 +123,15 @@ export default async function ShopPage() {
                       <Zap className="w-3 h-3 text-amber-400 mr-1.5 shrink-0" /> {product.availability}
                     </div>
                     {imgUrl ? (
-                      <img
-                        src={imgUrl}
-                        alt={product.title}
-                        className="w-full h-64 lg:h-full object-cover rounded-xl"
-                        referrerPolicy="no-referrer"
-                      />
+                      <div className="relative w-full h-64 lg:h-full min-h-[16rem] rounded-xl overflow-hidden">
+                        <ScsImage
+                          src={imgUrl}
+                          alt={product.title}
+                          fill
+                          sizes={SCS_IMAGE_SIZES_CARD}
+                          className="object-cover"
+                        />
+                      </div>
                     ) : (
                       <div className="w-full h-64 lg:h-full flex items-center justify-center bg-slate-200 rounded-xl">
                         <PackageOpen className="w-12 h-12 text-slate-400" />

@@ -50,6 +50,14 @@ export default function Footer() {
               </Link>
             </li>
             <li>
+              <Link
+                href="/climate-controlled-storage-containers"
+                className="hover:text-amber-500 transition-colors"
+              >
+                Climate Storage
+              </Link>
+            </li>
+            <li>
               <Link href="/shop" className="hover:text-amber-500 transition-colors">
                 Shop Products
               </Link>

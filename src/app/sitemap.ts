@@ -11,6 +11,7 @@ import {
 const CORE_PATHS = [
   "/",
   "/container-offices",
+  "/climate-controlled-storage-containers",
   "/shop",
   "/rentals",
   "/custom-builds",
@@ -66,7 +67,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...CORE_PATHS.map((path) => {
       const freq =
-        path === "/shop" || path === "/container-offices"
+        path === "/shop" ||
+          path === "/container-offices" ||
+          path === "/climate-controlled-storage-containers"
           ? "daily"
           : path === "/" || path === "/custom-builds"
               ? "weekly"
@@ -76,6 +79,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const priority =
         path === "/shop" ||
         path === "/container-offices" ||
+        path === "/climate-controlled-storage-containers" ||
         path === "/custom-builds"
           ? 1.0
           : path === "/"

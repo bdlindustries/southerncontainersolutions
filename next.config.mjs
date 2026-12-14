@@ -3,6 +3,20 @@ import { LEGACY_SHOP_REDIRECTS } from "./src/lib/productSlugFixes.ts";
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  images: {
+    formats: ["image/avif", "image/webp"],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "firebasestorage.googleapis.com",
+        pathname: "/v0/b/southern-container-solutions.firebasestorage.app/**",
+      },
+      {
+        protocol: "https",
+        hostname: "storage.googleapis.com",
+      },
+    ],
+  },
   async redirects() {
   const rootCityRedirects = ROOT_CITY_REDIRECTS.map(({ source, destination }) => ({
     source,

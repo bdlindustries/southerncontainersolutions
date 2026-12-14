@@ -2,6 +2,11 @@
 
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, PackageOpen } from "lucide-react";
+import ScsImage, {
+  SCS_IMAGE_SIZES_GALLERY_MAIN,
+  SCS_IMAGE_SIZES_THUMB,
+  canOptimizeImageSrc,
+} from "@/components/ScsImage";
 
 export default function ProductImageGallery({ images = [], title = "Product", galleryNote = "" }) {
   const urls = images.filter(Boolean);
@@ -17,6 +22,7 @@ export default function ProductImageGallery({ images = [], title = "Product", ga
 
   const safeIndex = Math.min(activeIndex, urls.length - 1);
   const hasMultiple = urls.length > 1;
+  const mainSrc = urls[safeIndex];
 
   const goTo = (index) => {
     if (index < 0) setActiveIndex(urls.length - 1);
@@ -24,15 +30,35 @@ export default function ProductImageGallery({ images = [], title = "Product", ga
     else setActiveIndex(index);
   };
 
+  const MainImage = () => {
+    if (canOptimizeImageSrc(mainSrc)) {
+      return (
+        <div className="relative w-full aspect-[4/3]">
+          <ScsImage
+            src={mainSrc}
+            alt={`${title}, photo ${safeIndex + 1} of ${urls.length}`}
+            fill
+            sizes={SCS_IMAGE_SIZES_GALLERY_MAIN}
+            priority={safeIndex === 0}
+            className="object-cover rounded-xl border border-slate-200"
+          />
+        </div>
+      );
+    }
+    return (
+      <img
+        src={mainSrc}
+        alt={`${title}, photo ${safeIndex + 1} of ${urls.length}`}
+        className="w-full h-auto rounded-xl border border-slate-200"
+        referrerPolicy="no-referrer"
+      />
+    );
+  };
+
   return (
     <div className="space-y-3">
       <div className="relative">
-        <img
-          src={urls[safeIndex]}
-          alt={`${title}, photo ${safeIndex + 1} of ${urls.length}`}
-          className="w-full h-auto rounded-xl border border-slate-200"
-          referrerPolicy="no-referrer"
-        />
+        <MainImage />
 
         {hasMultiple && (
           <>
@@ -72,7 +98,7 @@ export default function ProductImageGallery({ images = [], title = "Product", ga
               key={`${src}-${idx}`}
               type="button"
               onClick={() => setActiveIndex(idx)}
-              className={`shrink-0 w-16 h-16 md:w-20 md:h-20 rounded-lg overflow-hidden border-2 transition-all ${
+              className={`relative shrink-0 w-[120px] h-[120px] rounded-lg overflow-hidden border-2 transition-all ${
                 idx === safeIndex
                   ? "border-amber-500 ring-2 ring-amber-500/30"
                   : "border-slate-200 opacity-70 hover:opacity-100 hover:border-slate-400"
@@ -80,12 +106,23 @@ export default function ProductImageGallery({ images = [], title = "Product", ga
               aria-label={`View photo ${idx + 1}`}
               aria-current={idx === safeIndex ? "true" : undefined}
             >
-              <img
-                src={src}
-                alt={`${title} thumbnail ${idx + 1}`}
-                className="w-full h-full object-cover"
-                referrerPolicy="no-referrer"
-              />
+              {canOptimizeImageSrc(src) ? (
+                <ScsImage
+                  src={src}
+                  alt={`${title} thumbnail ${idx + 1}`}
+                  width={120}
+                  height={120}
+                  sizes={SCS_IMAGE_SIZES_THUMB}
+                  className="object-cover w-full h-full"
+                />
+              ) : (
+                <img
+                  src={src}
+                  alt={`${title} thumbnail ${idx + 1}`}
+                  className="w-full h-full object-cover"
+                  referrerPolicy="no-referrer"
+                />
+              )}
             </button>
           ))}
         </div>

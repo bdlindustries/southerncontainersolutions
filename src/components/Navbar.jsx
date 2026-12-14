@@ -10,6 +10,7 @@ export default function Navbar() {
 
   const primaryLinks = [
     { path: '/container-offices', label: 'Container Offices' },
+    { path: '/climate-controlled-storage-containers', label: 'Climate Storage' },
     { path: '/shop', label: 'Shop Products' },
     { path: '/rentals', label: 'Rentals' },
     { path: '/custom-builds', label: 'Custom Builds' },

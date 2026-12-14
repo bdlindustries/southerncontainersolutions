@@ -20,7 +20,7 @@ const CLIMATE_20_FEATURES = [
 ];
 
 const CLIMATE_20_GALLERY_NOTE =
-  "Photos shown may be from a representative build. Your 20' climate controlled storage container matches the specifications listed on this page.";
+  "Pictured is the 40' unit; the 20' is half the length and standard height.";
 
 export function enrichClimateStorageListing<T extends { id?: string; slug?: string }>(item: T): T {
   if (!item?.id) return item;

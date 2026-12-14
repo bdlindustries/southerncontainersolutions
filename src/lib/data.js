@@ -33,6 +33,7 @@ export const SEED_INVENTORY = [
     customizationBlurb:
       "Interested in bathrooms, additional windows, layout changes, or other upgrades? Visit our Custom Builds page to learn more.",
     availability: "In Stock, Ready to Ship",
+    height: "standard",
     images: [],
     order: 0,
   },
@@ -70,6 +71,7 @@ export const SEED_INVENTORY = [
     customizationBlurb:
       "Interested in bathrooms, additional windows, layout changes, or other upgrades? Visit our Custom Builds page to learn more.",
     availability: "2 In Stock, Ready to Ship",
+    height: "high cube",
     images: [],
     order: 1,
   },
@@ -109,9 +111,55 @@ export const SEED_INVENTORY = [
     customizationBlurb:
       "Interested in bathrooms, additional windows, layout changes, or other upgrades? Visit our Custom Builds page to learn more.",
     availability: "Build to Order, 3 Week Lead Time",
+    height: "high cube",
     images: [],
     order: 2,
-  }
+  },
+  {
+    id: "scs-20-climate-storage",
+    slug: "scs-20-climate-storage",
+    title: "20' Climate Controlled Storage Container",
+    price: 11900,
+    priceStr: "$11,900",
+    description:
+      "Insulated, climate-controlled 20 foot storage container for inventory, tools, and records that need stable humidity control.",
+    availability: "In Stock, Ready to Ship",
+    height: "standard",
+    imageGalleryNote:
+      "Pictured is the 40' unit; the 20' is half the length and standard height.",
+    features: [
+      '2" closed-cell spray foam insulation',
+      "12,000 BTU LG mini split (AC & heat)",
+      "Jobsite breaker panel",
+      "1 interior outlet",
+      "1 exterior GFCI outlet",
+      "1 interior LED light",
+      "Operational cargo doors",
+    ],
+    images: [],
+    order: 3,
+  },
+  {
+    id: "scs-40-climate-storage",
+    slug: "scs-40-climate-storage",
+    title: "40' Climate Controlled Storage Container",
+    price: 15900,
+    priceStr: "$15,900",
+    description:
+      "High cube climate-controlled storage container with spray foam insulation and LG mini-split conditioning for Gulf South jobsites.",
+    availability: "In Stock, Ready to Ship",
+    height: "high cube",
+    features: [
+      '2" closed-cell spray foam throughout',
+      "12,000 BTU LG mini-split with dedicated surge protection",
+      "Electrical panel with 8 breakers (4 open)",
+      "1 interior outlet",
+      "1 interior LED overhead light",
+      "Operational cargo doors",
+    ],
+    images: [],
+    order: 4,
+  },
 ];
 
 const SEED_BY_ID = new Map(SEED_INVENTORY.map((row) => [row.id, row]));
@@ -132,6 +180,8 @@ export function enrichInventoryFromSeed(item) {
     customizationBlurb: item.customizationBlurb || seed.customizationBlurb,
     stripeLink: item.stripeLink || seed.stripeLink,
     priceStr: item.priceStr || seed.priceStr,
+    height: item.height || seed.height,
+    imageGalleryNote: item.imageGalleryNote || seed.imageGalleryNote,
   };
 }
 
