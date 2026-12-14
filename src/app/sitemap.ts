@@ -6,6 +6,7 @@ import {
   getStateHubSlugs,
   normalizeLocationSlug,
 } from "@/lib/locationSlugs";
+import { PROJECT_SLUGS } from "@/lib/projectsCatalog";
 import { RESOURCE_ARTICLE_SLUGS, absoluteUrl } from "@/lib/siteUrl";
 import {
   lastModForPath,
@@ -28,6 +29,7 @@ const CORE_PATHS = [
   "/about",
   "/resources",
   "/locations",
+  "/projects",
 ] as const;
 
 function entry(
@@ -50,6 +52,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const productEntries: MetadataRoute.Sitemap = inventory.map((product) =>
     entry(`/shop/${getProductPathSlug(product)}`, 0.9, "daily", productBuildTime)
+  );
+
+  const projectEntries: MetadataRoute.Sitemap = PROJECT_SLUGS.map((slug) =>
+    entry(
+      `/projects/${slug}`,
+      0.75,
+      "monthly",
+      new Date(`${LOCATION_HUB_LAST_MOD}T00:00:00.000Z`),
+    ),
   );
 
   const hubEntries: MetadataRoute.Sitemap = getStateHubSlugs().map((hub) =>
@@ -102,6 +113,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }),
     ...productEntries,
     ...hubEntries,
+    ...projectEntries,
     ...locationEntries,
     ...resourceEntries,
   ];

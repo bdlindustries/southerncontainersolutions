@@ -22,6 +22,7 @@ export default function Navbar() {
     { path: '/delivery', label: 'Delivery' },
     { path: '/faq', label: 'FAQ' },
     { path: '/gallery', label: 'Gallery' },
+    { path: '/projects', label: 'Projects' },
     { path: '/about', label: 'About' },
     { path: '/resources', label: 'Resources' },
   ];

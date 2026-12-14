@@ -14,6 +14,7 @@ import {
 import { CONTAINER_OFFICES_LOCATION_LINKS } from "@/lib/containerOfficesLocationLinks";
 import { officeProductsForPage } from "@/lib/officeProducts";
 import { CLIMATE_STORAGE_LINK_TARGET } from "@/lib/containerOfficesNotes";
+import RecentProjectsStrip from "@/components/RecentProjectsStrip";
 
 const PHONE_DISPLAY = "(985) 251-2316";
 const PHONE_TEL = "tel:+19852512316";
@@ -280,6 +281,8 @@ export default async function ContainerOfficesPage() {
             <li>Check with your local parish or city about permits before delivery.</li>
           </ul>
         </section>
+
+        <RecentProjectsStrip />
 
         <section>
           <h2 className="text-3xl font-black text-slate-950 mb-4">Need Something Custom?</h2>

@@ -7,6 +7,7 @@ import { getNearbyLocationSlugs } from "@/lib/locationSeo";
 import { normalizeLocationSlug, resolveLocationArea } from "@/lib/locationSlugs";
 import { tier3RedirectDestination } from "@/lib/tier3LocationConsolidation";
 import { STATE_HUB_RENTAL_LINE } from "@/lib/stateHubConfig";
+import LocationProjectLinks from "@/components/LocationProjectLinks";
 
 const FAR_RENTAL_STATES = new Set(["TX", "MS", "AL", "FL"]);
 
@@ -131,19 +132,9 @@ export default function ServiceAreaLanding({ area, officeSummary }) {
           <p className="text-slate-900 font-bold text-lg leading-relaxed">
             Primary {area.city} Delivery Routes: {area.localHighways}
           </p>
-          {slug === "lake-charles-la" ? (
-            <p className="text-slate-700 text-lg leading-relaxed">
-              See photos from our{" "}
-              <Link
-                href="/locations/cameron-la"
-                className="font-bold text-amber-700 underline hover:text-amber-800"
-              >
-                Cameron Parish delivery
-              </Link>{" "}
-              for southwest Louisiana LNG and industrial work.
-            </p>
-          ) : null}
         </section>
+
+        <LocationProjectLinks slug={area.slug} />
 
         <section className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 md:p-10">
           <h2 className="text-2xl font-black text-slate-950 mb-6">{climateHeading}</h2>
