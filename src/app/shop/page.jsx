@@ -43,7 +43,11 @@ export default async function ShopPage() {
             Container Office &amp; Climate Storage Inventory
           </h1>
           <p className="text-xl text-slate-300 font-medium max-w-3xl leading-relaxed">
-            Published prices on every in-stock unit: finished offices, our office/storage combo, and climate-controlled storage containers. Comparing sizes and features?{" "}
+            Published prices on every in-stock unit: finished offices, our office/storage combo, and climate-controlled storage containers.{" "}
+            <Link href="/resources/container-office-cost" className="text-amber-400 font-bold underline hover:text-amber-300">
+              Container office cost guide
+            </Link>{" "}
+            explains what is in the price plus freight and site prep. Comparing sizes?{" "}
             <Link href="/container-offices" className="text-amber-400 font-bold underline hover:text-amber-300">
               See our guide to shipping container offices
             </Link>

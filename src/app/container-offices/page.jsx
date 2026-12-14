@@ -184,6 +184,15 @@ export default async function ContainerOfficesPage() {
 
         <section>
           <h2 className="text-3xl font-black text-slate-950 mb-6">Which Size Do You Need?</h2>
+          <p className="text-lg text-slate-700 mb-6 max-w-3xl leading-relaxed">
+            <Link
+              href="/resources/20ft-vs-40ft-container-office"
+              className="font-bold text-amber-700 underline hover:text-amber-800"
+            >
+              Read our 20 ft vs 40 ft container office guide
+            </Link>{" "}
+            for a side-by-side spec and price comparison from live shop data.
+          </p>
           <ul className="space-y-4 text-lg text-slate-700 leading-relaxed max-w-3xl">
             <li>
               <strong className="text-slate-950">20&apos;:</strong> Fits tight laydown yards,
@@ -209,6 +218,15 @@ export default async function ContainerOfficesPage() {
           <h2 className="text-3xl font-black text-slate-950 mb-6">
             Why a Container Office Instead of an Office Trailer
           </h2>
+          <p className="text-lg text-slate-700 mb-6 max-w-3xl leading-relaxed">
+            <Link
+              href="/resources/container-office-vs-office-trailer"
+              className="font-bold text-amber-700 underline hover:text-amber-800"
+            >
+              Container office vs mobile office trailer
+            </Link>{" "}
+            — a fair comparison for Gulf South jobsites.
+          </p>
           <ul className="list-disc pl-6 space-y-3 text-lg text-slate-700 max-w-3xl">
             <li>Sits at ground level: no trailer stairs, blocking or skirting.</li>
             <li>Steel walls, a steel man door with keyed lock, and steel security bars on the windows.</li>

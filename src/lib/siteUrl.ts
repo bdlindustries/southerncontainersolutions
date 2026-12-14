@@ -16,4 +16,7 @@ export const RESOURCE_ARTICLE_SLUGS = [
   "petrochemical-turnaround-trailers",
   "urban-jobsite-theft-prevention",
   "civil-dirt-work-offices",
+  "container-office-cost",
+  "container-office-vs-office-trailer",
+  "20ft-vs-40ft-container-office",
 ] as const;

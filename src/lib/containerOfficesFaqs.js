@@ -10,7 +10,7 @@ export function buildContainerOfficeFaqs(products) {
 
   let costAnswer = "";
   if (p20?.priceStr && p40?.priceStr && combo?.priceStr) {
-    costAnswer = `Our finished 20' office container is ${p20.priceStr} and our 40' office container is ${p40.priceStr}, plus freight. The 40' office/storage combo is ${combo.priceStr} plus freight. Current prices are always listed on our shop page.`;
+    costAnswer = `Our finished 20' office container is ${p20.priceStr} and our 40' office container is ${p40.priceStr}, plus freight. The 40' office/storage combo is ${combo.priceStr} plus freight. See our container office cost guide at /resources/container-office-cost for what adds to your total. Current prices are always listed on our shop page.`;
   } else if (p20?.priceStr && p40?.priceStr) {
     costAnswer = `Our finished 20' office container is ${p20.priceStr} and our 40' office container is ${p40.priceStr}, plus freight. Current prices are always listed on our shop page.`;
   }

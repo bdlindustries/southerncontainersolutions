@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { pageOpenGraph } from '@/lib/pageOpenGraph';
-import { PackageOpen, ArrowRight, Droplets, Map, ShieldCheck, HardHat, Lock, Shovel } from 'lucide-react';
+import { PackageOpen, ArrowRight, Droplets, Map, ShieldCheck, HardHat, Lock, Shovel, DollarSign, Scale, Ruler } from 'lucide-react';
 
 export const metadata = {
   title: 'Shipping Container Resources & Guides | Southern Container Solutions',
@@ -14,6 +14,30 @@ export const metadata = {
 
 export default function ResourcesPage() {
   const articles = [
+    {
+      title: 'How Much Does a Container Office Cost in Louisiana? (2026)',
+      description:
+        'Real published prices for finished 20\' and 40\' container offices built in Covington, plus freight, site prep, power, and permits.',
+      href: '/resources/container-office-cost',
+      icon: DollarSign,
+      category: 'Buying'
+    },
+    {
+      title: 'Container Office vs Mobile Office Trailer',
+      description:
+        'Ground-level steel container offices vs rental trailers on Gulf South jobsites—setup, security, humidity, and when each format fits.',
+      href: '/resources/container-office-vs-office-trailer',
+      icon: Scale,
+      category: 'Buying'
+    },
+    {
+      title: '20 ft vs 40 ft Container Office',
+      description:
+        'Compare 20\' standard-height and 40\' high cube offices and our office/storage combo—windows, outlets, lighting, and price.',
+      href: '/resources/20ft-vs-40ft-container-office',
+      icon: Ruler,
+      category: 'Buying'
+    },
     {
       title: 'Stop Shipping Container Condensation: The Only Insulation Method That Works',
       description: 'Learn why shipping containers sweat, why fiberglass insulation fails in metal buildings, and how to permanently stop container rain.',
