@@ -1,12 +1,10 @@
-/** Non-rendered gaps for project case studies (dates, counts, names not yet confirmed). */
+/** Non-rendered gaps for project case studies not yet confirmed for every project. */
 
 export const PROJECT_OPEN_QUESTIONS = {
-  deliveryDates:
-    "QUESTION FOR BRANNON: calendar month or year of each project delivery for Project facts and Article datePublished",
-  unitCounts:
-    "QUESTION FOR BRANNON: number of units per project if we ever show a Units field",
-  plantOwnerNames:
-    "QUESTION FOR BRANNON: whether to name LNG plant owners or brands on project pages",
+  belleChasseHoumaDeliveryYears:
+    "QUESTION FOR BRANNON: delivery year for Belle Chasse and Houma project pages (year only, no month)",
+  belleChasseHoumaUnitCounts:
+    "QUESTION FOR BRANNON: unit counts for Belle Chasse and Houma if shown in Project facts",
   craneOffload:
     "QUESTION FOR BRANNON: confirm no crane offload before mentioning alternative delivery methods",
   customerOrContractorNames:

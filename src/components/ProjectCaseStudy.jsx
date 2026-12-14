@@ -34,6 +34,18 @@ export default function ProjectCaseStudy({ project, images, productInventory }) 
             </dt>
             <dd className="font-semibold mt-1">{project.deliveryMethodFact}</dd>
           </div>
+          {project.yearFact ? (
+            <div>
+              <dt className="text-xs font-black uppercase tracking-widest text-slate-500">Year</dt>
+              <dd className="font-semibold mt-1">{project.yearFact}</dd>
+            </div>
+          ) : null}
+          {project.unitsFact ? (
+            <div>
+              <dt className="text-xs font-black uppercase tracking-widest text-slate-500">Units</dt>
+              <dd className="font-semibold mt-1">{project.unitsFact}</dd>
+            </div>
+          ) : null}
         </dl>
       </section>
 

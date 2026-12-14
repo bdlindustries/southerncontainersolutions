@@ -25,9 +25,9 @@ export const RESOURCE_BUYER_GUIDES: Record<ResourceBuyerGuideSlug, ResourceBuyer
   },
   "container-office-vs-office-trailer": {
     slug: "container-office-vs-office-trailer",
-    title: "Container Office vs Office Trailer: Which Works Better in the Gulf South?",
+    title: "Container Office vs Office Trailer: Gulf South Jobsites",
     description:
-      "Ground-level steel container offices vs mobile office trailers for Louisiana and Gulf Coast jobsites: setup, security, heat and humidity, and when each makes sense.",
+      "Container offices vs mobile trailers on Louisiana jobsites—setup, security, humidity, and when each fits. Built in Covington, LA. (985) 251-2316.",
     h1: "Container Office vs Mobile Office Trailer",
     readMinutes: 7,
     fallbackImagePath: "/City-Pages-Pics/Houma-Delivery-1.jpg",

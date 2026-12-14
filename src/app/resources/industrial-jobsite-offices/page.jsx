@@ -88,7 +88,7 @@ export default function IndustrialOfficesArticle() {
             Mega projects evolve. As a data center footprint expands over thousands of acres, the administrative hub often needs to move. Traditional trailers degrade, warp, and take damage every time they are transported.
           </p>
           <p>
-            Shipping containers are inherently designed to be lifted by cranes, dragged by forklifts, and transported on flatbeds without bending. You can deploy a fleet of 10 offices to Phase 1, and physically relocate the entire compound to Phase 2 a year later with zero structural compromise.
+            Shipping containers are built to be lifted, skidded, and transported on flatbeds without bending. You can deploy a fleet of 10 offices to Phase 1, and physically relocate the entire compound to Phase 2 a year later with zero structural compromise.
           </p>
 
           <h3>Supporting the South&apos;s Industrial Corridors</h3>

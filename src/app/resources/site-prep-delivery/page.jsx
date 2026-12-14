@@ -64,7 +64,7 @@ export default function SitePrepArticle() {
             Buying a container is the easy part. Getting a 9,000 pound steel box safely onto your property requires careful planning. We deliver using heavy duty tilt bed trailers. These trucks require a massive turning radius and significant overhead clearance (at least 14 to 16 feet) to avoid catching power lines or tree branches when the bed tilts up.
           </p>
           <p>
-            If your site is too tight for a tilt bed truck to maneuver, the container cannot simply be dropped. In these tight access scenarios, you will need a commercial heavy duty forklift or crane on site to lift and place the unit. We regularly coordinate heavy equipment logistics to ensure precision placement on difficult commercial sites.
+            If your site is too tight for a tilt bed truck to maneuver, the container cannot simply be dropped. In these tight access scenarios, you will need commercial heavy-duty lift equipment on site to place the unit. We regularly coordinate heavy equipment logistics to ensure precision placement on difficult commercial sites.
           </p>
           <p>
             <em>Note: Our delivery fleet strictly adheres to the <a href="http://wwwsp.dotd.la.gov/Inside_LaDOTD/Divisions/Engineering/Commercial_Vehicle/Pages/default.aspx" target="_blank" rel="noopener noreferrer">Louisiana DOTD Commercial Vehicle weight and routing regulations</a> to ensure legal and safe transport to your site.</em>

@@ -16,6 +16,9 @@ export type ProjectCatalogEntry = {
   locationFact: string;
   unitTypeFact: string;
   deliveryMethodFact: string;
+  /** Year only (no month), when confirmed. */
+  yearFact?: string;
+  unitsFact?: string;
   productCatalogId: string;
   shopProductLabel: string;
   needOneLikeThisPrimaryHref: string;
@@ -58,45 +61,49 @@ export const PROJECTS: ProjectCatalogEntry[] = [
   },
   {
     slug: "port-sulphur-lng-project-office",
-    h1: "Remote Container Office for an LNG Project, Port Sulphur Area",
-    metaDescription: `Custom remote container office loaded and delivered for LNG project mobilization in Plaquemines Parish, near the Port Sulphur area. ${PHONE}`,
+    h1: "Remote Container Office for Plaquemines LNG, Port Sulphur, LA",
+    metaDescription: `One custom remote container office delivered in 2025 for Plaquemines LNG project mobilization near Port Sulphur, LA—built in Covington. ${PHONE}`,
     indexSummary:
-      "Remote office loaded for LNG project site delivery in Plaquemines Parish, Port Sulphur area.",
+      "One custom remote office delivered in 2025 for Plaquemines LNG mobilization near Port Sulphur, LA.",
     projectSlug: "port-sulphur-lng-project-office",
-    locationFact: "Plaquemines Parish, Port Sulphur area, LA",
+    locationFact: "Plaquemines LNG, Port Sulphur area, LA",
     unitTypeFact: "Custom remote container office",
     deliveryMethodFact: "Tilt-bed transport; ground-level placement",
+    yearFact: "2025",
+    unitsFact: "1",
     productCatalogId: "scs-40-office",
     shopProductLabel: "40′ container office builds",
     needOneLikeThisPrimaryHref: "/container-offices",
     needOneLikeThisPrimaryLabel: "container offices",
     theJob: [
-      "We built and loaded a custom remote container office for LNG project mobilization in Plaquemines Parish, near the Port Sulphur area.",
+      "Southern Container Solutions delivered one custom remote container office in 2025 for project mobilization at Plaquemines LNG near Port Sulphur, LA.",
       "The unit left our Covington build yard ready for site power and immediate use after tilt-bed delivery.",
     ],
     whatWeDeliveredLead:
-      "This mobilization was a custom remote container office suited to an LNG project jobsite in Plaquemines Parish.",
+      "This mobilization was one custom remote container office built for Plaquemines LNG jobsite use in Plaquemines Parish.",
   },
   {
     slug: "cameron-parish-climate-storage",
-    h1: "Climate-Controlled Storage Delivery, Cameron Parish, LA",
-    metaDescription: `Climate-controlled storage staged, loaded on a tilt-bed, and placed on a prepared pad at an LNG project site in Cameron Parish, LA. ${PHONE}`,
+    h1: "Climate-Controlled Storage for CP2 LNG, Cameron Parish, LA",
+    metaDescription: `One climate-controlled storage unit delivered in 2026 to the CP2 LNG project in Cameron Parish—tilt-bed load and pad placement. ${PHONE}`,
     indexSummary:
-      "Climate-controlled storage staged, loaded on a tilt-bed, and placed on a prepared pad in Cameron Parish.",
+      "One climate-controlled storage unit delivered in 2026 to CP2 LNG—tilt-bed load and pad placement in Cameron Parish.",
     projectSlug: "cameron-parish-climate-storage",
-    locationFact: "Cameron Parish, LA (LNG project site)",
+    locationFact: "CP2 LNG project site, Cameron Parish, LA",
     unitTypeFact: "Climate-controlled storage container (40′ high cube)",
     deliveryMethodFact: "Tilt-bed trailer; ground-level placement on a prepared pad",
+    yearFact: "2026",
+    unitsFact: "1",
     productCatalogId: "scs-40-climate-storage",
     shopProductLabel: "40′ climate-controlled storage container",
     needOneLikeThisPrimaryHref: "/climate-controlled-storage-containers",
     needOneLikeThisPrimaryLabel: "climate-controlled storage containers",
     theJob: [
-      "A climate-controlled storage container was staged at our yard, loaded on a tilt-bed trailer, and positioned at ground level on a prepared pad at an LNG project site in Cameron Parish.",
-      "Ground-level placement keeps staging tight on industrial footprints without stair towers.",
+      "Southern Container Solutions delivered one climate-controlled storage container to the CP2 LNG project site in 2026.",
+      "The unit was staged at our yard, loaded on a tilt-bed trailer, and positioned at ground level on a prepared pad in Cameron Parish.",
     ],
     whatWeDeliveredLead:
-      "This site received a climate-controlled storage container built for Gulf South humidity and heat.",
+      "This delivery was one climate-controlled storage container built for Gulf South humidity and heat at CP2 LNG.",
   },
   {
     slug: "houma-container-office",
