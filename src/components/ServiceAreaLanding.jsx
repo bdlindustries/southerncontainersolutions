@@ -32,7 +32,7 @@ export default function ServiceAreaLanding({ area, officeSummary }) {
     area.sectionHeadings?.climate ??
     `Climate-Controlled Shipping Container Offices in ${area.city}, ${area.state}`;
 
-  const nearbyAreas = getNearbyLocationSlugs(area.slug)
+  const nearbyAreas = getNearbyLocationSlugs(area)
     .map((s) => resolveLocationArea(s))
     .filter(Boolean);
 
@@ -87,9 +87,11 @@ export default function ServiceAreaLanding({ area, officeSummary }) {
 
         {area.localUniqueIntro ? (
           <section className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 md:p-10">
-            <h2 className="text-2xl font-black text-slate-950 mb-4">
-              Shipping Container Offices &amp; Storage in {area.city}
-            </h2>
+            {area.uniqueIntroMode !== "lead" ? (
+              <h2 className="text-2xl font-black text-slate-950 mb-4">
+                Shipping Container Offices &amp; Storage in {area.city}
+              </h2>
+            ) : null}
             <p className="text-slate-700 text-lg leading-relaxed">{area.localUniqueIntro}</p>
           </section>
         ) : null}
@@ -122,6 +124,20 @@ export default function ServiceAreaLanding({ area, officeSummary }) {
           <p className="text-slate-700 text-lg leading-relaxed whitespace-pre-line">
             {area.localIndustryFocus}
           </p>
+          {area.industryLinks?.length ? (
+            <ul className="mt-6 flex flex-wrap gap-3">
+              {area.industryLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-bold text-slate-800 hover:border-amber-400 hover:text-amber-700 transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </section>
 
         <section className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 md:p-10 space-y-4">
@@ -132,16 +148,32 @@ export default function ServiceAreaLanding({ area, officeSummary }) {
           <p className="text-slate-900 font-bold text-lg leading-relaxed">
             Primary {area.city} Delivery Routes: {area.localHighways}
           </p>
+          {area.deliveryLinks?.length ? (
+            <ul className="mt-4 flex flex-wrap gap-3">
+              {area.deliveryLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-bold text-slate-800 hover:border-amber-400 hover:text-amber-700 transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </section>
 
         <LocationProjectLinks slug={area.slug} />
 
-        <section className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 md:p-10">
-          <h2 className="text-2xl font-black text-slate-950 mb-6">{climateHeading}</h2>
-          <p className="text-slate-700 text-lg leading-relaxed whitespace-pre-line">
-            {area.localClimateSpecs}
-          </p>
-        </section>
+        {!area.hideClimateSection && area.localClimateSpecs ? (
+          <section className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 md:p-10">
+            <h2 className="text-2xl font-black text-slate-950 mb-6">{climateHeading}</h2>
+            <p className="text-slate-700 text-lg leading-relaxed whitespace-pre-line">
+              {area.localClimateSpecs}
+            </p>
+          </section>
+        ) : null}
 
         {area.buildModifications ? (
           <section className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 md:p-10">
@@ -172,7 +204,8 @@ export default function ServiceAreaLanding({ area, officeSummary }) {
         {area.localShopRentalsParagraph ? (
           <section className="bg-amber-50 rounded-2xl border border-amber-200 shadow-sm p-8 md:p-10">
             <h2 className="text-xl font-black text-slate-950 mb-4">
-              Buy, Rent, or Store on Your {area.city} Jobsite
+              {area.buyRentSectionHeading ??
+                `Buy, Rent, or Store on Your ${area.city} Jobsite`}
             </h2>
             <p className="text-slate-800 text-lg leading-relaxed">
               {area.localShopRentalsParagraph}{" "}
@@ -196,6 +229,26 @@ export default function ServiceAreaLanding({ area, officeSummary }) {
               , and{" "}
               <Link href="/rentals" className="font-bold text-amber-700 hover:text-amber-800 underline">
                 rentals
+              </Link>
+              .
+            </p>
+          </section>
+        ) : null}
+
+        {area.permitsParagraph ? (
+          <section className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 md:p-10">
+            <h2 className="text-2xl font-black text-slate-950 mb-4">Permits</h2>
+            <p className="text-slate-700 text-lg leading-relaxed">{area.permitsParagraph}</p>
+          </section>
+        ) : null}
+
+        {area.showRecentProjectsLink ? (
+          <section className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 md:p-10">
+            <h2 className="text-2xl font-black text-slate-950 mb-4">Recent Projects</h2>
+            <p className="text-slate-700 text-lg leading-relaxed">
+              See documented container office and storage deliveries across Louisiana on our{" "}
+              <Link href="/projects" className="font-bold text-amber-700 hover:text-amber-800 underline">
+                projects hub
               </Link>
               .
             </p>

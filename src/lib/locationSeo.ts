@@ -4,6 +4,10 @@ import type { ServiceArea } from "@/lib/data/serviceAreas";
 import { absoluteUrl, SITE_URL } from "@/lib/siteUrl";
 import { buildClimateSpecs } from "@/lib/serviceAreaClimate";
 import { PRIORITY_LOCATION_CONTENT } from "@/lib/data/priorityLocationContent";
+import {
+  TIER1_LOCATION_CONTENT,
+  TIER1_LOCATION_SLUGS,
+} from "@/lib/data/tier1LocationContent";
 
 export function buildLocationPageTitle(city: string, state: string): string {
   const long = `Shipping Container Offices in ${city}, ${state} | Southern Container Solutions`;
@@ -49,9 +53,13 @@ const NEARBY_LOCATION_OVERRIDES: Record<string, string[]> = {
   "mobile-al": ["theodore-al", "gulfport-ms", "pensacola-fl", "biloxi-ms"],
 };
 
-/** Up to four nearby cities in the same curated directory section. */
-export function getNearbyLocationSlugs(slug: string, limit = 4): string[] {
-  const normalized = normalizeLocationSlug(slug);
+export function getNearbyLocationSlugs(area: ServiceArea | string, limit = 4): string[] {
+  const normalized =
+    typeof area === "string" ? normalizeLocationSlug(area) : normalizeLocationSlug(area.slug);
+
+  if (typeof area !== "string" && area.nearbySlugs?.length) {
+    return area.nearbySlugs.map((s) => normalizeLocationSlug(s));
+  }
 
   const override = NEARBY_LOCATION_OVERRIDES[normalized];
   if (override?.length) {
@@ -101,7 +109,65 @@ function buildDefaultShopRentalsParagraph(area: ServiceArea): string {
   return `Ready to buy? Browse published pricing on shipping container offices in our shop. For shorter jobs closer to Covington, explore container office rentals on our rentals page or call (985) 251-2316.`;
 }
 
+const TIER1_SLUG_SET = new Set<string>(TIER1_LOCATION_SLUGS);
+
+export function getLocationPageMetadata(area: ServiceArea): {
+  title: string;
+  description: string;
+} {
+  if (area.locationPageTitle && area.locationMetaDescription) {
+    return {
+      title: area.locationPageTitle,
+      description: area.locationMetaDescription,
+    };
+  }
+  return {
+    title: buildLocationPageTitle(area.city, area.state),
+    description: area.heroSub,
+  };
+}
+
+function applyTier1LocationContent(area: ServiceArea): ServiceArea {
+  const tier1 = TIER1_LOCATION_CONTENT[area.slug as keyof typeof TIER1_LOCATION_CONTENT];
+  if (!tier1) return area;
+
+  return {
+    ...area,
+    locationPageTitle: tier1.locationPageTitle,
+    locationMetaDescription: tier1.locationMetaDescription,
+    heroHeadline: tier1.heroHeadline,
+    heroSub: tier1.heroSub,
+    localUniqueIntro: tier1.localUniqueIntro,
+    uniqueIntroMode: tier1.uniqueIntroMode,
+    sectionHeadings: tier1.sectionHeadings,
+    localIndustryFocus: tier1.localIndustryFocus,
+    localDeliveryLogistics: tier1.localDeliveryLogistics,
+    localClimateSpecs:
+      tier1.localClimateSpecs ??
+      (tier1.hideClimateSection
+        ? undefined
+        : buildClimateSpecs(area.city, area.state, area.slug)),
+    hideClimateSection: tier1.hideClimateSection,
+    localShopRentalsParagraph: tier1.localShopRentalsParagraph,
+    buyRentSectionHeading: tier1.buyRentSectionHeading,
+    permitsParagraph: tier1.permitsParagraph,
+    showRecentProjectsLink: tier1.showRecentProjectsLink,
+    nearbySlugs: tier1.nearbySlugs,
+    faqs: tier1.faqs,
+    industryLinks: tier1.industryLinks,
+    deliveryLinks: tier1.deliveryLinks,
+  };
+}
+
 export function enhanceServiceAreaForLocationPage(area: ServiceArea): ServiceArea {
+  if (TIER1_SLUG_SET.has(area.slug)) {
+    const withClimate = {
+      ...area,
+      localClimateSpecs: area.localClimateSpecs ?? buildClimateSpecs(area.city, area.state, area.slug),
+    };
+    return applyTier1LocationContent(withClimate);
+  }
+
   const patch = PRIORITY_LOCATION_CONTENT[area.slug];
   let next: ServiceArea = {
     ...area,

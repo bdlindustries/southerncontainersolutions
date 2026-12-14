@@ -33,28 +33,6 @@ export const PRIORITY_LOCATION_CONTENT: Record<string, LocationContentPatch> = {
     appendDelivery:
       "Freight from Covington typically runs I-20 west into Tyler. Winch and tilt deliveries place containers at ground level on compacted base material; avoid saturated clay ruts that can drag a tilt trailer. Residential-adjacent commercial infill may need neighbor coordination for early-morning set times—include site photos and contact numbers when you schedule.",
   },
-  "new-orleans-la": {
-    heroHeadline: "Shipping Container Offices in New Orleans, LA",
-    localUniqueIntro:
-      "Orleans Parish infill, port-adjacent industrial work, and levee corridor construction reward ground-level steel offices that fit tight lots better than stair-heavy trailers. Southern Container Solutions delivers finished container offices built at our Covington yard across the Greater New Orleans area.",
-    appendIndustry:
-      "Project managers along the Industrial Canal, Intracoastal, and riverfront logistics lanes often fight sidewalk clearance, flood-wall setbacks, and zero-lot-line commercial pads. Shipping container offices sit at grade so crews step in without platforms consuming sidewalk space. Use them as secure plan rooms for civil contractors, electrical re-build scopes, and hospitality infrastructure where theft risk is real. Hotel and mixed-use vertical work downtown may still place units on rear service courts—confirm local permitting with your architect. A 40' office/storage combo can separate finished workspace from gear stored in the cargo end without adding a second drop on a tight court.",
-    appendDelivery:
-      "Dispatch routes use I-10, US-90, and the Pontchartrain corridor depending on whether your pad is East Bank, West Bank, or Metairie-adjacent. Low wires and tight French Quarter-adjacent alleys may be unsuitable for tilt delivery—send lane widths and overhead clearance photos before booking. Ground-level placement on asphalt or stabilized stone is ideal; uneven subsidence areas may need shim planning with your superintendent.",
-    localShopRentalsParagraph:
-      "See shipping container offices for sale on our shop, or ask about rentals when your Orleans Parish schedule is shorter than a purchase cycle.",
-  },
-  "baton-rouge-la": {
-    heroHeadline: "Shipping Container Offices in Baton Rouge, LA",
-    localUniqueIntro:
-      "Capital Region petrochemical turnarounds, river corridor construction, and MSI corridor commercial work need secure, climate-controlled field offices. Southern Container Solutions builds shipping container offices in Covington and delivers throughout Baton Rouge, Port Allen, and Ascension-adjacent sites.",
-    appendIndustry:
-      "Plant gate security and turnaround density mean your office must protect laptops, radios, and marked prints—not just provide shade. Container offices give a steel perimeter with barred windows and man-door deadbolts suited to ExxonMobil, Formosa, and midstream sites along the Mississippi. Capitol Park and downtown commercial contractors use the same platforms on asphalt pads when trailer ramps would block laydown. Choose 20' models for tight turnaround trailers parking and 40' layouts when instrument teams share space with construction managers during multi-month capital projects.",
-    appendDelivery:
-      "Typical routing from Covington uses I-12 and I-10 into Baton Rouge and Airline Highway industrial zones. Plant sites often require badge escorts and morning delivery windows—send gate instructions with freight quotes. Units drop on prepared gravel or concrete at grade; coordinate with site civil for pad location relative to fire lanes. Mississippi River flood stages and barge traffic can affect afternoon access on river-adjacent pads—morning delivery slots often work best. We can set units on stabilized stone near maintenance warehouses or out on turnaround gravel next to unit boundaries when civil completes access roads.",
-    localShopRentalsParagraph:
-      "Buy container offices with published pricing on our shop, or explore rental fleet options for turnaround-length schedules on our rentals page.",
-  },
   "lake-charles-la": {
     heroHeadline: "Shipping Container Offices in Lake Charles, LA",
     localUniqueIntro:
@@ -65,19 +43,6 @@ export const PRIORITY_LOCATION_CONTENT: Record<string, LocationContentPatch> = {
       "Delivery trucks commonly approach via I-10 and I-210 into westlake and north Lake Charles industrial parks. Heavy rain can soften access roads—compact stone before delivery when civil allows. Share TWIC or plant-specific orientation requirements early so drivers are not turned around at the gate.",
     localShopRentalsParagraph:
       "Shop shipping container offices for sale on our shop page, or ask about rentals for turnaround-length Lake Charles work on our rentals page.",
-  },
-  "houma-la": {
-    heroHeadline: "Shipping Container Offices in Houma, LA",
-    heroSub:
-      "Ground-level shipping container offices for Terrebonne Parish maritime yards, offshore supply bases, and along-the-canal industrial work—with documented deliveries in the Houma market.",
-    localUniqueIntro:
-      "Terrebonne Parish is built around offshore supply, fabrication, and inland waterway logistics where fiberglass trailers rot quickly in salt air. Southern Container Solutions documents Houma deliveries and builds container offices sized for marsh-side and shell-yard pads.",
-    appendIndustry:
-      "Oilfield service companies, ship channel contractors, and fabrication shops along LA-311, US-90, and the Houma Navigation Canal need walk-in offices beside busy laydown. The photos on this page show real Houma placements on shell and concrete—ground level so forklifts retain aisle width. Use 40' offices when tool clerks share space with project engineers, or a combo layout when basket racks and totes should stay in the cargo section away from finished workspace. Rental options help contractors riding short fabrication spikes without capitalizing every mobilization.",
-    appendDelivery:
-      "Tilt-bed delivery onto crushed shell is standard for Houma supply bases. Coordinate tide and shift-change traffic so the truck can back along canal-side roads safely. Salt exposure makes moisture-resistant interior finishes on finished offices worthwhile for multi-year placements.",
-    localShopRentalsParagraph:
-      "Purchase shipping container offices on our shop page, or ask about Houma-area rentals when your fabrication window is limited.",
   },
   "beaumont-tx": {
     heroHeadline: "Shipping Container Offices in Beaumont, TX",

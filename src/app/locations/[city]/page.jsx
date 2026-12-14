@@ -9,7 +9,7 @@ import {
 import { pageOpenGraph } from "@/lib/pageOpenGraph";
 import {
   buildLocationBreadcrumbJsonLd,
-  buildLocationPageTitle,
+  getLocationPageMetadata,
 } from "@/lib/locationSeo";
 import {
   buildLocationFaqJsonLd,
@@ -36,17 +36,17 @@ export async function generateMetadata({ params }) {
 
   const path = `/locations/${canonicalSlug}`;
 
-  const pageTitle = buildLocationPageTitle(area.city, area.state);
+  const { title: pageTitle, description: pageDescription } = getLocationPageMetadata(area);
 
   return {
     title: pageTitle,
-    description: area.heroSub,
+    description: pageDescription,
     alternates: {
       canonical: path,
     },
     openGraph: pageOpenGraph(path, {
       title: pageTitle,
-      description: area.heroSub,
+      description: pageDescription,
     }),
   };
 }

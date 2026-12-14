@@ -35,7 +35,7 @@ export type ServiceArea = {
   sectionHeadings?: {
     industry: string;
     delivery: string;
-    climate: string;
+    climate?: string;
   };
   buildModifications?: {
     heading: string;
@@ -47,6 +47,19 @@ export type ServiceArea = {
   localUniqueIntro?: string;
   /** Paragraph linking to shop, raw, and rentals. */
   localShopRentalsParagraph?: string;
+  /** Tier 1 SEO title (≤60 chars) when set. */
+  locationPageTitle?: string;
+  /** Tier 1 meta description (150–160 chars) when set. */
+  locationMetaDescription?: string;
+  permitsParagraph?: string;
+  showRecentProjectsLink?: boolean;
+  hideClimateSection?: boolean;
+  nearbySlugs?: string[];
+  buyRentSectionHeading?: string;
+  /** Intro without the generic “Shipping Container Offices & Storage” heading. */
+  uniqueIntroMode?: "lead";
+  industryLinks?: { href: string; label: string }[];
+  deliveryLinks?: { href: string; label: string }[];
 };
 
 type ServiceAreaRecord = Omit<ServiceArea, "localHighways" | "faqs" | "localClimateSpecs"> & {
