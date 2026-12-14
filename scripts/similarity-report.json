@@ -1,0 +1,84 @@
+﻿{
+  "pages": 59,
+  "pairs": 1711,
+  "median": 0.2472,
+  "max": 0.6553,
+  "pairsOver06": 22,
+  "top15": [
+    {
+      "a": "longview-tx.html",
+      "b": "lufkin-tx.html",
+      "score": 0.6553
+    },
+    {
+      "a": "canton-ms.html",
+      "b": "picayune-ms.html",
+      "score": 0.6526
+    },
+    {
+      "a": "bryan-tx.html",
+      "b": "midlothian-tx.html",
+      "score": 0.6523
+    },
+    {
+      "a": "lufkin-tx.html",
+      "b": "midlothian-tx.html",
+      "score": 0.645
+    },
+    {
+      "a": "bryan-tx.html",
+      "b": "lufkin-tx.html",
+      "score": 0.6445
+    },
+    {
+      "a": "longview-tx.html",
+      "b": "midlothian-tx.html",
+      "score": 0.6437
+    },
+    {
+      "a": "bryan-tx.html",
+      "b": "longview-tx.html",
+      "score": 0.6432
+    },
+    {
+      "a": "canton-ms.html",
+      "b": "lufkin-tx.html",
+      "score": 0.6181
+    },
+    {
+      "a": "bryan-tx.html",
+      "b": "canton-ms.html",
+      "score": 0.6168
+    },
+    {
+      "a": "canton-ms.html",
+      "b": "longview-tx.html",
+      "score": 0.6168
+    },
+    {
+      "a": "canton-ms.html",
+      "b": "midlothian-tx.html",
+      "score": 0.6152
+    },
+    {
+      "a": "canton-ms.html",
+      "b": "decatur-al.html",
+      "score": 0.614
+    },
+    {
+      "a": "bryan-tx.html",
+      "b": "picayune-ms.html",
+      "score": 0.6113
+    },
+    {
+      "a": "longview-tx.html",
+      "b": "picayune-ms.html",
+      "score": 0.6113
+    },
+    {
+      "a": "lufkin-tx.html",
+      "b": "picayune-ms.html",
+      "score": 0.6105
+    }
+  ]
+}

@@ -27,7 +27,7 @@ export const SHOP_PAGE_FAQS = [
   {
     question: "Do you rent container offices outside the Covington area?",
     answer:
-      "Yes. Rentals are available through our partner Big Rentals across the Gulf South. Transportation cost grows with distance, so long-term rentals make the most sense for faraway jobsites, while short-term rentals work best closer to Covington. Call (985) 251-2316 for a delivery quote.",
+      "Yes. Rentals are available through our partner Big Rentals across the Gulf South. Transportation cost grows with distance, so long-term rentals make the most sense for faraway jobsites. Closer to Covington, Louisiana, rentals can work well for shorter schedules. Call (985) 251-2316 for a delivery quote.",
   },
 ];
 

@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import ServiceAreaLanding from "@/components/ServiceAreaLanding";
-import { buildOfficeContainerProductJsonLd } from "@/lib/serviceAreaDefaults";
 import {
   getAllLocationSlugs,
   isKnownLocationSlug,
@@ -12,6 +11,12 @@ import {
   buildLocationBreadcrumbJsonLd,
   buildLocationPageTitle,
 } from "@/lib/locationSeo";
+import {
+  buildLocationFaqJsonLd,
+  buildLocationServiceJsonLd,
+} from "@/lib/locationServiceJsonLd";
+import { resolveLocationOfficeSummary } from "@/lib/locationOfficeSummary";
+import { getLiveInventory } from "@/lib/firebase";
 
 export const dynamicParams = false;
 
@@ -52,20 +57,29 @@ export default async function LocationPage({ params }) {
   const area = resolveLocationArea(city);
   if (!area) notFound();
 
-  const productJsonLd = buildOfficeContainerProductJsonLd(area.city);
+  const inventory = await getLiveInventory();
+  const officeSummary = resolveLocationOfficeSummary(inventory);
+  const serviceJsonLd = buildLocationServiceJsonLd(area);
   const breadcrumbJsonLd = buildLocationBreadcrumbJsonLd(area);
+  const faqJsonLd = buildLocationFaqJsonLd(area.faqs);
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
       />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <ServiceAreaLanding area={area} />
+      {faqJsonLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      ) : null}
+      <ServiceAreaLanding area={area} officeSummary={officeSummary} />
     </>
   );
 }

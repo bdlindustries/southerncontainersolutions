@@ -73,7 +73,7 @@ export default function ContainerCondensationArticle() {
               <AlertTriangle className="w-6 h-6 text-red-600 shrink-0 mt-1"/>
               <div>
                 <h4 className="font-bold text-red-900 mb-1">Do not use standard fiberglass batts.</h4>
-                <p className="text-red-800 text-sm leading-relaxed">Fiberglass is designed for wooden houses with exterior vapor wraps. In a metal container, it acts as a giant sponge that holds water directly against your steel walls, virtually guaranteeing rust and black mold.</p>
+                <p className="text-red-800 text-sm leading-relaxed">Fiberglass is designed for wooden houses with exterior vapor wraps. In a metal container, it acts as a giant sponge that holds water directly against your steel walls, which sharply increases rust and black mold risk.</p>
               </div>
             </div>
           </div>

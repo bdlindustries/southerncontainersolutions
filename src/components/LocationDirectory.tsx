@@ -2,6 +2,13 @@ import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { getLocationDirectory, getLocationHref } from "@/lib/locationDirectory";
 
+const STATE_HUB_PATH: Record<string, string> = {
+  TX: "/locations/texas",
+  MS: "/locations/mississippi",
+  AL: "/locations/alabama",
+  FL: "/locations/florida",
+};
+
 export default function LocationDirectory() {
   const regions = getLocationDirectory();
 
@@ -15,7 +22,16 @@ export default function LocationDirectory() {
           <div className="bg-slate-950 px-6 py-4 border-b-4 border-amber-500">
             <div className="flex items-center gap-2">
               <MapPin className="w-4 h-4 text-amber-500 flex-shrink-0" />
-              <h2 className="text-lg font-black text-white tracking-tight">{region.stateName}</h2>
+              {STATE_HUB_PATH[region.state] ? (
+                <Link
+                  href={STATE_HUB_PATH[region.state]}
+                  className="text-lg font-black text-white tracking-tight hover:text-amber-400 transition-colors"
+                >
+                  {region.stateName}
+                </Link>
+              ) : (
+                <h2 className="text-lg font-black text-white tracking-tight">{region.stateName}</h2>
+              )}
               <span className="ml-auto text-xs font-bold text-slate-400 uppercase tracking-widest">
                 {region.state}
               </span>

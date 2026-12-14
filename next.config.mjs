@@ -1,5 +1,23 @@
 import { ROOT_CITY_REDIRECTS } from "./src/lib/rootCityRedirects.ts";
 import { LEGACY_SHOP_REDIRECTS } from "./src/lib/productSlugFixes.ts";
+import { TIER3_LOCATION_REDIRECTS } from "./src/lib/tier3LocationConsolidation.ts";
+
+function buildTier3LocationRedirects() {
+  const rows = [];
+  for (const { slug, destination } of TIER3_LOCATION_REDIRECTS) {
+    rows.push({
+      source: `/locations/${slug}`,
+      destination,
+      permanent: true,
+    });
+    rows.push({
+      source: `/service-areas/${slug}`,
+      destination,
+      permanent: true,
+    });
+  }
+  return rows;
+}
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -31,6 +49,7 @@ const nextConfig = {
   }));
 
     return [
+      ...buildTier3LocationRedirects(),
       ...rootCityRedirects,
       ...legacyShopRedirects,
       {

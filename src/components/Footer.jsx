@@ -9,8 +9,8 @@ export default function Footer() {
 
   return (
     <footer className="bg-slate-950 text-slate-400 border-t border-slate-900">
-      <div className="max-w-7xl mx-auto px-4 md:px-8 py-16 grid grid-cols-1 md:grid-cols-4 gap-12">
-        <div className="col-span-1 md:col-span-2">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
+        <div className="col-span-1 lg:col-span-2">
           <div className="flex flex-col mb-6">
             <h2 className="text-2xl font-black text-white tracking-tighter leading-none m-0">SOUTHERN</h2>
             <span className="text-[10px] font-bold text-amber-600 tracking-[0.2em] uppercase leading-none mt-1">
@@ -85,6 +85,32 @@ export default function Footer() {
             <li>
               <Link href="/locations" className="hover:text-amber-500 transition-colors">
                 Service Areas
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 className="text-white font-bold mb-6 uppercase tracking-wider text-sm">Northshore</h4>
+          <ul className="space-y-3 text-sm font-medium">
+            <li>
+              <Link href="/locations/covington-la" className="hover:text-amber-500 transition-colors">
+                Covington, LA
+              </Link>
+            </li>
+            <li>
+              <Link href="/locations/mandeville-la" className="hover:text-amber-500 transition-colors">
+                Mandeville, LA
+              </Link>
+            </li>
+            <li>
+              <Link href="/locations/slidell-la" className="hover:text-amber-500 transition-colors">
+                Slidell, LA
+              </Link>
+            </li>
+            <li>
+              <Link href="/locations/hammond-la" className="hover:text-amber-500 transition-colors">
+                Hammond, LA
               </Link>
             </li>
           </ul>

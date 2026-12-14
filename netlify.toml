@@ -76,7 +76,116 @@
 
 [[redirects]]
   from = "/pascagoula-ms"
-  to = "/locations/pascagoula-ms"
+  to = "/locations/mississippi"
+  status = 301
+  force = true
+
+# Tier 3 city pages → state hubs / parent cities
+[[redirects]]
+  from = "/locations/deer-park-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/locations/laporte-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/locations/nederland-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/locations/orange-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/locations/pasadena-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/locations/port-arthur-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/locations/red-oak-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/locations/temple-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/locations/texas-city-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/locations/columbus-ms"
+  to = "/locations/mississippi"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/locations/hattiesburg-ms"
+  to = "/locations/mississippi"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/locations/ocean-springs-ms"
+  to = "/locations/mississippi"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/locations/pascagoula-ms"
+  to = "/locations/mississippi"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/locations/daphne-al"
+  to = "/locations/alabama"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/locations/huntsville-al"
+  to = "/locations/alabama"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/locations/panama-city-fl"
+  to = "/locations/florida"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/locations/caddo-la"
+  to = "/locations/shreveport-la"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/locations/holly-ridge-la"
+  to = "/locations/monroe-la"
   status = 301
   force = true
 

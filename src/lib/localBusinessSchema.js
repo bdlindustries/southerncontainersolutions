@@ -59,7 +59,6 @@ export function getLocalBusinessSchema() {
       city("Gulfport", "Mississippi"),
       city("Lafayette", "Louisiana"),
       city("Geismar", "Louisiana"),
-      city("Pasadena", "Texas"),
       city("Baytown", "Texas"),
     ],
     knowsAbout: [

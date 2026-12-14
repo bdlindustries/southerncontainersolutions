@@ -1,7 +1,11 @@
 import type { MetadataRoute } from "next";
 import { getLiveInventory } from "@/lib/firebase";
 import { getProductPathSlug } from "@/lib/data";
-import { getAllLocationSlugs, normalizeLocationSlug } from "@/lib/locationSlugs";
+import {
+  getAllLocationSlugs,
+  getStateHubSlugs,
+  normalizeLocationSlug,
+} from "@/lib/locationSlugs";
 import { RESOURCE_ARTICLE_SLUGS, absoluteUrl } from "@/lib/siteUrl";
 import {
   lastModForPath,
@@ -48,6 +52,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry(`/shop/${getProductPathSlug(product)}`, 0.9, "daily", productBuildTime)
   );
 
+  const hubEntries: MetadataRoute.Sitemap = getStateHubSlugs().map((hub) =>
+    entry(
+      `/locations/${hub}`,
+      0.85,
+      "monthly",
+      new Date(`${LOCATION_HUB_LAST_MOD}T00:00:00.000Z`),
+    ),
+  );
+
   const locationEntries: MetadataRoute.Sitemap = getAllLocationSlugs().map(
     (slug) => {
       const canonicalSlug = normalizeLocationSlug(slug);
@@ -88,6 +101,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       return entry(path, priority, freq);
     }),
     ...productEntries,
+    ...hubEntries,
     ...locationEntries,
     ...resourceEntries,
   ];

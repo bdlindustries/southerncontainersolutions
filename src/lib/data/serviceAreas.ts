@@ -4,6 +4,7 @@ import {
   type ServiceAreaFaq,
 } from "@/lib/serviceAreaDefaults";
 import { buildClimateSpecs } from "@/lib/serviceAreaClimate";
+import { TIER3_REDIRECTED_SLUGS } from "@/lib/tier3LocationConsolidation";
 
 export type { ServiceAreaFaq };
 
@@ -86,7 +87,7 @@ const serviceAreaRecords: ServiceAreaRecord[] = [
           "Yes. They are built from one-trip shipping containers and include a 36-inch steel man door with a deadbolt, plus heavy-duty steel security bars over both sliding windows.",
       },
     ],
-    heroImage: "/City-Pages-Pics/123.png",
+    heroImage: "/City-Pages-Pics/IMG_1042.webp",
   },
   {
     slug: "slidell-la",
@@ -573,7 +574,7 @@ const serviceAreaRecords: ServiceAreaRecord[] = [
     heroSub:
       "Supporting Port of Brownsville LNG projects, aerospace staging, and heavy coastal manufacturing with secure, ground-level mobile offices.",
     localIndustryFocus:
-      "With massive LNG expansions and aerospace infrastructure driving the Brownsville economy, contractors need rugged site infrastructure that can handle the extreme South Texas coastal environment. Traditional trailers sink, degrade, and become liabilities in high winds. Southern Container Solutions supplies commercial-grade 20' and 40' steel office containers designed specifically for heavy industrial and port footprints. Keep your engineering teams and blueprints protected in a fully insulated, climate-controlled workspace that sits flat on the dirt, eliminating OSHA trip hazards.",
+      "With massive LNG expansions and aerospace infrastructure driving the Brownsville economy, contractors need rugged site infrastructure that can handle the extreme South Texas coastal environment. Traditional trailers sink, degrade, and become liabilities in high winds. Southern Container Solutions supplies commercial-grade 20' and 40' steel office containers designed specifically for heavy industrial and port footprints. Keep your engineering teams and blueprints protected in a fully insulated, climate-controlled workspace that sits flat on the dirt, eliminating trailer stairs to climb.",
     localDeliveryLogistics:
       "We dispatch straight to the South Texas coast. Our specialized winch-loaded trucks drop your ground-level office exactly where you need it on your Brownsville jobsite, ready for immediate power and bypassing the need for blocking or skirting.",
     localClimateSpecs:
@@ -644,7 +645,7 @@ const serviceAreaRecords: ServiceAreaRecord[] = [
           "Yes. They are built from one trip shipping containers and include a 36 inch steel man door with a deadbolt plus heavy duty steel security bars over both sliding windows.",
       },
     ],
-    heroImage: "/City-Pages-Pics/123.png",
+    heroImage: "/City-Pages-Pics/IMG_1042.webp",
   },
   {
     slug: "deer-park-tx",
@@ -684,7 +685,7 @@ const serviceAreaRecords: ServiceAreaRecord[] = [
     heroSub:
       "Supporting Houston Ship Channel marine logistics, barge terminals, and heavy industrial contractors with secure, ground-level mobile offices.",
     localIndustryFocus:
-      "Channelview is deeply tied to the marine and heavy industrial sectors along the San Jacinto River and the Houston Ship Channel. Staging a project here requires durable infrastructure that can survive a heavy industrial footprint. Traditional trailers fail in these zones and create OSHA trip hazards. Southern Container Solutions delivers commercial-grade 20' and 40' steel office containers designed specifically for tough maritime and petrochemical environments. Keep your site managers and blueprints protected in a fully insulated, climate-controlled workspace.",
+      "Channelview is deeply tied to the marine and heavy industrial sectors along the San Jacinto River and the Houston Ship Channel. Staging a project here requires durable infrastructure that can survive a heavy industrial footprint. Traditional trailers fail in these zones and create trailer stair bottlenecks. Southern Container Solutions delivers commercial-grade 20' and 40' steel office containers designed specifically for tough maritime and petrochemical environments. Keep your site managers and blueprints protected in a fully insulated, climate-controlled workspace.",
     localDeliveryLogistics:
       "We streamline delivery directly down I-10 to your Channelview site. Our specialized winch-loaded trucks drop your office container flat on the ground exactly where you need it, skipping the hassle of blocking, tying down, or skirting.",
     localClimateSpecs:
@@ -1217,7 +1218,7 @@ const serviceAreaRecords: ServiceAreaRecord[] = [
           "The container features a solid 36 inch steel man door equipped with a heavy duty deadbolt to keep your assets secure overnight.",
       },
     ],
-    heroImage: "/City-Pages-Pics/123.png",
+    heroImage: "/City-Pages-Pics/IMG_1042.webp",
   },
   {
     slug: "jackson-ms",
@@ -1653,7 +1654,7 @@ const serviceAreaRecords: ServiceAreaRecord[] = [
     heroSub:
       "Supporting the Theodore Industrial Canal, heavy manufacturing, and maritime staging with secure, ground-level mobile offices.",
     localIndustryFocus:
-      "Theodore's industrial corridor handles intense heavy manufacturing and maritime operations. Staging projects near the canal requires robust site infrastructure. Standard office trailers cause logistical bottlenecks and create OSHA trip hazards on crowded industrial sites. Southern Container Solutions delivers commercial-grade 20' and 40' steel office containers designed specifically for heavy industrial footprints. Keep your project managers, engineers, and blueprints protected in a fully insulated, climate-controlled workspace that sits flat on the dirt.",
+      "Theodore's industrial corridor handles intense heavy manufacturing and maritime operations. Staging projects near the canal requires robust site infrastructure. Standard office trailers cause logistical bottlenecks and create trailer stair bottlenecks on crowded industrial sites. Southern Container Solutions delivers commercial-grade 20' and 40' steel office containers designed specifically for heavy industrial footprints. Keep your project managers, engineers, and blueprints protected in a fully insulated, climate-controlled workspace that sits flat on the dirt.",
     localDeliveryLogistics:
       "We run straight down I-10 to the Alabama coast. Our specialized winch-loaded trucks drop your ground-level office exactly where you need it on your Theodore jobsite, ready for immediate power and completely bypassing the need for blocking or skirting.",
     localClimateSpecs:
@@ -1683,7 +1684,7 @@ const serviceAreaRecords: ServiceAreaRecord[] = [
     heroSub:
       "Supporting Tyndall AFB infrastructure projects, marine manufacturing, and coastal commercial developers with heavy-duty, climate-controlled mobile offices.",
     localIndustryFocus:
-      "Panama City's economy is driven by massive military reconstruction and heavy marine manufacturing. In hurricane-prone coastal zones, standard mobile trailers are liabilities that degrade quickly and require complex setups. Southern Container Solutions delivers commercial-grade 20' and 40' steel office containers built strictly for tough coastal and industrial environments. Keep your military contractors, project managers, and blueprints protected in a fully insulated, climate-controlled workspace that sits flat on the dirt, eliminating OSHA trip hazards.",
+      "Panama City's economy is driven by massive military reconstruction and heavy marine manufacturing. In hurricane-prone coastal zones, standard mobile trailers are liabilities that degrade quickly and require complex setups. Southern Container Solutions delivers commercial-grade 20' and 40' steel office containers built strictly for tough coastal and industrial environments. Keep your military contractors, project managers, and blueprints protected in a fully insulated, climate-controlled workspace that sits flat on the dirt, eliminating trailer stairs to climb.",
     localDeliveryLogistics:
       "We run our specialized winch-loaded trucks along the I-10 corridor directly into the Florida Panhandle. We drop your ground-level office exactly where you need it on your Panama City jobsite, ready for immediate power and completely bypassing the need for blocking or skirting.",
     localClimateSpecs:
@@ -1721,7 +1722,7 @@ const serviceAreaRecords: ServiceAreaRecord[] = [
           "Yes. The 12,000 BTU LG mini split heat pump is wired with dedicated surge protection to defend against unpredictable site power.",
       },
     ],
-    heroImage: "/City-Pages-Pics/123.png",
+    heroImage: "/City-Pages-Pics/IMG_1042.webp",
   },
   {
     slug: "houma-la",
@@ -1990,8 +1991,9 @@ function enrichServiceArea(area: ServiceAreaRecord): ServiceArea {
   };
 }
 
-export const serviceAreas: ServiceArea[] =
-  serviceAreaRecords.map(enrichServiceArea);
+export const serviceAreas: ServiceArea[] = serviceAreaRecords
+  .map(enrichServiceArea)
+  .filter((area) => !TIER3_REDIRECTED_SLUGS.has(area.slug));
 
 export { enrichServiceArea };
 

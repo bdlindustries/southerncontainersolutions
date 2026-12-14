@@ -49,13 +49,13 @@ export default function RentalsPage() {
           <div className="w-full md:w-2/3 text-center md:text-left">
             <h2 className="text-2xl font-black text-slate-950 mb-4">Seamless Commercial Procurement</h2>
             <p className="text-lg text-slate-600 leading-relaxed mb-6">
-              We know how industrial site logistics work. We bypass the corporate red tape you get with massive rental chains so you can get your command center on the dirt tomorrow.
+              We know how industrial site logistics work. We bypass the corporate red tape you get with massive rental chains so you can get your command center on the dirt quickly when inventory allows.
             </p>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
               <li className="flex items-center text-slate-700 font-bold"><ShieldCheck className="w-5 h-5 text-amber-500 mr-2" /> Purchase Orders (POs) Accepted</li>
               <li className="flex items-center text-slate-700 font-bold"><FileText className="w-5 h-5 text-amber-500 mr-2" /> Net-30 Billing for Approved Accounts</li>
               <li className="flex items-center text-slate-700 font-bold"><Truck className="w-5 h-5 text-amber-500 mr-2" /> Rapid Heavy-Duty Delivery</li>
-              <li className="flex items-center text-slate-700 font-bold"><HardHat className="w-5 h-5 text-amber-500 mr-2" /> OSHA Compliant Steps & Ramps</li>
+              <li className="flex items-center text-slate-700 font-bold"><HardHat className="w-5 h-5 text-amber-500 mr-2" /> Ground-level entry — no trailer stairs</li>
             </ul>
           </div>
         </div>

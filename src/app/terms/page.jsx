@@ -39,9 +39,9 @@ export default function TermsPage() {
           accurate and that you are authorized to request quotes for the project described.
         </p>
 
-        <h2>No warranty on site content</h2>
+        <h2>Site content accuracy</h2>
         <p>
-          Site content is provided for general information. While we strive for accuracy, we do not guarantee that every
+          Site content is provided for general information. While we strive for accuracy, we do not represent that every
           description, image, or technical detail is error-free. Published shop specifications govern finished product
           builds unless a custom scope is agreed in writing.
         </p>

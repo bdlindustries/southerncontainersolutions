@@ -102,6 +102,21 @@ export default async function HomePage() {
               </Link>
             </li>
             <li>
+              <Link href="/locations/mandeville-la" className="block rounded-xl border border-slate-200 bg-slate-50 px-5 py-4 font-bold text-slate-900 hover:border-amber-400 hover:text-amber-700 transition-colors">
+                Container offices in Mandeville, LA
+              </Link>
+            </li>
+            <li>
+              <Link href="/locations/slidell-la" className="block rounded-xl border border-slate-200 bg-slate-50 px-5 py-4 font-bold text-slate-900 hover:border-amber-400 hover:text-amber-700 transition-colors">
+                Container offices in Slidell, LA
+              </Link>
+            </li>
+            <li>
+              <Link href="/locations/hammond-la" className="block rounded-xl border border-slate-200 bg-slate-50 px-5 py-4 font-bold text-slate-900 hover:border-amber-400 hover:text-amber-700 transition-colors">
+                Container offices in Hammond, LA
+              </Link>
+            </li>
+            <li>
               <Link href="/rentals" className="block rounded-xl border border-slate-200 bg-slate-50 px-5 py-4 font-bold text-slate-900 hover:border-amber-400 hover:text-amber-700 transition-colors">
                 Container office rentals for jobsites
               </Link>
@@ -206,7 +221,7 @@ export default async function HomePage() {
               </div>
               <h3 className="text-2xl font-black text-white mb-4">Commercial Rentals</h3>
               <p className="text-slate-400 mb-8 leading-relaxed font-medium">
-                Short and long term container office rentals for job sites, disaster recovery, and temporary operational expansions.
+                Container office rentals through our partner Big Rentals for Louisiana jobsites and long-term schedules across the Gulf South.
               </p>
               <Link href="/rentals" className="inline-flex items-center text-amber-500 font-black group-hover:text-amber-400 transition-colors">
                 Explore Rentals <ChevronRight className="w-5 h-5 ml-1" />

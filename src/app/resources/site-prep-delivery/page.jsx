@@ -48,7 +48,7 @@ export default function SitePrepArticle() {
             </div>
             <div>
               <h3 className="text-lg font-bold text-slate-950 mb-2">Can I put a shipping container directly on the grass?</h3>
-              <p className="text-slate-700 leading-relaxed">It is highly discouraged, especially in the Gulf South. Putting a container directly on grass traps moisture against the steel undercarriage, accelerating rust. It also guarantees the container will sink unevenly into the mud over time, causing the heavy steel doors to jam.</p>
+              <p className="text-slate-700 leading-relaxed">It is highly discouraged, especially in the Gulf South. Putting a container directly on grass traps moisture against the steel undercarriage, accelerating rust. It also means the container will likely sink unevenly into the mud over time, causing the heavy steel doors to jam.</p>
             </div>
             <div>
               <h3 className="text-lg font-bold text-slate-950 mb-2">What is the best foundation for a container?</h3>

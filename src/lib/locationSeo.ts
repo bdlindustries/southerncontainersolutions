@@ -46,7 +46,7 @@ export function buildLocationBreadcrumbJsonLd(area: ServiceArea) {
 
 /** Manual neighbors when a section has too few cities in the same bucket. */
 const NEARBY_LOCATION_OVERRIDES: Record<string, string[]> = {
-  "mobile-al": ["theodore-al", "daphne-al", "pascagoula-ms", "pensacola-fl"],
+  "mobile-al": ["theodore-al", "gulfport-ms", "pensacola-fl", "biloxi-ms"],
 };
 
 /** Up to four nearby cities in the same curated directory section. */
@@ -98,7 +98,7 @@ function buildDefaultShopRentalsParagraph(area: ServiceArea): string {
   if (FAR_FROM_COVINGTON_RENTAL_STATES.has(area.state)) {
     return buildFarShopRentalsParagraph(area.city, area.state);
   }
-  return `Ready to buy? Browse published pricing on shipping container offices in our shop. For longer schedules, explore container office rentals on our rentals page or call (985) 251-2316.`;
+  return `Ready to buy? Browse published pricing on shipping container offices in our shop. For shorter jobs closer to Covington, explore container office rentals on our rentals page or call (985) 251-2316.`;
 }
 
 export function enhanceServiceAreaForLocationPage(area: ServiceArea): ServiceArea {

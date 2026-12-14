@@ -5,6 +5,10 @@ import {
   type ServiceArea,
 } from "@/lib/data/serviceAreas";
 import { enhanceServiceAreaForLocationPage } from "@/lib/locationSeo";
+import {
+  STATE_HUB_SLUGS,
+  TIER3_REDIRECTED_SLUGS,
+} from "@/lib/tier3LocationConsolidation";
 
 /** Legacy static location pages from the previous site (public/locations/*.html). */
 export const LEGACY_LOCATION_SLUGS = [
@@ -15,10 +19,8 @@ export const LEGACY_LOCATION_SLUGS = [
   "biloxi-ms",
   "bogalusa-la",
   "bryan-tx",
-  "caddo-la",
   "cameron-la",
   "canton-ms",
-  "columbus-ms",
   "covington-la",
   "daphne-al",
   "decatur-al",
@@ -27,11 +29,8 @@ export const LEGACY_LOCATION_SLUGS = [
   "gonzales-la",
   "gulfport-ms",
   "hammond-la",
-  "hattiesburg-ms",
-  "holly-ridge-la",
   "houma-la",
   "houston-tx",
-  "huntsville-al",
   "jackson-ms",
   "kenner-la",
   "lafayette-la",
@@ -45,22 +44,14 @@ export const LEGACY_LOCATION_SLUGS = [
   "mobile-al",
   "monroe-la",
   "new-orleans-la",
-  "ocean-springs-ms",
-  "orange-tx",
-  "pasadena-tx",
-  "pascagoula-ms",
   "picayune-ms",
-  "port-arthur-tx",
   "port-fourchon-la",
   "prairieville-la",
-  "red-oak-tx",
   "ruston-la",
   "shreveport-la",
   "slidell-la",
   "st-francisville-la",
   "sulphur-la",
-  "temple-tx",
-  "texas-city-tx",
   "thibodaux-la",
   "tyler-tx",
 ] as const;
@@ -125,9 +116,9 @@ function createLegacyServiceArea(slug: string): ServiceArea | null {
     state,
     heroHeadline: `Commercial Jobsite Office Containers in ${city}, ${state}`,
     heroSub: `Turnkey 20' and 40' ground-level mobile offices delivered to ${city}, ${state} jobsites and commercial projects.`,
-    localIndustryFocus: `Southern Container Solutions delivers commercial-grade, climate-controlled container offices built for ${city}, ${state} contractors. Our 20' and 40' steel-framed units provide secure, ground-level workspace for project managers, engineers, and crews without the OSHA trip hazards of traditional trailers on active ${city} industrial sites.`,
+    localIndustryFocus: `Southern Container Solutions delivers commercial-grade, climate-controlled container offices built for ${city}, ${state} contractors. Our 20' and 40' steel-framed units provide secure, ground-level workspace for project managers, engineers, and crews without trailer stairs to climb on active ${city} industrial sites.`,
     localDeliveryLogistics: `We dispatch from our Covington, Louisiana yard with winch-loaded trucks, dropping your office container ground-level at your ${city} jobsite on dirt, gravel, or asphalt, ready for power connection without blocking packages or trailer stair towers.`,
-    heroImage: "/City-Pages-Pics/123.png",
+    heroImage: "/City-Pages-Pics/IMG_1042.webp",
   });
 }
 
@@ -138,7 +129,15 @@ export function getAllLocationSlugs(): string[] {
     ...LEGACY_LOCATION_SLUGS,
   ]);
 
+  for (const slug of TIER3_REDIRECTED_SLUGS) {
+    slugs.delete(slug);
+  }
+
   return [...slugs].sort((a, b) => a.localeCompare(b, "en"));
+}
+
+export function getStateHubSlugs(): string[] {
+  return [...STATE_HUB_SLUGS];
 }
 
 let knownLocationSlugSet: Set<string> | null = null;

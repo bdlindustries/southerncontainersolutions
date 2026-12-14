@@ -46,7 +46,7 @@ export const LOCATION_REGIONS: LocationRegion[] = [
       },
       {
         label: "North Louisiana",
-        slugs: ["monroe-la", "alexandria-la", "shreveport-la", "ruston-la", "caddo-la", "holly-ridge-la", "st-francisville-la"],
+        slugs: ["monroe-la", "alexandria-la", "shreveport-la", "ruston-la", "st-francisville-la"],
       },
     ],
   },
@@ -56,19 +56,11 @@ export const LOCATION_REGIONS: LocationRegion[] = [
     sections: [
       {
         label: "Golden Triangle",
-        slugs: ["beaumont-tx", "orange-tx", "nederland-tx", "port-arthur-tx"],
+        slugs: ["beaumont-tx"],
       },
       {
         label: "Houston Ship Channel",
-        slugs: [
-          "houston-tx",
-          "baytown-tx",
-          "pasadena-tx",
-          "deer-park-tx",
-          "laporte-tx",
-          "channelview-tx",
-          "texas-city-tx",
-        ],
+        slugs: ["houston-tx", "baytown-tx", "channelview-tx"],
       },
       {
         label: "Texas Gulf Coast",
@@ -76,7 +68,7 @@ export const LOCATION_REGIONS: LocationRegion[] = [
       },
       {
         label: "North & Central Texas",
-        slugs: ["victoria-tx", "midlothian-tx", "red-oak-tx", "temple-tx", "bryan-tx", "tyler-tx", "longview-tx", "lufkin-tx"],
+        slugs: ["victoria-tx", "midlothian-tx", "bryan-tx", "tyler-tx", "longview-tx", "lufkin-tx"],
       },
     ],
   },
@@ -86,11 +78,11 @@ export const LOCATION_REGIONS: LocationRegion[] = [
     sections: [
       {
         label: "Gulf Coast",
-        slugs: ["gulfport-ms", "pascagoula-ms", "biloxi-ms", "bay-st-louis-ms", "ocean-springs-ms", "picayune-ms"],
+        slugs: ["gulfport-ms", "biloxi-ms", "bay-st-louis-ms", "picayune-ms"],
       },
       {
         label: "Central Mississippi",
-        slugs: ["jackson-ms", "columbus-ms", "canton-ms", "hattiesburg-ms"],
+        slugs: ["jackson-ms", "canton-ms"],
       },
     ],
   },
@@ -100,11 +92,11 @@ export const LOCATION_REGIONS: LocationRegion[] = [
     sections: [
       {
         label: "Gulf Coast",
-        slugs: ["mobile-al", "theodore-al", "daphne-al"],
+        slugs: ["mobile-al", "theodore-al"],
       },
       {
         label: "North Alabama",
-        slugs: ["huntsville-al", "decatur-al"],
+        slugs: ["decatur-al"],
       },
     ],
   },
@@ -114,7 +106,7 @@ export const LOCATION_REGIONS: LocationRegion[] = [
     sections: [
       {
         label: "Florida Panhandle",
-        slugs: ["pensacola-fl", "panama-city-fl"],
+        slugs: ["pensacola-fl"],
       },
     ],
   },

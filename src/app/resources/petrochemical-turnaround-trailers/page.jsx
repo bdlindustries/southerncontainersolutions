@@ -45,7 +45,7 @@ export default function PetrochemicalTurnaroundArticle() {
           </p>
           <h3>The Problem with Wheeled Trailers on Industrial Sites</h3>
           <p>
-            Traditional mobile offices sit on chassis and wheels. To make them safe for use, they require complex blocking, tie downs, and sprawling OSHA compliant stair towers. On a crowded refinery footprint, this eats up valuable staging space and introduces severe trip hazards for crews working in heavy PPE. Furthermore, standard trailer electrical systems are often limited to 20 amp twist lock plugs which frequently trip and fail under the load of temporary site power.
+            Traditional mobile offices sit on chassis and wheels. To make them safe for use, they require complex blocking, tie downs, and sprawling stair towers. On a crowded refinery footprint, this eats up valuable staging space and introduces severe trip hazards for crews working in heavy PPE. Furthermore, standard trailer electrical systems are often limited to 20 amp twist lock plugs which frequently trip and fail under the load of temporary site power.
           </p>
           <h3>The Ground Level Steel Solution</h3>
           <p>
@@ -53,7 +53,7 @@ export default function PetrochemicalTurnaroundArticle() {
           </p>
           <h3>Supporting the Heavy Petrochemical Corridors</h3>
           <p>
-            From the Golden Triangle refineries in <a href="/service-areas/beaumont-tx">Beaumont</a> and <a href="/service-areas/port-arthur-tx">Port Arthur</a>, to the massive chemical complexes running through <a href="/service-areas/geismar-la">Geismar</a> and the <a href="/service-areas/pasadena-tx">Pasadena</a> Ship Channel corridor, we provide project managers with highly secure climate stable infrastructure engineered for the harshest environments.
+            From the Golden Triangle refineries in <a href="/locations/beaumont-tx">Beaumont</a> and our <a href="/locations/texas">Texas</a> delivery hub, to the massive chemical complexes running through <a href="/locations/geismar-la">Geismar</a> and the Houston Ship Channel corridor, we provide project managers with highly secure climate stable infrastructure engineered for the harshest environments.
           </p>
 
           <hr className="my-12 border-slate-200" />
