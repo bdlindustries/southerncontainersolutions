@@ -3,22 +3,35 @@ import { ShoppingCart, ChevronRight, PackageOpen } from "lucide-react";
 import { listingImageUrls, getProductPathSlug } from "@/lib/data";
 import { getFeaturedInventory } from "@/lib/firebase";
 import { pageOpenGraph } from "@/lib/pageOpenGraph";
+import { getLiveInventory } from "@/lib/firebase";
+import {
+  buildHomeMetadataTitle,
+  HOME_META_DESCRIPTION,
+} from "@/lib/containerOfficesMetadata";
+import { getMinOfficePrice } from "@/lib/officeProducts";
 
 export const dynamic = 'force-dynamic';
 
-export const metadata = {
-  title: "Container Offices Louisiana | Southern Container Solutions",
-  description:
-    "Shipping container offices built in Covington, LA. Climate-controlled 20' and 40' units for jobsites across LA, TX, MS, and AL. Shop pricing online.",
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: pageOpenGraph("/", {
-    title: "Container Offices Louisiana | Southern Container Solutions",
-    description:
-      "Shipping container offices built in Covington, LA. Climate-controlled 20' and 40' units for jobsites across LA, TX, MS, and AL.",
-  }),
-};
+export async function generateMetadata() {
+  const inventory = await getLiveInventory();
+  const title = buildHomeMetadataTitle(getMinOfficePrice(inventory));
+  return {
+    title,
+    description: HOME_META_DESCRIPTION,
+    alternates: {
+      canonical: "/",
+    },
+    openGraph: pageOpenGraph("/", {
+      title,
+      description: HOME_META_DESCRIPTION,
+    }),
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: HOME_META_DESCRIPTION,
+    },
+  };
+}
 
 export default async function HomePage() {
   const featuredInventory = await getFeaturedInventory(2);
@@ -75,8 +88,13 @@ export default async function HomePage() {
           </div>
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
             <li>
-              <Link href="/shop" className="block rounded-xl border border-slate-200 bg-slate-50 px-5 py-4 font-bold text-slate-900 hover:border-amber-400 hover:text-amber-700 transition-colors">
+              <Link href="/container-offices" className="block rounded-xl border border-slate-200 bg-slate-50 px-5 py-4 font-bold text-slate-900 hover:border-amber-400 hover:text-amber-700 transition-colors">
                 Shipping container offices for sale
+              </Link>
+            </li>
+            <li>
+              <Link href="/locations/covington-la" className="block rounded-xl border border-slate-200 bg-slate-50 px-5 py-4 font-bold text-slate-900 hover:border-amber-400 hover:text-amber-700 transition-colors">
+                Container offices in Covington, LA
               </Link>
             </li>
             <li>

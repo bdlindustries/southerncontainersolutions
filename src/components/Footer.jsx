@@ -45,6 +45,11 @@ export default function Footer() {
           <h4 className="text-white font-bold mb-6 uppercase tracking-wider text-sm">Navigation</h4>
           <ul className="space-y-3 text-sm font-medium">
             <li>
+              <Link href="/container-offices" className="hover:text-amber-500 transition-colors">
+                Container Offices
+              </Link>
+            </li>
+            <li>
               <Link href="/shop" className="hover:text-amber-500 transition-colors">
                 Shop Products
               </Link>

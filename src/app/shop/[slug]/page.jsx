@@ -9,6 +9,7 @@ import ProductImageGallery from "@/components/ProductImageGallery";
 import { buildShopProductJsonLd, productOpenGraphImages } from "@/lib/shopProductJsonLd";
 import { pageOpenGraph } from "@/lib/pageOpenGraph";
 import { LEGACY_SHOP_SLUG_BY_DOC_ID } from "@/lib/productSlugFixes";
+import { isOfficeCatalogProduct } from "@/lib/officeProducts";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -119,9 +120,20 @@ export default async function ProductDetailPage({ params }) {
                 </div>
               </div>
 
-              <p className="text-slate-600 text-lg leading-relaxed mb-8 whitespace-pre-line">
+              <p className="text-slate-600 text-lg leading-relaxed mb-4 whitespace-pre-line">
                 {product.listingDescription || product.description}
               </p>
+
+              {isOfficeCatalogProduct(product) ? (
+                <p className="mb-8">
+                  <Link
+                    href="/container-offices"
+                    className="text-sm font-bold text-amber-700 underline hover:text-amber-800"
+                  >
+                    Compare all container office models
+                  </Link>
+                </p>
+              ) : null}
 
               <h2 className="text-sm font-black text-slate-950 uppercase tracking-widest border-b border-slate-200 pb-2 mb-4">
                 Standard features

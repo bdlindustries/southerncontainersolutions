@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowLeft, HardHat, PackageOpen } from 'lucide-react';
 import { pageOpenGraph } from '@/lib/pageOpenGraph';
+import ResourceOfficeCrossLink from '@/components/ResourceOfficeCrossLink';
 
 export const metadata = {
   title: 'Petrochemical Turnaround Trailers vs Ground Level Container Offices | Southern Container Solutions',
@@ -56,6 +57,8 @@ export default function PetrochemicalTurnaroundArticle() {
           </p>
 
           <hr className="my-12 border-slate-200" />
+
+          <ResourceOfficeCrossLink />
 
           <div className="bg-slate-950 rounded-2xl p-8 text-center not-prose">
             <div className="w-16 h-16 bg-amber-500 rounded-full flex items-center justify-center mx-auto mb-4">

@@ -5,18 +5,25 @@ import { getLiveInventory } from "@/lib/firebase";
 import { pageOpenGraph } from "@/lib/pageOpenGraph";
 import { SHOP_BUYER_GUIDE_PARAGRAPHS } from "@/lib/shopPageContent";
 
+const SHOP_TITLE = "Container Office & Climate Storage Prices | In-Stock Units";
+const SHOP_DESCRIPTION =
+  "Published prices on finished 20' and 40' container offices, an office/storage combo and climate-controlled storage containers. Built in Covington, LA. Freight quoted.";
+
 export const metadata = {
-  title: "Shipping Container Offices for Sale | Southern Container",
-  description:
-    "Shop 20' and 40' climate-controlled shipping container offices with upfront pricing. Built in Covington, LA and delivered across the Gulf South.",
+  title: SHOP_TITLE,
+  description: SHOP_DESCRIPTION,
   alternates: {
     canonical: "/shop",
   },
   openGraph: pageOpenGraph("/shop", {
-    title: "Shipping Container Offices for Sale | Southern Container",
-    description:
-      "Shop 20' and 40' climate-controlled shipping container offices with upfront pricing. Built in Covington, LA and delivered across the Gulf South.",
+    title: SHOP_TITLE,
+    description: SHOP_DESCRIPTION,
   }),
+  twitter: {
+    card: "summary_large_image",
+    title: SHOP_TITLE,
+    description: SHOP_DESCRIPTION,
+  },
 };
 
 export default async function ShopPage() {
@@ -31,10 +38,14 @@ export default async function ShopPage() {
             <span>Turn Key Mobile Offices</span>
           </div>
           <h1 className="text-4xl md:text-6xl font-black text-white leading-tight mb-6 max-w-4xl">
-            Shipping Container Offices for Sale
+            Container Office &amp; Climate Storage Inventory
           </h1>
           <p className="text-xl text-slate-300 font-medium max-w-3xl leading-relaxed">
-            Office containers for sale with published pricing on 20&apos; and 40&apos; climate-controlled builds. Finished shipping container offices built in Covington, Louisiana and delivered across the Gulf South.
+            Published prices on every in-stock unit: finished offices, our office/storage combo, and climate-controlled storage containers. Comparing sizes and features?{" "}
+            <Link href="/container-offices" className="text-amber-400 font-bold underline hover:text-amber-300">
+              See our guide to shipping container offices
+            </Link>
+            .
           </p>
         </div>
       </header>
@@ -139,7 +150,18 @@ export default async function ShopPage() {
         <section className="mb-20">
           <h2 className="text-3xl font-black text-slate-950 mb-6">Buying a Shipping Container Office</h2>
           <div className="max-w-3xl space-y-6 text-slate-700 text-lg leading-relaxed">
-            {SHOP_BUYER_GUIDE_PARAGRAPHS.map((paragraph) => (
+            <p>
+              Southern Container Solutions builds and sells{" "}
+              <Link href="/container-offices" className="font-bold text-amber-700 underline hover:text-amber-800">
+                finished shipping container offices
+              </Link>{" "}
+              from our yard in Covington, Louisiana. Each office starts from a one-trip Corten steel
+              container and is outfitted as a turnkey jobsite workspace—not a bare box. Standard office
+              builds include insulated walls, HVAC, moisture-resistant interior panels, LED lighting, a
+              jobsite electrical package, sliding windows with security bars, a steel man door, and
+              operational cargo doors so crews can walk in at ground level without trailer stairs.
+            </p>
+            {SHOP_BUYER_GUIDE_PARAGRAPHS.slice(1).map((paragraph) => (
               <p key={paragraph.slice(0, 48)}>{paragraph}</p>
             ))}
           </div>

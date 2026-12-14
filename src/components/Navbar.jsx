@@ -9,6 +9,7 @@ export default function Navbar() {
   const pathname = usePathname();
 
   const primaryLinks = [
+    { path: '/container-offices', label: 'Container Offices' },
     { path: '/shop', label: 'Shop Products' },
     { path: '/rentals', label: 'Rentals' },
     { path: '/custom-builds', label: 'Custom Builds' },
@@ -35,7 +36,7 @@ export default function Navbar() {
           <span className="flex items-center"><Truck className="w-3 h-3 mr-1 text-amber-500" /> Nationwide Delivery</span>
         </div>
         <div className="flex space-x-6">
-          <a href="tel:985-251-2316" className="hover:text-white transition-colors flex items-center">
+          <a href="tel:+19852512316" className="hover:text-white transition-colors flex items-center">
             <Phone className="w-3 h-3 mr-1" /> (985) 251-2316
           </a>
         </div>

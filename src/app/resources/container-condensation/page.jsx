@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowLeft, CheckCircle2, AlertTriangle, PackageOpen } from 'lucide-react';
 import { pageOpenGraph } from '@/lib/pageOpenGraph';
+import ResourceOfficeCrossLink from '@/components/ResourceOfficeCrossLink';
 
 export const metadata = {
   title: 'Stop Shipping Container Condensation: The Only Insulation Method That Works in the South',
@@ -102,6 +103,8 @@ export default function ContainerCondensationArticle() {
           </p>
 
           <hr className="my-12 border-slate-200" />
+
+          <ResourceOfficeCrossLink />
 
           <div className="bg-slate-950 rounded-2xl p-8 text-center not-prose">
             <h3 className="text-2xl font-black text-white mb-4">Ready for a Build That Won&apos;t Rot?</h3>

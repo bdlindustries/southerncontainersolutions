@@ -188,10 +188,17 @@ export default function ServiceAreaLanding({ area }) {
             </h2>
             <p className="text-slate-800 text-lg leading-relaxed">
               {area.localShopRentalsParagraph}{" "}
+              <Link
+                href="/container-offices"
+                className="font-bold text-amber-700 hover:text-amber-800 underline"
+              >
+                shipping container offices for sale
+              </Link>
+              ,{" "}
               <Link href="/shop" className="font-bold text-amber-700 hover:text-amber-800 underline">
-                Shop offices
-              </Link>{" "}
-              and{" "}
+                shop inventory
+              </Link>
+              , and{" "}
               <Link href="/rentals" className="font-bold text-amber-700 hover:text-amber-800 underline">
                 rentals
               </Link>
