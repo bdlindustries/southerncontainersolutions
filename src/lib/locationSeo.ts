@@ -8,6 +8,7 @@ import {
   TIER1_LOCATION_CONTENT,
   TIER1_LOCATION_SLUGS,
 } from "@/lib/data/tier1LocationContent";
+import { formatCatalogUsd, getMinOfficePrice } from "@/lib/officeProducts";
 
 export function buildLocationPageTitle(city: string, state: string): string {
   const long = `Shipping Container Offices in ${city}, ${state} | Southern Container Solutions`;
@@ -111,7 +112,34 @@ function buildDefaultShopRentalsParagraph(area: ServiceArea): string {
 
 const TIER1_SLUG_SET = new Set<string>(TIER1_LOCATION_SLUGS);
 
-export function getLocationPageMetadata(area: ServiceArea): {
+const PHONE_DISPLAY = "(985) 251-2316";
+
+function truncateMetaDescription(text: string, max = 160): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return `${(lastSpace > 120 ? cut.slice(0, lastSpace) : cut).trim()}.`;
+}
+
+export function buildDefaultLocationMetaDescription(
+  city: string,
+  state: string,
+  minOfficePrice: number | null,
+): string {
+  const priceLabel =
+    minOfficePrice != null ? formatCatalogUsd(minOfficePrice) : null;
+  const pricePhrase = priceLabel
+    ? `published from ${priceLabel}`
+    : "published shop pricing";
+  return truncateMetaDescription(
+    `Finished container offices for ${city}, ${state}—${pricePhrase}, built in Covington, LA. Ground-level steel jobsite offices. ${PHONE_DISPLAY}.`,
+  );
+}
+
+export function getLocationPageMetadata(
+  area: ServiceArea,
+  inventory?: unknown[],
+): {
   title: string;
   description: string;
 } {
@@ -121,9 +149,11 @@ export function getLocationPageMetadata(area: ServiceArea): {
       description: area.locationMetaDescription,
     };
   }
+  const minPrice =
+    inventory != null ? getMinOfficePrice(inventory) : getMinOfficePrice([]);
   return {
     title: buildLocationPageTitle(area.city, area.state),
-    description: area.heroSub,
+    description: buildDefaultLocationMetaDescription(area.city, area.state, minPrice),
   };
 }
 

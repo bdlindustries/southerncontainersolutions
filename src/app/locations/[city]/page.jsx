@@ -18,6 +18,28 @@ import {
 import { resolveLocationOfficeSummary } from "@/lib/locationOfficeSummary";
 import { getLiveInventory } from "@/lib/firebase";
 
+async function metadataForLocation(cityParam) {
+  if (!isKnownLocationSlug(cityParam)) return { title: "Service Area Not Found" };
+  const area = resolveLocationArea(cityParam);
+  if (!area) return { title: "Service Area Not Found" };
+  const inventory = await getLiveInventory();
+  const canonicalSlug = normalizeLocationSlug(area.slug);
+  const path = `/locations/${canonicalSlug}`;
+  const { title: pageTitle, description: pageDescription } = getLocationPageMetadata(
+    area,
+    inventory,
+  );
+  return {
+    title: pageTitle,
+    description: pageDescription,
+    alternates: { canonical: path },
+    openGraph: pageOpenGraph(path, {
+      title: pageTitle,
+      description: pageDescription,
+    }),
+  };
+}
+
 export const dynamicParams = false;
 
 export async function generateStaticParams() {
@@ -26,29 +48,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { city } = await params;
-  if (!isKnownLocationSlug(city)) {
-    return { title: "Service Area Not Found" };
-  }
-  const area = resolveLocationArea(city);
-  if (!area) return { title: "Service Area Not Found" };
-
-  const canonicalSlug = normalizeLocationSlug(area.slug);
-
-  const path = `/locations/${canonicalSlug}`;
-
-  const { title: pageTitle, description: pageDescription } = getLocationPageMetadata(area);
-
-  return {
-    title: pageTitle,
-    description: pageDescription,
-    alternates: {
-      canonical: path,
-    },
-    openGraph: pageOpenGraph(path, {
-      title: pageTitle,
-      description: pageDescription,
-    }),
-  };
+  return metadataForLocation(city);
 }
 
 export default async function LocationPage({ params }) {

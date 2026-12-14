@@ -9,7 +9,7 @@ import ScsImage, { SCS_IMAGE_SIZES_CARD } from "@/components/ScsImage";
 
 const SHOP_TITLE = "Container Office & Climate Storage Prices | In-Stock Units";
 const SHOP_DESCRIPTION =
-  "Published prices on finished 20' and 40' container offices, an office/storage combo and climate-controlled storage containers. Built in Covington, LA. Freight quoted.";
+  "Published prices on 20' and 40' container offices, office/storage combo, and climate storage—built in Covington, LA. Freight quoted by distance. (985) 251-2316.";
 
 export const metadata = {
   title: SHOP_TITLE,

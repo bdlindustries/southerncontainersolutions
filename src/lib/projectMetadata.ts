@@ -45,7 +45,7 @@ export function buildProjectsIndexMetadata() {
   const path = "/projects";
   const title = "Container Office Projects & Deliveries | Southern Container";
   const description =
-    "Real container office and climate storage deliveries across Louisiana and the Gulf South. (985) 251-2316.";
+    "Louisiana container office and climate storage deliveries—Plaquemines LNG and CP2 LNG included—with tilt-bed placement. Built in Covington. (985) 251-2316.";
 
   return {
     title,

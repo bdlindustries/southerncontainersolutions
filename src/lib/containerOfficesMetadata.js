@@ -63,4 +63,4 @@ export function buildHomeMetadataTitle(minPrice) {
 }
 
 export const HOME_META_DESCRIPTION =
-  "Finished container offices built in Covington, LA: spray-foam insulated, LG mini-split, PVC interior. Published prices; in-stock units ship ready. (985) 251-2316";
+  "Finished container offices built in Covington, LA—spray foam, LG mini-split, PVC interior. Published prices; in-stock units ready to ship. (985) 251-2316.";

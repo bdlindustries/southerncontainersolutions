@@ -1,0 +1,326 @@
+# Tier 3 — one-hop /service-areas and root URLs (generated; do not edit by hand)
+
+[[redirects]]
+  from = "/service-areas/deer-park-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/deer-park-tx.html"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/deer-park-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/laporte-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/laporte-tx.html"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/laporte-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/nederland-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/nederland-tx.html"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/nederland-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/orange-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/orange-tx.html"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/orange-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/pasadena-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/pasadena-tx.html"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pasadena-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/port-arthur-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/port-arthur-tx.html"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/port-arthur-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/red-oak-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/red-oak-tx.html"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/red-oak-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/temple-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/temple-tx.html"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/temple-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/texas-city-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/texas-city-tx.html"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/texas-city-tx"
+  to = "/locations/texas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/columbus-ms"
+  to = "/locations/mississippi"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/columbus-ms.html"
+  to = "/locations/mississippi"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/columbus-ms"
+  to = "/locations/mississippi"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/hattiesburg-ms"
+  to = "/locations/mississippi"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/hattiesburg-ms.html"
+  to = "/locations/mississippi"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/hattiesburg-ms"
+  to = "/locations/mississippi"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/ocean-springs-ms"
+  to = "/locations/mississippi"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/ocean-springs-ms.html"
+  to = "/locations/mississippi"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ocean-springs-ms"
+  to = "/locations/mississippi"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/pascagoula-ms"
+  to = "/locations/mississippi"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/pascagoula-ms.html"
+  to = "/locations/mississippi"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/pascagoula-ms"
+  to = "/locations/mississippi"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/daphne-al"
+  to = "/locations/alabama"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/daphne-al.html"
+  to = "/locations/alabama"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/daphne-al"
+  to = "/locations/alabama"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/huntsville-al"
+  to = "/locations/alabama"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/huntsville-al.html"
+  to = "/locations/alabama"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/huntsville-al"
+  to = "/locations/alabama"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/panama-city-fl"
+  to = "/locations/florida"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/panama-city-fl.html"
+  to = "/locations/florida"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/panama-city-fl"
+  to = "/locations/florida"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/caddo-la"
+  to = "/locations/shreveport-la"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/caddo-la.html"
+  to = "/locations/shreveport-la"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/caddo-la"
+  to = "/locations/shreveport-la"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/holly-ridge-la"
+  to = "/locations/monroe-la"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas/holly-ridge-la.html"
+  to = "/locations/monroe-la"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/holly-ridge-la"
+  to = "/locations/monroe-la"
+  status = 301
+  force = true
+

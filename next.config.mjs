@@ -5,16 +5,15 @@ import { TIER3_LOCATION_REDIRECTS } from "./src/lib/tier3LocationConsolidation.t
 function buildTier3LocationRedirects() {
   const rows = [];
   for (const { slug, destination } of TIER3_LOCATION_REDIRECTS) {
-    rows.push({
-      source: `/locations/${slug}`,
-      destination,
-      permanent: true,
-    });
-    rows.push({
-      source: `/service-areas/${slug}`,
-      destination,
-      permanent: true,
-    });
+    for (const source of [
+      `/locations/${slug}`,
+      `/locations/${slug}.html`,
+      `/service-areas/${slug}`,
+      `/service-areas/${slug}.html`,
+      `/${slug}`,
+    ]) {
+      rows.push({ source, destination, permanent: true });
+    }
   }
   return rows;
 }
