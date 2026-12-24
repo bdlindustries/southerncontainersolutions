@@ -1,4 +1,5 @@
 import { getOfficeProductById } from "@/lib/officeProducts";
+import { availabilityTableText } from "@/lib/siteMessages";
 
 /**
  * Comparison rows for /container-offices. Prices and availability from live product data.
@@ -8,7 +9,7 @@ export function buildOfficeComparisonRows(products) {
   const p40 = getOfficeProductById(products, "scs-40-office");
   const combo = getOfficeProductById(products, "scs-40-combo");
 
-  const price = (p) => (p?.priceStr ? `${p.priceStr} + Freight` : "See shop");
+  const price = (p) => (p?.priceStr ? `${p.priceStr} + freight` : "See shop");
 
   return [
     {
@@ -68,9 +69,9 @@ export function buildOfficeComparisonRows(products) {
     },
     {
       label: "Availability",
-      col20: p20?.availability ?? "See shop",
-      col40: p40?.availability ?? "See shop",
-      colCombo: combo?.availability ?? "See shop",
+      col20: availabilityTableText(p20?.availability),
+      col40: availabilityTableText(p40?.availability),
+      colCombo: availabilityTableText(combo?.availability),
     },
   ];
 }

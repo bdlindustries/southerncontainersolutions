@@ -1,6 +1,7 @@
 import { DEFAULT_OG_IMAGE } from "@/lib/defaultSocialMetadata";
 import { pageOpenGraph as pageOg } from "@/lib/pageOpenGraph";
 import { pickFortyClimateOgImage } from "@/lib/climateStorageProducts";
+import { PHONE_DISPLAY } from "@/lib/phone";
 
 const PATH = "/climate-controlled-storage-containers";
 
@@ -8,7 +9,7 @@ export const CLIMATE_STORAGE_PAGE_TITLE =
   "Climate-Controlled Storage Containers for Sale | 20' & 40'";
 
 export const CLIMATE_STORAGE_META_DESCRIPTION =
-  "20' and 40' climate-controlled storage containers built in Covington, LA: 2-inch spray foam, LG mini-split, LED light and panel. Published prices. (985) 251-2316";
+  `20' and 40' climate-controlled storage containers built in Covington, LA: 2-inch spray foam, LG mini-split, LED light and panel. Published prices. ${PHONE_DISPLAY}`;
 
 export function buildClimateStoragePageMetadata(products) {
   const remoteOg = pickFortyClimateOgImage(products);

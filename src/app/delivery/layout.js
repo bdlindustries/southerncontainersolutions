@@ -3,7 +3,7 @@ import { pageOpenGraph } from "@/lib/pageOpenGraph";
 export const metadata = {
   title: "Container Office Delivery Quotes | Southern Container Solutions",
   description:
-    "Get transparent delivery quotes for shipping container offices nationwide. Tilt-bed placement coordinated from Covington, LA with no freight markups.",
+    "Delivery quotes for container offices built in Covington, LA and delivered across the Gulf South and the continental US. Tilt-bed freight, no markups.",
   alternates: {
     canonical: "/delivery",
   },

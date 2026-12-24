@@ -51,8 +51,8 @@ export const GALLERY_IMAGES: GalleryImage[] = [
   },
   {
     src: "/deliveries/cameron-cp2/delivery-4.webp",
-    alt: "Exterior of finished climate-controlled container",
-    caption: "Climate-controlled exterior",
+    alt: "Open cargo doors showing the closed-cell spray foam interior of a climate-controlled container",
+    caption: "Spray-foamed interior",
     projectSlug: "cameron-parish-climate-storage",
     width: 768,
     height: 1024,

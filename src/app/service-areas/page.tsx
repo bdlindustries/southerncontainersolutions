@@ -13,17 +13,17 @@ export const metadata = {
 
 export default function ServiceAreasHubPage() {
   return (
-    <div className="min-h-screen bg-slate-50 animate-in fade-in duration-300">
-      <header className="bg-slate-950 py-16 md:py-20 border-b-4 border-amber-500">
+    <div className="min-h-screen bg-bone animate-in fade-in duration-300">
+      <header className="bg-concrete py-16 md:py-20 border-b-4 border-accent">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <div className="inline-flex items-center gap-2 bg-slate-900 border border-slate-700 text-slate-300 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest mb-6">
-            <MapPin className="w-4 h-4 text-amber-500" />
+          <div className="inline-flex items-center gap-2 bg-white border border-edge text-subtle px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest mb-6">
+            <MapPin className="w-4 h-4 text-accent" />
             <span>Gulf Coast Coverage</span>
           </div>
-          <h1 className="text-4xl md:text-5xl font-black text-white leading-tight mb-6">
+          <h1 className="text-4xl md:text-5xl font-extrabold text-ink leading-tight mb-6">
             Areas We Serve
           </h1>
-          <p className="text-lg md:text-xl text-slate-300 font-medium max-w-3xl leading-relaxed">
+          <p className="text-lg md:text-xl text-subtle font-medium max-w-3xl leading-relaxed">
             Southern Container Solutions delivers heavy-duty, ground-level office containers to
             commercial construction, maritime, and petrochemical sites across the Gulf Coast. Browse
             our service areas below for local delivery logistics, jobsite specs, and turnkey mobile
@@ -38,9 +38,9 @@ export default function ServiceAreasHubPage() {
             <Link
               key={area.slug}
               href={getServiceAreaHref(area)}
-              className="group flex items-center justify-center min-h-[5rem] bg-white border border-slate-200 rounded-xl p-6 shadow-sm transition-all hover:bg-gray-50 hover:border-amber-500/50 hover:shadow-md"
+              className="group flex items-center justify-center min-h-[5rem] bg-white border border-edge rounded p-6 transition-all hover:bg-concrete hover:border-accent/50"
             >
-              <span className="text-lg font-black text-slate-950 group-hover:text-amber-600 transition-colors text-center">
+              <span className="text-lg font-extrabold text-ink group-hover:text-accent transition-colors text-center">
                 {area.city}, {area.state}
               </span>
             </Link>

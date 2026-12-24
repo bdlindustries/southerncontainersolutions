@@ -1,8 +1,8 @@
 import { pageOpenGraph } from "@/lib/pageOpenGraph";
 import type { StateHubSlug } from "@/lib/tier3LocationConsolidation";
 import { getStateHubMeta } from "@/lib/stateHubConfig";
+import { PHONE_DISPLAY as PHONE } from "@/lib/phone";
 
-const PHONE = "(985) 251-2316";
 
 export function buildStateHubMetadata(hub: StateHubSlug) {
   const { stateName } = getStateHubMeta(hub);

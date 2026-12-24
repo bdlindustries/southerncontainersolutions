@@ -8,9 +8,9 @@ export default function ProjectGallery({ images = [] }) {
       {images.map((image, index) => (
         <figure
           key={image.src}
-          className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm"
+          className="bg-white rounded border border-edge overflow-hidden"
         >
-          <div className="relative w-full aspect-[4/3] bg-slate-100">
+          <div className="relative w-full aspect-[4/3] bg-concrete">
             <ScsImage
               src={image.src}
               alt={image.alt}
@@ -21,7 +21,7 @@ export default function ProjectGallery({ images = [] }) {
             />
           </div>
           {image.caption ? (
-            <figcaption className="px-4 py-3 text-sm font-medium text-slate-600 border-t border-slate-100">
+            <figcaption className="px-4 py-3 text-sm font-medium text-subtle border-t border-edge">
               {image.caption}
             </figcaption>
           ) : null}

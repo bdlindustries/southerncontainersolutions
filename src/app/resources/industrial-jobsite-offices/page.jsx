@@ -15,19 +15,19 @@ export const metadata = {
 
 export default function IndustrialOfficesArticle() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-bone">
       
-      <div className="bg-slate-950 py-16 md:py-24 border-b-4 border-amber-500">
+      <div className="bg-concrete py-16 md:py-24 border-b-4 border-accent">
         <div className="max-w-4xl mx-auto px-4 md:px-8">
-          <Link className="inline-flex items-center text-amber-500 hover:text-amber-400 font-bold text-sm mb-8 transition-colors" href="/resources">
+          <Link className="inline-flex items-center text-accent hover:text-accent font-bold text-sm mb-8 transition-colors" href="/resources">
             <ArrowLeft className="w-4 h-4 mr-2"/> Back to Resources
           </Link>
-          <h1 className="text-3xl md:text-5xl font-black text-white leading-tight mb-6">
+          <h1 className="text-3xl md:text-5xl font-extrabold text-ink leading-tight mb-6">
             Mega Project Jobsite Offices: Container Specs for Data Centers & Industrial Sites
           </h1>
-          <div className="flex items-center gap-4 text-slate-400 text-sm font-medium border-t border-slate-800 pt-6">
+          <div className="flex items-center gap-4 text-subtle text-sm font-medium border-t border-edge pt-6">
             <div className="flex items-center gap-2">
-              <PackageOpen className="w-5 h-5 text-amber-500"/>
+              <PackageOpen className="w-5 h-5 text-accent"/>
               <span>Southern Container Solutions</span>
             </div>
             <span>•</span>
@@ -39,26 +39,26 @@ export default function IndustrialOfficesArticle() {
       <div className="max-w-4xl mx-auto px-4 md:px-8 py-12 md:py-16">
         
         
-        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 md:p-8 mb-12 shadow-sm">
-          <h2 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-6">Executive Summary For Procurement</h2>
+        <div className="bg-white border border-edge rounded p-6 md:p-8 mb-12">
+          <h2 className="text-xs font-extrabold text-subtle uppercase tracking-widest mb-6">Executive Summary For Procurement</h2>
           <div className="space-y-6">
             <div>
-              <h3 className="text-lg font-bold text-slate-950 mb-2">Why choose containers over traditional modular trailers?</h3>
-              <p className="text-slate-700 leading-relaxed">Security and durability. Standard modular trailers use thin wood and fiberglass siding, making them highly vulnerable to break ins and severe weather. Corten steel shipping containers provide vault like security for expensive engineering equipment, servers, and sensitive blueprints on high value industrial sites.</p>
+              <h3 className="text-lg font-bold text-ink mb-2">Why choose containers over traditional modular trailers?</h3>
+              <p className="text-ink leading-relaxed">Security and durability. Standard modular trailers use thin wood and fiberglass siding, making them highly vulnerable to break ins and severe weather. Corten steel shipping containers provide vault like security for expensive engineering equipment, servers, and sensitive blueprints on high value industrial sites.</p>
             </div>
             <div>
-              <h3 className="text-lg font-bold text-slate-950 mb-2">Can container offices handle Texas and Louisiana heat?</h3>
-              <p className="text-slate-700 leading-relaxed">Yes, if insulated properly. Our industrial builds utilize closed cell spray foam to create a 100% thermal and vapor barrier. This allows standard HVAC units to easily maintain 70 degree interior temperatures even when the exterior steel hits 130 degrees in the summer sun.</p>
+              <h3 className="text-lg font-bold text-ink mb-2">Can container offices handle Texas and Louisiana heat?</h3>
+              <p className="text-ink leading-relaxed">Yes, if insulated properly. Our industrial builds utilize closed cell spray foam to create a 100% thermal and vapor barrier. This allows standard HVAC units to easily maintain 70 degree interior temperatures even when the exterior steel hits 130 degrees in the summer sun.</p>
             </div>
             <div>
-              <h3 className="text-lg font-bold text-slate-950 mb-2">Are they scalable for multi phase mega projects?</h3>
-              <p className="text-slate-700 leading-relaxed">Absolutely. Because they are designed for global freight, container offices can be deployed, stacked, and relocated across different phases of a mega project without structural degradation, making them the ultimate mobile command center.</p>
+              <h3 className="text-lg font-bold text-ink mb-2">Are they scalable for multi phase mega projects?</h3>
+              <p className="text-ink leading-relaxed">Absolutely. Because they are designed for global freight, container offices can be deployed, stacked, and relocated across different phases of a mega project without structural degradation, making them the ultimate mobile command center.</p>
             </div>
           </div>
         </div>
 
         
-        <article className="prose prose-lg prose-slate max-w-none prose-headings:font-black prose-h2:text-3xl prose-h3:text-2xl prose-a:text-blue-600 prose-a:underline hover:prose-a:text-blue-800 prose-img:rounded-xl">
+        <article className="prose max-w-none">
           <h2>The Infrastructure Boom Demands Better Jobsite Hubs</h2>
           <p>
             The Gulf South and Texas are currently experiencing a historic boom in mega projects, specifically AI data centers, LNG export terminals, and advanced manufacturing facilities. These aren&apos;t standard commercial builds; these are multi year, multi billion dollar operations.
@@ -93,24 +93,24 @@ export default function IndustrialOfficesArticle() {
 
           <h3>Supporting the South&apos;s Industrial Corridors</h3>
           <p>
-            We engineer command centers specifically for the Gulf South&apos;s heavy industrial boom. From the massive LNG export terminals in <a href="/locations/lake-charles-la">Lake Charles</a> and our <a href="/locations/texas">Texas</a> hub, to continuous chemical plant turnarounds in <a href="/locations/geismar-la">Geismar</a> and along the Houston Ship Channel, project managers rely on our climate-stable container offices with published electrical packages to keep their engineering teams secure and fully operational on the most demanding sites in the country.
+            We engineer command centers specifically for the Gulf South&apos;s heavy industrial boom. From the massive LNG export terminals in <Link href="/locations/lake-charles-la">Lake Charles</Link> and our <Link href="/locations/texas">Texas</Link> hub, to continuous chemical plant turnarounds in <Link href="/locations/geismar-la">Geismar</Link> and along the Houston Ship Channel, project managers rely on our climate-stable container offices with published electrical packages to keep their engineering teams secure and fully operational on the most demanding sites in the country.
           </p>
 
-          <hr className="my-12 border-slate-200" />
+          <hr className="my-12 border-edge" />
 
           <ResourceOfficeCrossLink />
 
-          <div className="bg-slate-950 rounded-2xl p-8 text-center not-prose">
-            <div className="w-16 h-16 bg-amber-500 rounded-full flex items-center justify-center mx-auto mb-4">
-              <HardHat className="w-8 h-8 text-slate-950"/>
+          <div className="surface-dark rounded p-8 text-center not-prose">
+            <div className="w-16 h-16 bg-rust rounded-full flex items-center justify-center mx-auto mb-4">
+              <HardHat className="w-8 h-8 text-ink"/>
             </div>
-            <h3 className="text-2xl font-black text-white mb-4">Procuring Fleet Offices for Your Mega Project?</h3>
-            <p className="text-slate-400 mb-8">We deliver turn key, industrial grade container offices across the South. Contact us for bulk orders, custom spec builds, or long term mega project rentals.</p>
+            <h3 className="text-2xl font-extrabold text-ink mb-4">Procuring Fleet Offices for Your Mega Project?</h3>
+            <p className="text-subtle mb-8">We deliver turn key, industrial grade container offices across the South. Contact us for bulk orders, custom spec builds, or long term mega project rentals.</p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <Link className="bg-amber-500 hover:bg-amber-400 text-slate-950 px-8 py-4 rounded font-black transition-colors" href="/shop">
+              <Link className="btn-primary px-8 py-4 transition-colors" href="/shop">
                 View Turn Key Offices
               </Link>
-              <Link className="bg-slate-800 hover:bg-slate-700 text-white px-8 py-4 rounded font-bold transition-colors" href="/custom-builds">
+              <Link className="btn-secondary px-8 py-4 transition-colors" href="/custom-builds">
                 Submit Custom Specs
               </Link>
             </div>

@@ -7,6 +7,7 @@ import {
   TIER3_REDIRECTED_SLUGS,
   type StateHubSlug,
 } from "@/lib/tier3LocationConsolidation";
+import { PHONE_DISPLAY } from "@/lib/phone";
 
 const HUB_STATE: Record<StateHubSlug, { state: string; stateName: string }> = {
   texas: { state: "TX", stateName: "Texas" },
@@ -58,4 +59,4 @@ export function getActiveCityAreasForState(stateCode: string) {
 }
 
 export const STATE_HUB_RENTAL_LINE =
-  "Long-term rentals are available through our partner Big Rentals. Delivery is quoted by distance. Call (985) 251-2316 for a quote.";
+  `Long-term rentals are available through our partner Big Rentals. Delivery is quoted by distance. Call ${PHONE_DISPLAY} for a quote.`;

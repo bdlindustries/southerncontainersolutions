@@ -10,10 +10,9 @@ import ResourceArticleShell, {
   ResourceArticleCta,
   ResourceArticleFaqSection,
 } from "@/components/ResourceArticleShell";
+import { PHONE_TEL, PHONE_DISPLAY } from "@/lib/phone";
 
 const SLUG = "20ft-vs-40ft-container-office";
-const PHONE_TEL = "tel:+19852512316";
-const PHONE_DISPLAY = "(985) 251-2316";
 
 const article = getResourceBuyerGuide(SLUG);
 
@@ -32,7 +31,7 @@ export default async function TwentyVsFortyOfficePage() {
 
   return (
     <ResourceArticleShell article={article} faqs={TWENTY_VS_FORTY_FAQS} articleImages={images}>
-      <article className="prose prose-lg prose-slate max-w-none prose-headings:font-black prose-h2:text-3xl prose-a:text-amber-700 prose-a:font-bold">
+      <article className="prose max-w-none">
         <p>
           Every finished office we build in Covington is either a 20&apos; standard-height unit or a 40&apos;
           high cube. The third option splits a 40&apos; high cube between a finished office (same spec as our
@@ -40,42 +39,42 @@ export default async function TwentyVsFortyOfficePage() {
           matches your pad and crew—prices below come from the same live inventory as our shop page.
         </p>
 
-        <div className="not-prose overflow-x-auto rounded-2xl border border-slate-200 my-10">
+        <div className="not-prose overflow-x-auto rounded border border-edge my-10">
           <table className="min-w-full text-left text-sm">
-            <thead className="bg-slate-950 text-white">
+            <thead className="bg-concrete text-ink">
               <tr>
-                <th className="px-4 py-3 font-black">Spec</th>
-                <th className="px-4 py-3 font-black">20&apos; office</th>
-                <th className="px-4 py-3 font-black">40&apos; office</th>
-                <th className="px-4 py-3 font-black">40&apos; office/storage combo</th>
+                <th className="px-4 py-3 font-extrabold">Spec</th>
+                <th className="px-4 py-3 font-extrabold">20&apos; office</th>
+                <th className="px-4 py-3 font-extrabold">40&apos; office</th>
+                <th className="px-4 py-3 font-extrabold">40&apos; office/storage combo</th>
               </tr>
             </thead>
             <tbody>
-              <tr className="border-t border-slate-100">
-                <th className="px-4 py-3 font-bold text-slate-950">Height</th>
-                <td className="px-4 py-3 text-slate-700">Standard height</td>
-                <td className="px-4 py-3 text-slate-700">High cube</td>
-                <td className="px-4 py-3 text-slate-700">High cube</td>
+              <tr className="border-t border-edge">
+                <th className="px-4 py-3 font-bold text-ink">Height</th>
+                <td className="px-4 py-3 text-ink">Standard height</td>
+                <td className="px-4 py-3 text-ink">High cube</td>
+                <td className="px-4 py-3 text-ink">High cube</td>
               </tr>
-              <tr className="border-t border-slate-100">
-                <th className="px-4 py-3 font-bold text-slate-950">Published price</th>
-                <td className="px-4 py-3 text-slate-900 font-bold">{p20?.priceStr ?? "—"} + freight</td>
-                <td className="px-4 py-3 text-slate-900 font-bold">{p40?.priceStr ?? "—"} + freight</td>
-                <td className="px-4 py-3 text-slate-900 font-bold">{combo?.priceStr ?? "—"} + freight</td>
+              <tr className="border-t border-edge">
+                <th className="px-4 py-3 font-bold text-ink">Published price</th>
+                <td className="px-4 py-3 text-ink font-bold">{p20?.priceStr ?? "—"} + freight</td>
+                <td className="px-4 py-3 text-ink font-bold">{p40?.priceStr ?? "—"} + freight</td>
+                <td className="px-4 py-3 text-ink font-bold">{combo?.priceStr ?? "—"} + freight</td>
               </tr>
               {comparisonRows.map((row) => (
-                <tr key={row.label} className="border-t border-slate-100 align-top">
-                  <th className="px-4 py-3 font-bold text-slate-950">{row.label}</th>
-                  <td className="px-4 py-3 text-slate-700">{row.col20}</td>
-                  <td className="px-4 py-3 text-slate-700">{row.col40}</td>
-                  <td className="px-4 py-3 text-slate-700">{row.colCombo}</td>
+                <tr key={row.label} className="border-t border-edge align-top">
+                  <th className="px-4 py-3 font-bold text-ink">{row.label}</th>
+                  <td className="px-4 py-3 text-ink">{row.col20}</td>
+                  <td className="px-4 py-3 text-ink">{row.col40}</td>
+                  <td className="px-4 py-3 text-ink">{row.colCombo}</td>
                 </tr>
               ))}
-              <tr className="border-t border-slate-100">
-                <th className="px-4 py-3 font-bold text-slate-950">Delivery clearance</th>
-                <td className="px-4 py-3 text-slate-700">About 60 ft straight</td>
-                <td className="px-4 py-3 text-slate-700">About 100–120 ft straight</td>
-                <td className="px-4 py-3 text-slate-700">About 100–120 ft straight</td>
+              <tr className="border-t border-edge">
+                <th className="px-4 py-3 font-bold text-ink">Delivery clearance</th>
+                <td className="px-4 py-3 text-ink">About 60 ft straight</td>
+                <td className="px-4 py-3 text-ink">About 100–120 ft straight</td>
+                <td className="px-4 py-3 text-ink">About 100–120 ft straight</td>
               </tr>
             </tbody>
           </table>

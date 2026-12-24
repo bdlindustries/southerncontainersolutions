@@ -1,6 +1,6 @@
 import type { ServiceAreaFaq } from "@/lib/serviceAreaDefaults";
+import { PHONE_DISPLAY as PHONE } from "@/lib/phone";
 
-const PHONE = "(985) 251-2316";
 
 export const COST_GUIDE_FAQS: ServiceAreaFaq[] = [
   {

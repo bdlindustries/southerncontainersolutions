@@ -1,13 +1,17 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, CheckCircle2, Zap } from "lucide-react";
+import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import AvailabilityBadge from "@/components/AvailabilityBadge";
 import { SEED_INVENTORY, getProductPathSlug, listingImageUrls } from "@/lib/data";
 import { getLiveInventory, getProductBySlug } from "@/lib/firebase";
 import { getYoutubeEmbedUrl } from "@/lib/youtube";
 import ProductPurchaseActions from "@/components/ProductPurchaseActions";
 import ProductImageGallery from "@/components/ProductImageGallery";
+import Testimonials from "@/components/Testimonials";
 import { buildShopProductJsonLdGraph, productOpenGraphImages } from "@/lib/shopProductJsonLd";
 import { pageOpenGraph } from "@/lib/pageOpenGraph";
+import { PHONE_DISPLAY } from "@/lib/phone";
+import { BUILD_TO_ORDER_LEAD_TIME, isBuildToOrder } from "@/lib/siteMessages";
 import { LEGACY_SHOP_SLUG_BY_DOC_ID } from "@/lib/productSlugFixes";
 import { isOfficeCatalogProduct } from "@/lib/officeProducts";
 import {
@@ -78,7 +82,7 @@ export default async function ProductDetailPage({ params }) {
   const heightLabel = formatProductHeightLabel(resolveProductHeight(product));
 
   return (
-    <div className="min-h-screen bg-slate-50 py-10 md:py-14">
+    <div className="min-h-screen bg-bone py-10 md:py-14">
       {productJsonLd && (
         <script
           type="application/ld+json"
@@ -86,19 +90,16 @@ export default async function ProductDetailPage({ params }) {
         />
       )}
       <div className="max-w-6xl mx-auto px-4 md:px-8">
-        <Link href="/shop" className="flex items-center gap-2 text-slate-600 hover:text-amber-600 font-bold mb-8 transition-colors group">
+        <Link href="/shop" className="flex items-center gap-2 text-subtle hover:text-accent font-bold mb-8 transition-colors group">
           <ArrowLeft className="w-5 h-5 group-hover:-translate-x-0.5 transition-transform" />
           Back to catalog
         </Link>
 
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
+        <div className="bg-white rounded border border-edge overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-0">
             
-            <div className="lg:col-span-5 p-4 md:p-6 lg:p-8 bg-slate-100 border-b lg:border-b-0 lg:border-r border-slate-200">
-              <div className="mb-4 inline-flex items-center gap-2 bg-slate-950 text-white px-3 py-1.5 text-xs font-bold rounded-lg">
-                <Zap className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                {product.availability}
-              </div>
+            <div className="lg:col-span-5 p-4 md:p-6 lg:p-8 bg-concrete border-b lg:border-b-0 lg:border-r border-edge">
+              <AvailabilityBadge availability={product.availability} className="mb-4 w-fit" />
               <ProductImageGallery
                 images={images}
                 title={product.title}
@@ -106,8 +107,8 @@ export default async function ProductDetailPage({ params }) {
               />
               {youtubeEmbedUrl && (
                 <div className="mt-4">
-                  <p className="text-xs font-black text-slate-500 uppercase tracking-widest mb-2">Video walkthrough</p>
-                  <div className="aspect-video rounded-xl overflow-hidden border border-slate-200 bg-slate-950">
+                  <p className="text-xs font-extrabold text-subtle uppercase tracking-widest mb-2">Video walkthrough</p>
+                  <div className="aspect-video rounded overflow-hidden border border-edge bg-charcoal">
                     <iframe
                       src={youtubeEmbedUrl}
                       title={`${product.title} video`}
@@ -122,14 +123,14 @@ export default async function ProductDetailPage({ params }) {
 
             <div className="lg:col-span-7 p-6 md:p-10 flex flex-col">
               <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
-                <h1 className="text-3xl md:text-4xl font-black text-slate-950 leading-tight">{product.title}</h1>
+                <h1 className="text-3xl md:text-4xl font-extrabold text-ink leading-tight">{product.title}</h1>
                 <div className="sm:text-right shrink-0">
-                  <span className="text-3xl md:text-4xl font-black text-amber-600 block">{product.priceStr}</span>
-                  <span className="text-xs text-slate-500 font-bold uppercase">+ Freight</span>
+                  <span className="font-display text-3xl md:text-4xl font-extrabold text-accent block">{product.priceStr}</span>{" "}
+                  <span className="text-xs text-subtle font-bold">+ freight</span>
                 </div>
               </div>
 
-              <p className="text-slate-600 text-lg leading-relaxed mb-4 whitespace-pre-line">
+              <p className="text-subtle text-lg leading-relaxed mb-4 whitespace-pre-line">
                 {product.listingDescription || product.description}
               </p>
 
@@ -137,7 +138,7 @@ export default async function ProductDetailPage({ params }) {
                 <p className="mb-8">
                   <Link
                     href="/container-offices"
-                    className="text-sm font-bold text-amber-700 underline hover:text-amber-800"
+                    className="text-sm font-bold text-accent underline hover:text-accent"
                   >
                     Compare all container office models
                   </Link>
@@ -145,29 +146,34 @@ export default async function ProductDetailPage({ params }) {
               ) : null}
 
               {heightLabel ? (
-                <p className="mb-6 text-sm font-medium text-slate-700">
-                  <span className="font-black text-slate-950 uppercase tracking-wide text-xs">
+                <p className="mb-6 text-sm font-medium text-ink">
+                  <span className="font-extrabold text-ink uppercase tracking-wide text-xs">
                     Height:{" "}
                   </span>
                   {heightLabel}
                 </p>
               ) : null}
 
-              <h2 className="text-sm font-black text-slate-950 uppercase tracking-widest border-b border-slate-200 pb-2 mb-4">
+              <h2 className="text-sm font-extrabold text-ink uppercase tracking-widest border-b border-edge pb-2 mb-4">
                 Standard features
               </h2>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
                 {features.map((feature, idx) => (
-                  <li key={idx} className="flex items-start text-sm font-medium text-slate-700">
-                    <CheckCircle2 className="w-4 h-4 text-amber-500 mr-2 shrink-0 mt-0.5" />
+                  <li key={idx} className="flex items-start text-sm font-medium text-ink">
+                    <CheckCircle2 className="w-4 h-4 text-accent mr-2 shrink-0 mt-0.5" />
                     <span className="whitespace-pre-line">{feature}</span>
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-auto pt-6 border-t border-slate-100">
-                <p className="text-sm text-slate-600 mb-4 leading-relaxed">
-                  See this unit in person by appointment only. Call (985) 251-2316.
+              <div className="mt-auto pt-6 border-t border-edge">
+                {isBuildToOrder(product.availability) && (
+                  <p className="text-sm font-bold text-ink mb-2 leading-relaxed">
+                    {BUILD_TO_ORDER_LEAD_TIME}
+                  </p>
+                )}
+                <p className="text-sm text-subtle mb-4 leading-relaxed">
+                  See this unit in person by appointment only. Call {PHONE_DISPLAY}.
                 </p>
                 <ProductPurchaseActions
                   product={{
@@ -181,6 +187,8 @@ export default async function ProductDetailPage({ params }) {
             </div>
           </div>
         </div>
+
+        <Testimonials variant="compact" className="mt-12 md:mt-16" />
       </div>
     </div>
   );

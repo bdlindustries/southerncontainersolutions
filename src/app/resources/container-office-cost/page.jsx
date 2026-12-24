@@ -12,14 +12,14 @@ import {
   STANDARD_OFFICE_SPEC_BULLETS,
 } from "@/lib/buyerGuideProducts";
 import { COST_GUIDE_FAQS } from "@/lib/buyerGuideFaqs";
+import { availabilityTableText } from "@/lib/siteMessages";
 import ResourceArticleShell, {
   ResourceArticleCta,
   ResourceArticleFaqSection,
 } from "@/components/ResourceArticleShell";
+import { PHONE_TEL, PHONE_DISPLAY } from "@/lib/phone";
 
 const SLUG = "container-office-cost";
-const PHONE_TEL = "tel:+19852512316";
-const PHONE_DISPLAY = "(985) 251-2316";
 
 const article = getResourceBuyerGuide(SLUG);
 
@@ -36,40 +36,40 @@ export default async function ContainerOfficeCostGuidePage() {
   return (
     <ResourceArticleShell article={article} faqs={COST_GUIDE_FAQS} articleImages={images}>
       {answerBox ? (
-        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-6 md:p-8 mb-12 shadow-sm">
-          <h2 className="text-xs font-black text-amber-800 uppercase tracking-widest mb-4">
+        <div className="bg-concrete border border-edge rounded p-6 md:p-8 mb-12">
+          <h2 className="text-xs font-extrabold text-accent uppercase tracking-widest mb-4">
             Published prices from our shop
           </h2>
-          <p className="text-slate-900 text-lg leading-relaxed font-medium">{answerBox}</p>
+          <p className="text-ink text-lg leading-relaxed font-medium">{answerBox}</p>
         </div>
       ) : null}
 
-      <article className="prose prose-lg prose-slate max-w-none prose-headings:font-black prose-h2:text-3xl prose-a:text-amber-700 prose-a:font-bold hover:prose-a:text-amber-800">
-        <div className="not-prose overflow-x-auto rounded-2xl border border-slate-200 mb-12">
+      <article className="prose max-w-none">
+        <div className="not-prose overflow-x-auto rounded border border-edge mb-12">
           <table className="min-w-full text-left text-sm">
-            <thead className="bg-slate-950 text-white">
+            <thead className="bg-concrete text-ink">
               <tr>
-                <th className="px-4 py-3 font-black">Model</th>
-                <th className="px-4 py-3 font-black">Height</th>
-                <th className="px-4 py-3 font-black">Price</th>
-                <th className="px-4 py-3 font-black">What&apos;s included</th>
-                <th className="px-4 py-3 font-black">Availability</th>
-                <th className="px-4 py-3 font-black">Shop</th>
+                <th className="px-4 py-3 font-extrabold">Model</th>
+                <th className="px-4 py-3 font-extrabold">Height</th>
+                <th className="px-4 py-3 font-extrabold">Price</th>
+                <th className="px-4 py-3 font-extrabold">What&apos;s included</th>
+                <th className="px-4 py-3 font-extrabold">Availability</th>
+                <th className="px-4 py-3 font-extrabold">Shop</th>
               </tr>
             </thead>
             <tbody>
               {products.map((product) => (
-                <tr key={product.id} className="border-t border-slate-100 align-top">
-                  <td className="px-4 py-3 font-bold text-slate-950">{product.title}</td>
-                  <td className="px-4 py-3 text-slate-700">{productHeightLabel(product)}</td>
-                  <td className="px-4 py-3 text-slate-900 font-bold">
+                <tr key={product.id} className="border-t border-edge align-top">
+                  <td className="px-4 py-3 font-bold text-ink">{product.title}</td>
+                  <td className="px-4 py-3 text-ink">{productHeightLabel(product)}</td>
+                  <td className="px-4 py-3 text-ink font-bold">
                     {product.priceStr}{" "}
-                    <span className="block text-xs font-semibold text-slate-500 uppercase">+ freight</span>
+                    <span className="block text-xs font-semibold text-subtle">+ freight</span>
                   </td>
-                  <td className="px-4 py-3 text-slate-700">{productWhatsIncludedShort(product)}</td>
-                  <td className="px-4 py-3 text-slate-700">{product.availability}</td>
+                  <td className="px-4 py-3 text-ink">{productWhatsIncludedShort(product)}</td>
+                  <td className="px-4 py-3 text-ink">{availabilityTableText(product.availability)}</td>
                   <td className="px-4 py-3">
-                    <Link href={productShopPath(product)} className="font-bold text-amber-700 underline">
+                    <Link href={productShopPath(product)} className="font-bold text-accent underline">
                       View
                     </Link>
                   </td>
@@ -159,12 +159,12 @@ export default async function ContainerOfficeCostGuidePage() {
         secondaryLabel="Request a quote"
       />
 
-      <p className="mt-8 text-center text-slate-600 font-medium">
-        <Link href="/container-offices" className="text-amber-700 font-bold underline">
+      <p className="mt-8 text-center text-subtle font-medium">
+        <Link href="/container-offices" className="text-accent font-bold underline">
           Container offices hub
         </Link>
         {" · "}
-        <Link href="/shop" className="text-amber-700 font-bold underline">
+        <Link href="/shop" className="text-accent font-bold underline">
           Shop inventory
         </Link>
       </p>

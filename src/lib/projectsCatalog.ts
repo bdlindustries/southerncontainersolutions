@@ -1,5 +1,6 @@
 import type { GalleryImage } from "@/lib/galleryImages";
 import { GALLERY_IMAGES } from "@/lib/galleryImages";
+import { PHONE_DISPLAY as PHONE } from "@/lib/phone";
 
 export type ProjectSlug =
   | "belle-chasse-container-office"
@@ -10,6 +11,8 @@ export type ProjectSlug =
 export type ProjectCatalogEntry = {
   slug: ProjectSlug;
   h1: string;
+  /** Shorter <title> text when the H1 would push the title past ~60 characters. */
+  metaTitle?: string;
   metaDescription: string;
   indexSummary: string;
   projectSlug: ProjectSlug;
@@ -28,7 +31,6 @@ export type ProjectCatalogEntry = {
   useHoumaBuildModifications?: boolean;
 };
 
-const PHONE = "(985) 251-2316";
 
 export const PROJECT_SLUGS: ProjectSlug[] = [
   "belle-chasse-container-office",
@@ -62,6 +64,7 @@ export const PROJECTS: ProjectCatalogEntry[] = [
   {
     slug: "port-sulphur-lng-project-office",
     h1: "Remote Container Office for Plaquemines LNG, Port Sulphur, LA",
+    metaTitle: "Plaquemines LNG Container Office, Port Sulphur, LA",
     metaDescription: `One custom remote container office delivered in 2025 for Plaquemines LNG project mobilization near Port Sulphur, LA—built in Covington. ${PHONE}`,
     indexSummary:
       "One custom remote office delivered in 2025 for Plaquemines LNG mobilization near Port Sulphur, LA.",
@@ -85,6 +88,7 @@ export const PROJECTS: ProjectCatalogEntry[] = [
   {
     slug: "cameron-parish-climate-storage",
     h1: "Climate-Controlled Storage for CP2 LNG, Cameron Parish, LA",
+    metaTitle: "CP2 LNG Climate-Controlled Storage, Cameron Parish, LA",
     metaDescription: `One climate-controlled storage unit delivered in 2026 to the CP2 LNG project in Cameron Parish—tilt-bed load and pad placement. ${PHONE}`,
     indexSummary:
       "One climate-controlled storage unit delivered in 2026 to CP2 LNG—tilt-bed load and pad placement in Cameron Parish.",

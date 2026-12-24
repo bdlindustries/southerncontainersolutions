@@ -23,19 +23,19 @@ export default function FaqPage() {
   const faqJsonLd = buildFaqPageJsonLd(SHOP_PAGE_FAQS);
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-bone">
       {faqJsonLd && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
         />
       )}
-      <header className="bg-slate-950 py-16 md:py-20 border-b-4 border-amber-500">
+      <header className="bg-concrete py-16 md:py-20 border-b-4 border-accent">
         <div className="max-w-4xl mx-auto px-4 md:px-8">
-          <h1 className="text-4xl md:text-5xl font-black text-white leading-tight mb-4">
+          <h1 className="text-4xl md:text-5xl font-extrabold text-ink leading-tight mb-4">
             Container Office FAQ
           </h1>
-          <p className="text-lg text-slate-300 leading-relaxed">
+          <p className="text-lg text-subtle leading-relaxed">
             Answers for procurement teams, contractors, and property owners buying mobile offices across the Gulf South.
           </p>
         </div>
@@ -45,7 +45,7 @@ export default function FaqPage() {
         <ShopFaqSection title="Buyer FAQ" />
         <Link
           href="/shop"
-          className="inline-flex items-center gap-2 font-bold text-amber-700 hover:text-amber-600"
+          className="inline-flex items-center gap-2 font-bold text-accent hover:text-accent"
         >
           Browse shop inventory <ArrowRight className="w-4 h-4" />
         </Link>

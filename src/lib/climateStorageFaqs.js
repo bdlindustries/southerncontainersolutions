@@ -1,6 +1,7 @@
 import { getClimateProductByRole } from "@/lib/climateStorageProducts";
+import { PHONE_DISPLAY as PHONE } from "@/lib/phone";
+import { LEAD_TIME_ANSWER } from "@/lib/siteMessages";
 
-const PHONE = "(985) 251-2316";
 
 export function buildClimateStorageFaqs(products) {
   const p20 = getClimateProductByRole(products, "20");
@@ -39,7 +40,7 @@ export function buildClimateStorageFaqs(products) {
     {
       question: "How long does it take?",
       answer:
-        "In-stock units are ready to ship. Build-to-order units typically take 4 to 6 weeks, and we often finish sooner depending on inventory and materials.",
+        LEAD_TIME_ANSWER,
     },
     {
       question: "Do you deliver?",

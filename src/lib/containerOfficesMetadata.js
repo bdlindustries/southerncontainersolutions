@@ -5,16 +5,17 @@ import {
   getMinOfficePrice,
   pickFortyOfficeOgImage,
 } from "@/lib/officeProducts";
+import { PHONE_DISPLAY } from "@/lib/phone";
 
 const CANONICAL_PATH = "/container-offices";
 
 const BASE_DESCRIPTION =
-  "Finished 20' and 40' container offices built in Covington, LA. Spray-foam insulated, LG mini-split, PVC interior. Published prices. Call (985) 251-2316.";
+  `Finished 20' and 40' container offices built in Covington, LA. Spray-foam insulated, LG mini-split, PVC interior. Published prices. Call ${PHONE_DISPLAY}.`;
 
 export function buildContainerOfficesTitle(minPrice) {
   const withPrice =
     minPrice != null
-      ? `Shipping Container Offices for Sale | From ${formatCatalogUsd(minPrice)} + Freight`
+      ? `Shipping Container Offices for Sale | From ${formatCatalogUsd(minPrice)} + freight`
       : null;
   if (withPrice && withPrice.length <= 60) return withPrice;
   return "Shipping Container Offices for Sale | Built in Louisiana";
@@ -63,4 +64,4 @@ export function buildHomeMetadataTitle(minPrice) {
 }
 
 export const HOME_META_DESCRIPTION =
-  "Finished container offices built in Covington, LA—spray foam, LG mini-split, PVC interior. Published prices; in-stock units ready to ship. (985) 251-2316.";
+  `Finished container offices built in Covington, LA—spray foam, LG mini-split, PVC interior. Published prices, delivered across the continental US. ${PHONE_DISPLAY}.`;

@@ -1142,7 +1142,7 @@ const serviceAreaRecords: ServiceAreaRecord[] = [
     heroSub:
       "Turnkey mobile workspaces delivered to Prairieville commercial developments and construction sites.",
     localIndustryFocus:
-      "As Prairieville expands its commercial footprint contractors need fast reliable staging solutions. Standard rental trailers look unprofessional and take a beating during heavy construction. We supply clean highly professional steel office containers that provide your management team with a secure secure footprint.",
+      "As Prairieville expands its commercial footprint contractors need fast reliable staging solutions. Standard rental trailers look unprofessional and take a beating during heavy construction. We supply clean highly professional steel office containers that provide your management team with a secure footprint.",
     localDeliveryLogistics:
       "Navigating commercial developments requires precision. Our trucks place the container directly on the ground giving your crew step free access and eliminating the large footprint required by traditional trailer ramps.",
     localClimateSpecs:
@@ -1601,7 +1601,7 @@ const serviceAreaRecords: ServiceAreaRecord[] = [
     heroSub:
       "Supplying Port Bienville industrial contractors aerospace logistics and coastal developers with heavy duty mobile offices.",
     localIndustryFocus:
-      "Bay St. Louis and the surrounding Hancock County area are critical zones for heavy industrial manufacturing and aerospace staging. Standard mobile trailers are prone to damage and require complex setups. We provide heavy duty container offices built strictly for commercial and industrial use providing your management team with a secure secure footprint.",
+      "Bay St. Louis and the surrounding Hancock County area are critical zones for heavy industrial manufacturing and aerospace staging. Standard mobile trailers are prone to damage and require complex setups. We provide heavy duty container offices built strictly for commercial and industrial use providing your management team with a secure footprint.",
     localDeliveryLogistics:
       "We offer fast direct logistics to Hancock County. We dispatch our winch loaded trucks straight to your plant gate or port staging area dropping your workspace flat on the dirt so your crew can plug in and get to work safely.",
     localClimateSpecs:

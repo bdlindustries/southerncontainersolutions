@@ -1,7 +1,7 @@
 import { formatCatalogUsd } from "@/lib/officeProducts";
 import { getProductPathSlug } from "@/lib/data";
+import { PHONE_DISPLAY as PHONE_META } from "@/lib/phone";
 
-const PHONE_META = "(985) 251-2316";
 
 function parsePrice(product) {
   if (typeof product?.price === "number" && !Number.isNaN(product.price)) {

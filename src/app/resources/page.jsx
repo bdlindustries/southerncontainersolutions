@@ -83,15 +83,15 @@ export default function ResourcesPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 py-16 md:py-24">
+    <div className="min-h-screen bg-bone py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="w-16 h-16 bg-slate-950 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
-            <PackageOpen className="w-8 h-8 text-amber-500"/>
+          <div className="w-16 h-16 bg-concrete rounded flex items-center justify-center mx-auto mb-6 border border-edge">
+            <PackageOpen className="w-8 h-8 text-accent"/>
           </div>
-          <h1 className="text-4xl md:text-6xl font-black text-slate-950 tracking-tight mb-6">Expert Resources</h1>
-          <p className="text-xl text-slate-600 font-medium leading-relaxed">
-            Technical guides, build specs, and logistical playbooks from the leaders in Gulf South container conversions.
+          <h1 className="text-4xl md:text-6xl font-extrabold text-ink tracking-tight mb-6">Expert Resources</h1>
+          <p className="text-xl text-subtle font-medium leading-relaxed">
+            Practical guides from a Louisiana container builder.
           </p>
         </div>
 
@@ -99,28 +99,28 @@ export default function ResourcesPage() {
           {articles.map((article, index) => {
             const Icon = article.icon;
             return (
-              <Link className="group bg-white border border-slate-200 rounded-2xl p-8 hover:shadow-xl transition-all flex flex-col h-full relative overflow-hidden" href={article.href} key={index}>
+              <Link className="group bg-white border border-edge rounded p-8 transition-all flex flex-col h-full relative overflow-hidden" href={article.href} key={index}>
                 <div className="mb-6 flex items-center justify-between relative z-10">
-                  <div className="w-12 h-12 bg-slate-100 group-hover:bg-amber-100 rounded-xl flex items-center justify-center transition-colors">
-                    <Icon className="w-6 h-6 text-slate-900 group-hover:text-amber-600"/>
+                  <div className="w-12 h-12 bg-concrete group-hover:bg-concrete rounded flex items-center justify-center transition-colors">
+                    <Icon className="w-6 h-6 text-ink group-hover:text-accent"/>
                   </div>
-                  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">{article.category}</span>
+                  <span className="text-xs font-bold text-subtle uppercase tracking-wider">{article.category}</span>
                 </div>
                 
-                <h2 className="text-xl font-black text-slate-950 mb-4 group-hover:text-amber-600 transition-colors relative z-10">
+                <h2 className="text-xl font-extrabold text-ink mb-4 group-hover:text-accent transition-colors relative z-10">
                   {article.title}
                 </h2>
                 
-                <p className="text-slate-600 mb-8 flex-grow relative z-10 font-medium">
+                <p className="text-subtle mb-8 flex-grow relative z-10 font-medium">
                   {article.description}
                 </p>
                 
-                <div className="mt-auto flex items-center text-slate-950 font-black text-sm group-hover:text-amber-600 transition-colors relative z-10">
+                <div className="mt-auto flex items-center text-ink font-extrabold text-sm group-hover:text-accent transition-colors relative z-10">
                   Read Guide <ArrowRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform"/>
                 </div>
                 
                 
-                <div className="absolute -bottom-2 -right-2 w-24 h-24 bg-amber-50 rounded-full opacity-0 group-hover:opacity-100 transition-opacity z-0 blur-2xl"></div>
+                <div className="absolute -bottom-2 -right-2 w-24 h-24 bg-concrete rounded-full opacity-0 group-hover:opacity-100 transition-opacity z-0 blur-2xl"></div>
               </Link>
             );
           })}

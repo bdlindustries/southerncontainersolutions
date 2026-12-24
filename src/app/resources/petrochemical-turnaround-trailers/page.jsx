@@ -15,19 +15,19 @@ export const metadata = {
 
 export default function PetrochemicalTurnaroundArticle() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-bone">
 
-      <div className="bg-slate-950 py-16 md:py-24 border-b-4 border-amber-500">
+      <div className="bg-concrete py-16 md:py-24 border-b-4 border-accent">
         <div className="max-w-4xl mx-auto px-4 md:px-8">
-          <Link className="inline-flex items-center text-amber-500 hover:text-amber-400 font-bold text-sm mb-8 transition-colors" href="/resources">
+          <Link className="inline-flex items-center text-accent hover:text-accent font-bold text-sm mb-8 transition-colors" href="/resources">
             <ArrowLeft className="w-4 h-4 mr-2"/> Back to Resources
           </Link>
-          <h1 className="text-3xl md:text-5xl font-black text-white leading-tight mb-6">
+          <h1 className="text-3xl md:text-5xl font-extrabold text-ink leading-tight mb-6">
             Why Standard Mobile Trailers Fail During Gulf Coast Refinery Turnarounds
           </h1>
-          <div className="flex items-center gap-4 text-slate-400 text-sm font-medium border-t border-slate-800 pt-6">
+          <div className="flex items-center gap-4 text-subtle text-sm font-medium border-t border-edge pt-6">
             <div className="flex items-center gap-2">
-              <PackageOpen className="w-5 h-5 text-amber-500"/>
+              <PackageOpen className="w-5 h-5 text-accent"/>
               <span>Southern Container Solutions</span>
             </div>
             <span>•</span>
@@ -38,7 +38,7 @@ export default function PetrochemicalTurnaroundArticle() {
 
       <div className="max-w-4xl mx-auto px-4 md:px-8 py-12 md:py-16">
 
-        <article className="prose prose-lg prose-slate max-w-none prose-headings:font-black prose-h2:text-3xl prose-h3:text-2xl prose-a:text-blue-600 prose-a:underline hover:prose-a:text-blue-800 prose-img:rounded-xl">
+        <article className="prose max-w-none">
           <h2>Why Standard Mobile Trailers Fail During Gulf Coast Refinery Turnarounds</h2>
           <p>
             Managing a major plant turnaround or greenfield capital project in the Gulf South requires bulletproof logistics. When contractors mobilize on heavy industrial sites, the default move is often renting fleet fiberglass trailers. However, in active petrochemical environments, these lightweight structures create massive safety hazards and logistical bottlenecks.
@@ -53,24 +53,24 @@ export default function PetrochemicalTurnaroundArticle() {
           </p>
           <h3>Supporting the Heavy Petrochemical Corridors</h3>
           <p>
-            From the Golden Triangle refineries in <a href="/locations/beaumont-tx">Beaumont</a> and our <a href="/locations/texas">Texas</a> delivery hub, to the massive chemical complexes running through <a href="/locations/geismar-la">Geismar</a> and the Houston Ship Channel corridor, we provide project managers with highly secure climate stable infrastructure engineered for the harshest environments.
+            From the Golden Triangle refineries in <Link href="/locations/beaumont-tx">Beaumont</Link> and our <Link href="/locations/texas">Texas</Link> delivery hub, to the massive chemical complexes running through <Link href="/locations/geismar-la">Geismar</Link> and the Houston Ship Channel corridor, we provide project managers with highly secure climate stable infrastructure engineered for the harshest environments.
           </p>
 
-          <hr className="my-12 border-slate-200" />
+          <hr className="my-12 border-edge" />
 
           <ResourceOfficeCrossLink />
 
-          <div className="bg-slate-950 rounded-2xl p-8 text-center not-prose">
-            <div className="w-16 h-16 bg-amber-500 rounded-full flex items-center justify-center mx-auto mb-4">
-              <HardHat className="w-8 h-8 text-slate-950"/>
+          <div className="surface-dark rounded p-8 text-center not-prose">
+            <div className="w-16 h-16 bg-rust rounded-full flex items-center justify-center mx-auto mb-4">
+              <HardHat className="w-8 h-8 text-ink"/>
             </div>
-            <h3 className="text-2xl font-black text-white mb-4">Mobilizing for a Refinery Turnaround?</h3>
-            <p className="text-slate-400 mb-8">We deliver ground level container offices built for petrochemical sites across the Gulf South.</p>
+            <h3 className="text-2xl font-extrabold text-ink mb-4">Mobilizing for a Refinery Turnaround?</h3>
+            <p className="text-subtle mb-8">We deliver ground level container offices built for petrochemical sites across the Gulf South.</p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <Link className="bg-amber-500 hover:bg-amber-400 text-slate-950 px-8 py-4 rounded font-black transition-colors" href="/shop">
+              <Link className="btn-primary px-8 py-4 transition-colors" href="/shop">
                 View Turn Key Offices
               </Link>
-              <Link className="bg-slate-800 hover:bg-slate-700 text-white px-8 py-4 rounded font-bold transition-colors" href="/rentals">
+              <Link className="btn-secondary px-8 py-4 transition-colors" href="/rentals">
                 Explore Commercial Rentals
               </Link>
             </div>

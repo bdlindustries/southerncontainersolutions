@@ -17,7 +17,7 @@ export default function ProjectsIndexPage() {
   const itemList = buildProjectsIndexItemListJsonLd(PROJECTS);
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-bone">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
@@ -27,12 +27,12 @@ export default function ProjectsIndexPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }}
       />
 
-      <header className="bg-slate-950 py-16 md:py-20 border-b-4 border-amber-500">
+      <header className="bg-concrete py-16 md:py-20 border-b-4 border-accent">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <h1 className="text-4xl md:text-5xl font-black text-white leading-tight mb-4">
+          <h1 className="text-4xl md:text-5xl font-extrabold text-ink leading-tight mb-4">
             Recent Projects and Deliveries
           </h1>
-          <p className="text-lg text-slate-300 max-w-2xl leading-relaxed">
+          <p className="text-lg text-subtle max-w-2xl leading-relaxed">
             Documented container office and climate storage deliveries built in Covington, LA and
             placed on real Louisiana jobsites—photos and facts from the field, not stock renderings.
           </p>
@@ -47,10 +47,10 @@ export default function ProjectsIndexPage() {
             return (
               <article
                 key={project.slug}
-                className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col"
+                className="bg-white rounded border border-edge overflow-hidden flex flex-col"
               >
                 {cover ? (
-                  <div className="relative aspect-[16/10] bg-slate-100">
+                  <div className="relative aspect-[16/10] bg-concrete">
                     <ScsImage
                       src={cover.src}
                       alt={cover.alt}
@@ -61,11 +61,11 @@ export default function ProjectsIndexPage() {
                   </div>
                 ) : null}
                 <div className="p-6 md:p-8 flex flex-col flex-1">
-                  <h2 className="text-xl font-black text-slate-950 mb-3">{project.h1}</h2>
-                  <p className="text-slate-600 mb-6 flex-1">{project.indexSummary}</p>
+                  <h2 className="text-xl font-extrabold text-ink mb-3">{project.h1}</h2>
+                  <p className="text-subtle mb-6 flex-1">{project.indexSummary}</p>
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="inline-flex font-bold text-amber-700 hover:text-amber-800 underline"
+                    className="inline-flex font-bold text-accent hover:text-accent underline"
                   >
                     Read the project write-up
                   </Link>

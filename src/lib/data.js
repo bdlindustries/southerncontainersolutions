@@ -1,3 +1,5 @@
+import { BUILD_TO_ORDER_BADGE, normalizeAvailability } from "./siteMessages";
+
 export const SEED_INVENTORY = [
   {
     id: "scs-20-office",
@@ -32,7 +34,7 @@ export const SEED_INVENTORY = [
       "Delivery is arranged through a trusted third party carrier. Visit the Delivery page for logistics details and to request a shipping quote.",
     customizationBlurb:
       "Interested in bathrooms, additional windows, layout changes, or other upgrades? Visit our Custom Builds page to learn more.",
-    availability: "In Stock, Ready to Ship",
+    availability: "Out of Stock",
     height: "standard",
     images: [],
     order: 0,
@@ -70,7 +72,7 @@ export const SEED_INVENTORY = [
       "Delivery is arranged through a trusted third party carrier. Visit the Delivery page for logistics details and to request a shipping quote.",
     customizationBlurb:
       "Interested in bathrooms, additional windows, layout changes, or other upgrades? Visit our Custom Builds page to learn more.",
-    availability: "2 In Stock, Ready to Ship",
+    availability: "1 In Stock, Ready to Ship",
     height: "high cube",
     images: [],
     order: 1,
@@ -110,7 +112,7 @@ export const SEED_INVENTORY = [
       "Delivery is arranged through a trusted third party carrier. Visit the Delivery page for logistics details and to request a shipping quote.",
     customizationBlurb:
       "Interested in bathrooms, additional windows, layout changes, or other upgrades? Visit our Custom Builds page to learn more.",
-    availability: "Build to Order, 3 Week Lead Time",
+    availability: BUILD_TO_ORDER_BADGE,
     height: "high cube",
     images: [],
     order: 2,
@@ -123,10 +125,10 @@ export const SEED_INVENTORY = [
     priceStr: "$11,900",
     description:
       "Insulated, climate-controlled 20 foot storage container for inventory, tools, and records that need stable humidity control.",
-    availability: "In Stock, Ready to Ship",
+    availability: BUILD_TO_ORDER_BADGE,
     height: "standard",
     imageGalleryNote:
-      "Pictured is the 40' unit; the 20' is half the length and standard height.",
+      "Photo shows the 40' unit. The 20' is half the length and standard height.",
     features: [
       '2" closed-cell spray foam insulation',
       "12,000 BTU LG mini split (AC & heat)",
@@ -147,7 +149,7 @@ export const SEED_INVENTORY = [
     priceStr: "$15,900",
     description:
       "High cube climate-controlled storage container with spray foam insulation and LG mini-split conditioning for Gulf South jobsites.",
-    availability: "In Stock, Ready to Ship",
+    availability: BUILD_TO_ORDER_BADGE,
     height: "high cube",
     features: [
       '2" closed-cell spray foam throughout',
@@ -164,7 +166,10 @@ export const SEED_INVENTORY = [
 
 const SEED_BY_ID = new Map(SEED_INVENTORY.map((row) => [row.id, row]));
 
-export function enrichInventoryFromSeed(item) {
+export function enrichInventoryFromSeed(rawItem) {
+  const item = rawItem?.availability
+    ? { ...rawItem, availability: normalizeAvailability(rawItem.availability) }
+    : rawItem;
   const seed = SEED_BY_ID.get(item.id);
   if (!seed) return item;
   const listingFeatures =

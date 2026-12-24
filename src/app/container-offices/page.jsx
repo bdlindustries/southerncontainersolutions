@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Zap, ChevronRight, Phone } from "lucide-react";
+import { ChevronRight, Phone } from "lucide-react";
+import AvailabilityBadge from "@/components/AvailabilityBadge";
 import ScsImage, { SCS_IMAGE_SIZES_CARD } from "@/components/ScsImage";
 import { getProductPathSlug, listingImageUrls } from "@/lib/data";
 import { getLiveInventory } from "@/lib/firebase";
@@ -15,9 +16,9 @@ import { CONTAINER_OFFICES_LOCATION_LINKS } from "@/lib/containerOfficesLocation
 import { officeProductsForPage } from "@/lib/officeProducts";
 import { CLIMATE_STORAGE_LINK_TARGET } from "@/lib/containerOfficesNotes";
 import RecentProjectsStrip from "@/components/RecentProjectsStrip";
+import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/phone";
+import { LEAD_TIME_ANSWER } from "@/lib/siteMessages";
 
-const PHONE_DISPLAY = "(985) 251-2316";
-const PHONE_TEL = "tel:+19852512316";
 
 export async function generateMetadata() {
   const inventory = await getLiveInventory();
@@ -35,7 +36,7 @@ export default async function ContainerOfficesPage() {
   const faqLd = buildContainerOfficesFaqJsonLd(faqs);
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-bone">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
@@ -51,12 +52,12 @@ export default async function ContainerOfficesPage() {
         />
       ) : null}
 
-      <header className="bg-slate-950 py-16 md:py-24 border-b-4 border-amber-500">
+      <header className="bg-concrete py-16 md:py-24 border-b-4 border-accent">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <h1 className="text-4xl md:text-5xl font-black text-white leading-tight mb-6 max-w-4xl">
+          <h1 className="text-4xl md:text-5xl font-extrabold text-ink leading-tight mb-6 max-w-4xl">
             Shipping Container Offices for Sale
           </h1>
-          <div className="max-w-3xl space-y-5 text-lg text-slate-300 leading-relaxed font-medium">
+          <div className="max-w-3xl space-y-5 text-lg text-subtle leading-relaxed font-medium">
             <p>
               Southern Container Solutions builds finished shipping container offices in Covington,
               Louisiana. Every office starts as a one-trip steel container and leaves our yard
@@ -71,14 +72,14 @@ export default async function ContainerOfficesPage() {
           <div className="mt-8 flex flex-col sm:flex-row gap-4">
             <a
               href={PHONE_TEL}
-              className="inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 px-8 py-4 rounded-lg font-black transition-colors"
+              className="btn-primary inline-flex items-center justify-center gap-2 px-8 py-4 transition-colors"
             >
               <Phone className="w-5 h-5" />
               Call {PHONE_DISPLAY}
             </a>
             <Link
               href="/shop"
-              className="inline-flex items-center justify-center bg-white hover:bg-slate-100 text-slate-950 px-8 py-4 rounded-lg font-black transition-colors"
+              className="btn-secondary inline-flex items-center justify-center px-8 py-4 transition-colors"
             >
               See Prices &amp; Inventory
             </Link>
@@ -88,7 +89,7 @@ export default async function ContainerOfficesPage() {
 
       <div className="max-w-7xl mx-auto px-4 md:px-8 py-16 md:py-20 space-y-20">
         <section>
-          <h2 className="text-3xl font-black text-slate-950 mb-8">
+          <h2 className="text-3xl font-extrabold text-ink mb-8">
             Container Office Models and Prices
           </h2>
           <div className="space-y-8">
@@ -98,15 +99,12 @@ export default async function ContainerOfficesPage() {
               return (
                 <div
                   key={product.id}
-                  className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col lg:flex-row"
+                  className="bg-white rounded border border-edge overflow-hidden flex flex-col lg:flex-row"
                 >
-                  <div className="w-full lg:w-2/5 relative p-4 lg:p-6 bg-slate-100">
-                    <div className="absolute top-6 left-6 z-20 bg-slate-950/90 text-white px-3 py-1.5 text-xs font-bold rounded flex items-center shadow-lg">
-                      <Zap className="w-3 h-3 text-amber-400 mr-1.5 shrink-0" />
-                      {product.availability}
-                    </div>
+                  <div className="w-full lg:w-2/5 relative p-4 lg:p-6 bg-concrete">
+                    <AvailabilityBadge availability={product.availability} className="absolute top-6 left-6 z-20" />
                     {imgUrl ? (
-                      <div className="relative w-full h-64 lg:h-full min-h-[16rem] rounded-xl overflow-hidden">
+                      <div className="relative w-full h-64 lg:h-full min-h-[16rem] rounded overflow-hidden">
                         <ScsImage
                           src={imgUrl}
                           alt={product.title}
@@ -116,23 +114,23 @@ export default async function ContainerOfficesPage() {
                         />
                       </div>
                     ) : (
-                      <div className="w-full h-64 lg:min-h-[16rem] bg-slate-200 rounded-xl flex items-center justify-center text-slate-500 font-bold">
+                      <div className="w-full h-64 lg:min-h-[16rem] bg-concrete rounded flex items-center justify-center text-subtle font-bold">
                         Photo coming soon
                       </div>
                     )}
                   </div>
                   <div className="w-full lg:w-3/5 p-8 flex flex-col justify-between">
                     <div>
-                      <h3 className="text-2xl font-black text-slate-950 mb-2">{product.title}</h3>
-                      <p className="text-3xl font-black text-amber-600">
+                      <h3 className="text-2xl font-extrabold text-ink mb-2">{product.title}</h3>
+                      <p className="font-display text-3xl font-extrabold text-accent">
                         {product.priceStr}{" "}
-                        <span className="text-sm text-slate-500 font-bold uppercase">+ Freight</span>
+                        <span className="text-sm text-subtle font-bold">+ freight</span>
                       </p>
-                      <p className="mt-4 text-slate-600 leading-relaxed">{product.description}</p>
+                      <p className="mt-4 text-subtle leading-relaxed">{product.description}</p>
                     </div>
                     <Link
                       href={path}
-                      className="mt-6 inline-flex items-center justify-center gap-2 bg-slate-950 hover:bg-slate-800 text-white py-4 rounded-lg font-black text-sm transition-colors"
+                      className="btn-secondary mt-6 inline-flex items-center justify-center gap-2 py-4 text-sm transition-colors"
                     >
                       View specs and purchase <ChevronRight className="w-4 h-4" />
                     </Link>
@@ -141,12 +139,12 @@ export default async function ContainerOfficesPage() {
               );
             })}
           </div>
-          <p className="mt-8 text-slate-700 text-lg leading-relaxed">
+          <p className="mt-8 text-ink text-lg leading-relaxed">
             Need climate-controlled storage without an office build-out? See our 20&apos; and
-            40&apos; climate-controlled storage containers.{" "}
+            40&apos;{" "}
             <Link
               href={CLIMATE_STORAGE_LINK_TARGET}
-              className="font-bold text-amber-700 underline hover:text-amber-800"
+              className="font-bold text-accent underline hover:text-accent"
             >
               climate-controlled storage containers
             </Link>
@@ -155,26 +153,26 @@ export default async function ContainerOfficesPage() {
         </section>
 
         <section>
-          <h2 className="text-3xl font-black text-slate-950 mb-6">
+          <h2 className="text-3xl font-extrabold text-ink mb-6">
             What Comes Standard in Our Office Containers
           </h2>
-          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="overflow-x-auto rounded border border-edge bg-white">
             <table className="min-w-full text-left text-sm">
-              <thead className="bg-slate-950 text-white">
+              <thead className="bg-concrete text-ink">
                 <tr>
-                  <th className="px-4 py-3 font-black">Feature</th>
-                  <th className="px-4 py-3 font-black">20&apos; Office</th>
-                  <th className="px-4 py-3 font-black">40&apos; Office</th>
-                  <th className="px-4 py-3 font-black">40&apos; Office/Storage Combo</th>
+                  <th className="px-4 py-3 font-extrabold">Feature</th>
+                  <th className="px-4 py-3 font-extrabold">20&apos; Office</th>
+                  <th className="px-4 py-3 font-extrabold">40&apos; Office</th>
+                  <th className="px-4 py-3 font-extrabold">40&apos; Office/Storage Combo</th>
                 </tr>
               </thead>
               <tbody>
                 {comparisonRows.map((row) => (
-                  <tr key={row.label} className="border-t border-slate-100">
-                    <th className="px-4 py-3 font-bold text-slate-950 align-top">{row.label}</th>
-                    <td className="px-4 py-3 text-slate-700 align-top">{row.col20}</td>
-                    <td className="px-4 py-3 text-slate-700 align-top">{row.col40}</td>
-                    <td className="px-4 py-3 text-slate-700 align-top">{row.colCombo}</td>
+                  <tr key={row.label} className="border-t border-edge">
+                    <th className="px-4 py-3 font-bold text-ink align-top">{row.label}</th>
+                    <td className="px-4 py-3 text-ink align-top">{row.col20}</td>
+                    <td className="px-4 py-3 text-ink align-top">{row.col40}</td>
+                    <td className="px-4 py-3 text-ink align-top">{row.colCombo}</td>
                   </tr>
                 ))}
               </tbody>
@@ -183,51 +181,51 @@ export default async function ContainerOfficesPage() {
         </section>
 
         <section>
-          <h2 className="text-3xl font-black text-slate-950 mb-6">Which Size Do You Need?</h2>
-          <p className="text-lg text-slate-700 mb-6 max-w-3xl leading-relaxed">
+          <h2 className="text-3xl font-extrabold text-ink mb-6">Which Size Do You Need?</h2>
+          <p className="text-lg text-ink mb-6 max-w-3xl leading-relaxed">
             <Link
               href="/resources/20ft-vs-40ft-container-office"
-              className="font-bold text-amber-700 underline hover:text-amber-800"
+              className="font-bold text-accent underline hover:text-accent"
             >
               Read our 20 ft vs 40 ft container office guide
             </Link>{" "}
             for a side-by-side spec and price comparison from live shop data.
           </p>
-          <ul className="space-y-4 text-lg text-slate-700 leading-relaxed max-w-3xl">
+          <ul className="space-y-4 text-lg text-ink leading-relaxed max-w-3xl">
             <li>
-              <strong className="text-slate-950">20&apos;:</strong> Fits tight laydown yards,
+              <strong className="text-ink">20&apos;:</strong> Fits tight laydown yards,
               utility corridors and remote pads where footprint matters. A good fit for a
               superintendent or a small crew.
             </li>
             <li>
-              <strong className="text-slate-950">40&apos;:</strong> Room for multiple workstations,
+              <strong className="text-ink">40&apos;:</strong> Room for multiple workstations,
               plan tables or a divided layout.
             </li>
             <li>
-              <strong className="text-slate-950">Combo:</strong> One delivered unit with a finished
+              <strong className="text-ink">Combo:</strong> One delivered unit with a finished
               office on one side and lockable dry storage on the other.
             </li>
           </ul>
-          <p className="mt-6 text-slate-700 text-lg max-w-3xl leading-relaxed">
+          <p className="mt-6 text-ink text-lg max-w-3xl leading-relaxed">
             Our 40&apos; units are built from high cube containers. Our 20&apos; units are standard
             height.
           </p>
         </section>
 
         <section>
-          <h2 className="text-3xl font-black text-slate-950 mb-6">
+          <h2 className="text-3xl font-extrabold text-ink mb-6">
             Why a Container Office Instead of an Office Trailer
           </h2>
-          <p className="text-lg text-slate-700 mb-6 max-w-3xl leading-relaxed">
+          <p className="text-lg text-ink mb-6 max-w-3xl leading-relaxed">
             <Link
               href="/resources/container-office-vs-office-trailer"
-              className="font-bold text-amber-700 underline hover:text-amber-800"
+              className="font-bold text-accent underline hover:text-accent"
             >
               Container office vs mobile office trailer
             </Link>{" "}
             — a fair comparison for Gulf South jobsites.
           </p>
-          <ul className="list-disc pl-6 space-y-3 text-lg text-slate-700 max-w-3xl">
+          <ul className="list-disc pl-6 space-y-3 text-lg text-ink max-w-3xl">
             <li>Sits at ground level: no trailer stairs, blocking or skirting.</li>
             <li>Steel walls, a steel man door with keyed lock, and steel security bars on the windows.</li>
             <li>2-inch closed-cell spray foam and a mini-split sized for Gulf South heat and humidity.</li>
@@ -236,7 +234,7 @@ export default async function ContainerOfficesPage() {
               Operational cargo doors for moving in furniture and equipment.{" "}
               <Link
                 href="/resources/container-condensation"
-                className="font-bold text-amber-700 underline hover:text-amber-800"
+                className="font-bold text-accent underline hover:text-accent"
               >
                 Read about stopping container condensation
               </Link>
@@ -246,11 +244,11 @@ export default async function ContainerOfficesPage() {
         </section>
 
         <section>
-          <h2 className="text-3xl font-black text-slate-950 mb-6">How Buying Works</h2>
-          <ol className="list-decimal pl-6 space-y-3 text-lg text-slate-700 max-w-3xl">
+          <h2 className="text-3xl font-extrabold text-ink mb-6">How Buying Works</h2>
+          <ol className="list-decimal pl-6 space-y-3 text-lg text-ink max-w-3xl">
             <li>
               Pick a unit on our{" "}
-              <Link href="/shop" className="font-bold text-amber-700 underline">
+              <Link href="/shop" className="font-bold text-accent underline">
                 shop page
               </Link>{" "}
               or call {PHONE_DISPLAY}.
@@ -261,18 +259,17 @@ export default async function ContainerOfficesPage() {
             </li>
             <li>Payment in full before delivery. We don&apos;t offer financing.</li>
             <li>
-              In-stock units are ready to ship. Custom builds typically take 4 to 6 weeks, often
-              sooner.
+              {LEAD_TIME_ANSWER}
             </li>
             <li>
               We coordinate a third-party tilt-bed carrier to set the unit on your site.{" "}
-              <Link href="/delivery" className="font-bold text-amber-700 underline">
+              <Link href="/delivery" className="font-bold text-accent underline">
                 Delivery details
               </Link>{" "}
               and{" "}
               <Link
                 href="/resources/site-prep-delivery"
-                className="font-bold text-amber-700 underline"
+                className="font-bold text-accent underline"
               >
                 site prep guide
               </Link>
@@ -282,8 +279,8 @@ export default async function ContainerOfficesPage() {
         </section>
 
         <section>
-          <h2 className="text-3xl font-black text-slate-950 mb-6">Delivery and Site Prep</h2>
-          <ul className="list-disc pl-6 space-y-3 text-lg text-slate-700 max-w-3xl">
+          <h2 className="text-3xl font-extrabold text-ink mb-6">Delivery and Site Prep</h2>
+          <ul className="list-disc pl-6 space-y-3 text-lg text-ink max-w-3xl">
             <li>
               We coordinate delivery across the continental U.S. Freight is paid directly to the
               third-party trucking company.
@@ -303,11 +300,11 @@ export default async function ContainerOfficesPage() {
         <RecentProjectsStrip />
 
         <section>
-          <h2 className="text-3xl font-black text-slate-950 mb-4">Need Something Custom?</h2>
-          <p className="text-lg text-slate-700 max-w-3xl leading-relaxed">
+          <h2 className="text-3xl font-extrabold text-ink mb-4">Need Something Custom?</h2>
+          <p className="text-lg text-ink max-w-3xl leading-relaxed">
             Need an extra window, a different door placement, a half bath or an electrical upgrade?
             We modify our standard units and give you a firm quote.{" "}
-            <Link href="/custom-builds" className="font-bold text-amber-700 underline">
+            <Link href="/custom-builds" className="font-bold text-accent underline">
               Learn about custom builds
             </Link>
             .
@@ -315,8 +312,8 @@ export default async function ContainerOfficesPage() {
         </section>
 
         <section>
-          <h2 className="text-3xl font-black text-slate-950 mb-4">Where We Deliver</h2>
-          <p className="text-lg text-slate-700 max-w-3xl mb-6 leading-relaxed">
+          <h2 className="text-3xl font-extrabold text-ink mb-4">Where We Deliver</h2>
+          <p className="text-lg text-ink max-w-3xl mb-6 leading-relaxed">
             Built in Covington and delivered across Louisiana, Mississippi, Texas, Alabama and
             Florida.
           </p>
@@ -325,22 +322,22 @@ export default async function ContainerOfficesPage() {
               <li key={loc.slug}>
                 <Link
                   href={`/locations/${loc.slug}`}
-                  className="block rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm font-bold text-slate-800 hover:border-amber-400 hover:text-amber-700 transition-colors"
+                  className="block rounded border border-edge bg-white px-4 py-3 text-sm font-bold text-ink hover:border-accent hover:text-accent transition-colors"
                 >
                   {loc.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <p className="text-lg text-slate-700">
-            <Link href="/locations" className="font-bold text-amber-700 underline">
+          <p className="text-lg text-ink">
+            <Link href="/locations" className="font-bold text-accent underline">
               See all service areas
             </Link>
           </p>
-          <p className="mt-6 text-lg text-slate-700 max-w-3xl leading-relaxed">
+          <p className="mt-6 text-lg text-ink max-w-3xl leading-relaxed">
             Need a rental instead? Rentals are available through our partner Big Rentals. Call{" "}
             {PHONE_DISPLAY}.{" "}
-            <Link href="/rentals" className="font-bold text-amber-700 underline">
+            <Link href="/rentals" className="font-bold text-accent underline">
               Rentals info
             </Link>
             .
@@ -348,34 +345,34 @@ export default async function ContainerOfficesPage() {
         </section>
 
         <section>
-          <h2 className="text-3xl font-black text-slate-950 mb-8">Container Office FAQ</h2>
+          <h2 className="text-3xl font-extrabold text-ink mb-8">Container Office FAQ</h2>
           <dl className="space-y-8 max-w-3xl">
             {faqs.map((faq) => (
               <div key={faq.question}>
-                <dt className="text-lg font-black text-slate-950">{faq.question}</dt>
-                <dd className="mt-2 text-slate-700 text-lg leading-relaxed">{faq.answer}</dd>
+                <dt className="text-lg font-extrabold text-ink">{faq.question}</dt>
+                <dd className="mt-2 text-ink text-lg leading-relaxed">{faq.answer}</dd>
               </div>
             ))}
           </dl>
         </section>
 
-        <section className="bg-slate-950 rounded-2xl p-10 md:p-14 text-center">
-          <h2 className="text-2xl md:text-3xl font-black text-white mb-4">
+        <section className="surface-dark rounded p-10 md:p-14 text-center">
+          <h2 className="text-2xl md:text-3xl font-extrabold text-ink mb-4">
             Ready to get a container office on your site?
           </h2>
-          <p className="text-slate-300 text-lg mb-8">
+          <p className="text-subtle text-lg mb-8">
             Call {PHONE_DISPLAY} or request a quote.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a
               href={PHONE_TEL}
-              className="inline-flex items-center justify-center bg-amber-500 hover:bg-amber-400 text-slate-950 px-8 py-4 rounded-lg font-black"
+              className="btn-primary inline-flex items-center justify-center px-8 py-4"
             >
               Call {PHONE_DISPLAY}
             </a>
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center border border-slate-500 hover:border-white text-white px-8 py-4 rounded-lg font-black"
+              className="btn-secondary inline-flex items-center justify-center px-8 py-4"
             >
               Request a quote
             </Link>

@@ -20,7 +20,7 @@ const CLIMATE_20_FEATURES = [
 ];
 
 const CLIMATE_20_GALLERY_NOTE =
-  "Pictured is the 40' unit; the 20' is half the length and standard height.";
+  "Photo shows the 40' unit. The 20' is half the length and standard height.";
 
 export function enrichClimateStorageListing<T extends { id?: string; slug?: string }>(item: T): T {
   if (!item?.id) return item;

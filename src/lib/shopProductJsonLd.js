@@ -17,6 +17,9 @@ function parseProductPrice(product) {
 
 export function availabilityToSchema(availability) {
   const text = String(availability || "").toLowerCase();
+  if (/out[\s-]*of[\s-]*stock|sold[\s-]*out/.test(text)) {
+    return "https://schema.org/OutOfStock";
+  }
   if (text.includes("stock") || text.includes("ready to ship")) {
     return "https://schema.org/InStock";
   }

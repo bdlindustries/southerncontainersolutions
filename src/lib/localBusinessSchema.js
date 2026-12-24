@@ -1,4 +1,7 @@
 import { SITE_URL } from "./siteUrl";
+import { PHONE_E164 } from "./phone";
+import { GOOGLE_LISTING_URL } from "./googleListing";
+import { SOCIAL_PROFILE_URLS } from "./socialLinks";
 
 const BASE_URL = SITE_URL;
 
@@ -19,16 +22,25 @@ export function getLocalBusinessSchema() {
     name,
   });
 
+  const coreAreaServed = () => [
+    state("Louisiana"),
+    state("Texas"),
+    state("Mississippi"),
+    state("Alabama"),
+    state("Florida"),
+    { "@type": "Country", name: "United States" },
+  ];
+
   return {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "@id": organizationId,
     name: "Southern Container Solutions",
     url: BASE_URL,
-    sameAs: ["https://share.google/sEop9zpJxn5RcYcgU"],
-    logo: `${BASE_URL}/favicon.svg`,
-    image: `${BASE_URL}/favicon.svg`,
-    telephone: "+1-985-251-2316",
+    sameAs: [GOOGLE_LISTING_URL, ...SOCIAL_PROFILE_URLS],
+    logo: `${BASE_URL}/brand/icon.png`,
+    image: `${BASE_URL}/brand/icon.png`,
+    telephone: PHONE_E164,
     email: "info@southerncontainersolutions.com",
     priceRange: "$$",
     description:
@@ -46,10 +58,7 @@ export function getLocalBusinessSchema() {
       longitude: -90.1009,
     },
     areaServed: [
-      state("Louisiana"),
-      state("Texas"),
-      state("Mississippi"),
-      state("Alabama"),
+      ...coreAreaServed(),
       city("Houston", "Texas"),
       city("Baton Rouge", "Louisiana"),
       city("Mobile", "Alabama"),
@@ -77,16 +86,11 @@ export function getLocalBusinessSchema() {
           name: "Commercial Shipping Container Offices",
           serviceType: "Commercial Shipping Container Offices",
           description:
-            "Turnkey 20' and 40' climate-controlled shipping container offices built for commercial jobsites, refinery turnarounds, and industrial staging across Louisiana, Texas, Mississippi, and Alabama.",
+            "Turnkey 20' and 40' climate-controlled shipping container offices built for commercial jobsites, refinery turnarounds, and industrial staging across Louisiana, Texas, Mississippi, Alabama, Florida, and the continental US.",
           provider: {
             "@id": organizationId,
           },
-          areaServed: [
-            state("Louisiana"),
-            state("Texas"),
-            state("Mississippi"),
-            state("Alabama"),
-          ],
+          areaServed: coreAreaServed(),
         },
       },
       {
@@ -101,12 +105,7 @@ export function getLocalBusinessSchema() {
           provider: {
             "@id": organizationId,
           },
-          areaServed: [
-            state("Louisiana"),
-            state("Texas"),
-            state("Mississippi"),
-            state("Alabama"),
-          ],
+          areaServed: coreAreaServed(),
         },
       },
     ],

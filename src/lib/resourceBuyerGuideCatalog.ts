@@ -1,3 +1,4 @@
+import { PHONE_DISPLAY } from "@/lib/phone";
 export type ResourceBuyerGuideSlug =
   | "container-office-cost"
   | "container-office-vs-office-trailer"
@@ -27,7 +28,7 @@ export const RESOURCE_BUYER_GUIDES: Record<ResourceBuyerGuideSlug, ResourceBuyer
     slug: "container-office-vs-office-trailer",
     title: "Container Office vs Office Trailer: Gulf South Jobsites",
     description:
-      "Container offices vs mobile trailers on Louisiana jobsites—setup, security, humidity, and when each fits. Built in Covington, LA. (985) 251-2316.",
+      `Container offices vs mobile trailers on Louisiana jobsites—setup, security, humidity, and when each fits. Built in Covington, LA. ${PHONE_DISPLAY}.`,
     h1: "Container Office vs Mobile Office Trailer",
     readMinutes: 7,
     fallbackImagePath: "/City-Pages-Pics/Houma-Delivery-1.jpg",

@@ -27,8 +27,12 @@ function extractConst(filePath, name) {
   );
   const m = src.match(re);
   if (!m) throw new Error(`Could not find ${name} in ${filePath}`);
-  return m[1].replace(/\\n/g, "\n");
+  return m[1].replace(/\\n/g, "\n").replace(/\$\{PHONE_DISPLAY\}/g, PHONE_DISPLAY);
 }
+
+const PHONE_DISPLAY = readFileSync(join(ROOT, "src/lib/phone.js"), "utf8").match(
+  /PHONE_DISPLAY = "([^"]+)"/,
+)[1];
 
 function metaFromHtml(html) {
   const m = html.match(/name="description" content="([^"]+)"/);
@@ -78,7 +82,10 @@ line("/", homeTitle, homeMeta);
 
 const shopSrc = readFileSync(join(ROOT, "src/app/shop/page.jsx"), "utf8");
 const shopTitle = shopSrc.match(/const SHOP_TITLE = "([^"]+)"/)?.[1] ?? "";
-const shopMeta = shopSrc.match(/const SHOP_DESCRIPTION =\s*\n\s*"([^"]+)"/)?.[1] ?? "";
+const shopMeta = (shopSrc.match(/const SHOP_DESCRIPTION =\s*\n\s*["`]([^"`]+)["`]/)?.[1] ?? "").replace(
+  /\$\{PHONE_DISPLAY\}/g,
+  PHONE_DISPLAY,
+);
 line("/shop", shopTitle, shopMeta);
 
 const projectsHtml = readBuilt("projects.html");

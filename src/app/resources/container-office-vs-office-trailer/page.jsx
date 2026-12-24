@@ -11,10 +11,9 @@ import ResourceArticleShell, {
   ResourceArticleCta,
   ResourceArticleFaqSection,
 } from "@/components/ResourceArticleShell";
+import { PHONE_TEL, PHONE_DISPLAY } from "@/lib/phone";
 
 const SLUG = "container-office-vs-office-trailer";
-const PHONE_TEL = "tel:+19852512316";
-const PHONE_DISPLAY = "(985) 251-2316";
 
 const article = getResourceBuyerGuide(SLUG);
 
@@ -28,7 +27,7 @@ export default async function ContainerOfficeVsTrailerPage() {
 
   return (
     <ResourceArticleShell article={article} faqs={OFFICE_VS_TRAILER_FAQS} articleImages={images}>
-      <article className="prose prose-lg prose-slate max-w-none prose-headings:font-black prose-h2:text-3xl prose-a:text-amber-700 prose-a:font-bold">
+      <article className="prose max-w-none">
         <p>
           Louisiana and Gulf Coast jobsites punish field offices with heat, humidity, theft risk, and mud.
           Mobile office trailers and finished container offices both show up on plant gates—but they set up
@@ -36,18 +35,18 @@ export default async function ContainerOfficeVsTrailerPage() {
           can match the tool to the job.
         </p>
 
-        <div className="not-prose overflow-x-auto rounded-2xl border border-slate-200 my-10">
+        <div className="not-prose overflow-x-auto rounded border border-edge my-10">
           <table className="min-w-full text-left text-sm">
-            <thead className="bg-slate-950 text-white">
+            <thead className="bg-concrete text-ink">
               <tr>
-                <th className="px-4 py-3 font-black">Topic</th>
-                <th className="px-4 py-3 font-black">Container office (our builds)</th>
-                <th className="px-4 py-3 font-black">Mobile office trailer (typical)</th>
+                <th className="px-4 py-3 font-extrabold">Topic</th>
+                <th className="px-4 py-3 font-extrabold">Container office (our builds)</th>
+                <th className="px-4 py-3 font-extrabold">Mobile office trailer (typical)</th>
               </tr>
             </thead>
-            <tbody className="text-slate-700">
-              <tr className="border-t border-slate-100 align-top">
-                <th className="px-4 py-3 font-bold text-slate-950">Setup</th>
+            <tbody className="text-ink">
+              <tr className="border-t border-edge align-top">
+                <th className="px-4 py-3 font-bold text-ink">Setup</th>
                 <td className="px-4 py-3">
                   Ground level on a tilt-bed drop—no stairs, blocking, or skirting to maintain.
                 </td>
@@ -56,8 +55,8 @@ export default async function ContainerOfficeVsTrailerPage() {
                   setup and maintenance.
                 </td>
               </tr>
-              <tr className="border-t border-slate-100 align-top">
-                <th className="px-4 py-3 font-bold text-slate-950">Walls &amp; doors</th>
+              <tr className="border-t border-edge align-top">
+                <th className="px-4 py-3 font-bold text-ink">Walls &amp; doors</th>
                 <td className="px-4 py-3">
                   Steel shell, steel man door with deadbolt, barred sliding windows, and lockable cargo
                   doors.
@@ -67,16 +66,16 @@ export default async function ContainerOfficeVsTrailerPage() {
                   a steel man door on a container.
                 </td>
               </tr>
-              <tr className="border-t border-slate-100 align-top">
-                <th className="px-4 py-3 font-bold text-slate-950">Moving equipment in</th>
+              <tr className="border-t border-edge align-top">
+                <th className="px-4 py-3 font-bold text-ink">Moving equipment in</th>
                 <td className="px-4 py-3">Operational rear cargo doors for desks, racks, and wide gear.</td>
                 <td className="px-4 py-3">
                   Usually a single personnel door and steps—large items may need disassembly or a forklift
                   through a side door when available.
                 </td>
               </tr>
-              <tr className="border-t border-slate-100 align-top">
-                <th className="px-4 py-3 font-bold text-slate-950">Heat &amp; humidity</th>
+              <tr className="border-t border-edge align-top">
+                <th className="px-4 py-3 font-bold text-ink">Heat &amp; humidity</th>
                 <td className="px-4 py-3">
                   2-inch closed-cell spray foam plus a 12,000 BTU LG mini-split on every finished office we
                   build.
@@ -86,8 +85,8 @@ export default async function ContainerOfficeVsTrailerPage() {
                   panels in Gulf humidity.
                 </td>
               </tr>
-              <tr className="border-t border-slate-100 align-top">
-                <th className="px-4 py-3 font-bold text-slate-950">Relocation</th>
+              <tr className="border-t border-edge align-top">
+                <th className="px-4 py-3 font-bold text-ink">Relocation</th>
                 <td className="px-4 py-3">
                   Both need a truck; containers move on tilt-bed trailers with straight clearance (about 60
                   ft for 20&apos;, about 100–120 ft for 40&apos;).
@@ -97,8 +96,8 @@ export default async function ContainerOfficeVsTrailerPage() {
                   maintaining trailer skirting.
                 </td>
               </tr>
-              <tr className="border-t border-slate-100 align-top">
-                <th className="px-4 py-3 font-bold text-slate-950">Layout</th>
+              <tr className="border-t border-edge align-top">
+                <th className="px-4 py-3 font-bold text-ink">Layout</th>
                 <td className="px-4 py-3">
                   Fixed 20&apos; or 40&apos; footprints; office/storage combo splits one 40&apos; high cube
                   between desk space and a lockable bay.

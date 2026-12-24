@@ -1,9 +1,10 @@
 import { getClimateProductByRole } from "@/lib/climateStorageProducts";
+import { availabilityTableText } from "@/lib/siteMessages";
 
 export function buildClimateStorageComparisonRows(products) {
   const p20 = getClimateProductByRole(products, "20");
   const p40 = getClimateProductByRole(products, "40");
-  const price = (p) => (p?.priceStr ? `${p.priceStr} + Freight` : "See shop");
+  const price = (p) => (p?.priceStr ? `${p.priceStr} + freight` : "See shop");
 
   return [
     { label: "Price", col20: price(p20), col40: price(p40) },
@@ -40,8 +41,8 @@ export function buildClimateStorageComparisonRows(products) {
     },
     {
       label: "Availability",
-      col20: p20?.availability ?? "See shop",
-      col40: p40?.availability ?? "See shop",
+      col20: availabilityTableText(p20?.availability),
+      col40: availabilityTableText(p40?.availability),
     },
   ];
 }

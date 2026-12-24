@@ -47,35 +47,35 @@ const AdminLogin = ({ onLoginSuccess }) => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center px-4 animate-in fade-in duration-300 pb-12">
-      <Link href="/" className="mb-8 inline-flex items-center gap-2 text-slate-400 hover:text-amber-500 text-sm font-bold transition-colors">
+    <div className="min-h-screen surface-dark flex flex-col items-center justify-center px-4 animate-in fade-in duration-300 pb-12">
+      <Link href="/" className="mb-8 inline-flex items-center gap-2 text-subtle hover:text-accent text-sm font-bold transition-colors">
         <ArrowLeft className="w-4 h-4" /> Back to website
       </Link>
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-slate-900 border border-slate-800 rounded-2xl flex items-center justify-center mx-auto mb-4">
-            <Lock className="w-8 h-8 text-amber-500" />
+          <div className="w-16 h-16 surface-dark border border-edge rounded flex items-center justify-center mx-auto mb-4">
+            <Lock className="w-8 h-8 text-accent" />
           </div>
-          <h1 className="text-2xl font-black text-white">Admin Access</h1>
-          <p className="text-slate-500 text-sm mt-1">Southern Container Solutions</p>
+          <h1 className="text-2xl font-extrabold text-ink">Admin Access</h1>
+          <p className="text-subtle text-sm mt-1">Southern Container Solutions</p>
         </div>
 
-        <form onSubmit={handleLogin} className="bg-slate-900 border border-slate-800 rounded-2xl p-8 space-y-5">
+        <form onSubmit={handleLogin} className="surface-dark border border-edge rounded p-8 space-y-5">
           <div>
-            <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Email</label>
-            <input required type="email" value={email} onChange={e => setEmail(e.target.value)} className="w-full bg-slate-950 border border-slate-800 rounded p-4 text-white outline-none focus:border-amber-500 transition-colors" />
+            <label className="block text-xs font-bold text-subtle uppercase tracking-wider mb-2">Email</label>
+            <input required type="email" value={email} onChange={e => setEmail(e.target.value)} className="w-full surface-dark border border-edge rounded p-4 text-ink outline-none focus:border-accent transition-colors" />
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Password</label>
+            <label className="block text-xs font-bold text-subtle uppercase tracking-wider mb-2">Password</label>
             <div className="relative">
-              <input required type={showPass ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} className="w-full bg-slate-950 border border-slate-800 rounded p-4 text-white outline-none focus:border-amber-500 transition-colors pr-12" />
-              <button type="button" onClick={() => setShowPass(!showPass)} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white transition-colors text-xs font-bold">
+              <input required type={showPass ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} className="w-full surface-dark border border-edge rounded p-4 text-ink outline-none focus:border-accent transition-colors pr-12" />
+              <button type="button" onClick={() => setShowPass(!showPass)} className="absolute right-4 top-1/2 -translate-y-1/2 text-subtle hover:text-ink transition-colors text-xs font-bold">
                 {showPass ? 'HIDE' : 'SHOW'}
               </button>
             </div>
           </div>
           {error && <div className="bg-red-950/50 border border-red-800 text-red-400 text-sm font-medium px-4 py-3 rounded">{error}</div>}
-          <button disabled={loading || !auth} className="w-full bg-amber-500 hover:bg-amber-400 disabled:opacity-60 text-slate-950 py-4 rounded font-black transition-colors">
+          <button disabled={loading || !auth} className="btn-primary w-full disabled:opacity-60 py-4 transition-colors">
             {loading ? 'Signing In...' : 'Sign In'}
           </button>
         </form>
@@ -84,16 +84,21 @@ const AdminLogin = ({ onLoginSuccess }) => {
   );
 };
 
+const nowMs = () => Date.now();
+
 const AdminDeliveryVideo = ({ initialUrl = '', onSaved }) => {
   const [youtubeUrl, setYoutubeUrl] = useState(initialUrl);
+  const [syncedInitialUrl, setSyncedInitialUrl] = useState(initialUrl);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [saveError, setSaveError] = useState('');
-  const embedPreview = getYoutubeEmbedUrl(youtubeUrl);
 
-  useEffect(() => {
+  if (initialUrl !== syncedInitialUrl) {
+    setSyncedInitialUrl(initialUrl);
     setYoutubeUrl(initialUrl);
-  }, [initialUrl]);
+  }
+
+  const embedPreview = getYoutubeEmbedUrl(youtubeUrl);
 
   const handleSave = async (e) => {
     e.preventDefault();
@@ -132,13 +137,13 @@ const AdminDeliveryVideo = ({ initialUrl = '', onSaved }) => {
   return (
     <form onSubmit={handleSave} className="space-y-4">
       <div>
-        <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">YouTube video URL</label>
-        <p className="text-xs text-slate-500 mb-3">Paste a YouTube link to show a delivery walkthrough on the Delivery page. Leave blank to hide the video section.</p>
+        <label className="block text-xs font-bold text-subtle uppercase tracking-wider mb-2">YouTube video URL</label>
+        <p className="text-xs text-subtle mb-3">Paste a YouTube link to show a delivery walkthrough on the Delivery page. Leave blank to hide the video section.</p>
         <div className="flex gap-2">
           <input
             type="text"
             placeholder="https://www.youtube.com/watch?v=..."
-            className="flex-1 bg-slate-950 border border-slate-800 rounded p-3 text-white outline-none focus:border-amber-500 transition-colors"
+            className="flex-1 surface-dark border border-edge rounded p-3 text-ink outline-none focus:border-accent transition-colors"
             value={youtubeUrl}
             onChange={(e) => {
               setYoutubeUrl(e.target.value);
@@ -153,7 +158,7 @@ const AdminDeliveryVideo = ({ initialUrl = '', onSaved }) => {
                 setYoutubeUrl('');
                 setSaved(false);
               }}
-              className="bg-slate-800 hover:bg-slate-700 text-white font-bold px-4 rounded transition-colors shrink-0"
+              className="bg-charcoal hover:bg-charcoal text-ink font-bold px-4 rounded transition-colors shrink-0"
             >
               Clear
             </button>
@@ -161,10 +166,10 @@ const AdminDeliveryVideo = ({ initialUrl = '', onSaved }) => {
         </div>
       </div>
       {youtubeUrl && !embedPreview && (
-        <p className="text-xs text-amber-500 font-medium">Could not parse that URL. Use a standard YouTube watch or youtu.be link.</p>
+        <p className="text-xs text-accent font-medium">Could not parse that URL. Use a standard YouTube watch or youtu.be link.</p>
       )}
       {embedPreview && (
-        <div className="aspect-video max-w-lg rounded-xl overflow-hidden border border-slate-700 bg-slate-950">
+        <div className="aspect-video max-w-lg rounded overflow-hidden border border-edge surface-dark">
           <iframe
             src={embedPreview}
             title="Delivery page video preview"
@@ -178,7 +183,7 @@ const AdminDeliveryVideo = ({ initialUrl = '', onSaved }) => {
         <button
           type="submit"
           disabled={saving || Boolean(youtubeUrl.trim() && !embedPreview)}
-          className="flex items-center gap-2 bg-amber-500 hover:bg-amber-400 disabled:opacity-60 text-slate-950 font-black px-5 py-2.5 rounded text-sm transition-colors"
+          className="btn-primary flex items-center gap-2 disabled:opacity-60 px-5 py-2.5 text-sm transition-colors"
         >
           <Save className="w-4 h-4" /> {saving ? 'Saving...' : 'Save Delivery Video'}
         </button>
@@ -295,8 +300,8 @@ const AdminItemForm = ({ item, onSave, onCancel }) => {
     }
   };
 
-  const inputCls = "w-full bg-slate-950 border border-slate-800 rounded p-3 text-white outline-none focus:border-amber-500 transition-colors text-sm";
-  const labelCls = "block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2";
+  const inputCls = "w-full surface-dark border border-edge rounded p-3 text-ink outline-none focus:border-accent transition-colors text-sm";
+  const labelCls = "block text-xs font-bold text-subtle uppercase tracking-wider mb-2";
   const youtubeEmbedPreview = getYoutubeEmbedUrl(form.youtubeUrl);
 
   return (
@@ -313,17 +318,17 @@ const AdminItemForm = ({ item, onSave, onCancel }) => {
         <div>
           <label className={labelCls}>Display Order</label>
           <input type="number" className={inputCls} value={form.order} onChange={e => setForm(f => ({...f, order: e.target.value}))} />
-          <p className="text-xs text-slate-500 mt-1">Lower numbers appear first on the shop page. You can also drag listings on the admin dashboard.</p>
+          <p className="text-xs text-subtle mt-1">Lower numbers appear first on the shop page. You can also drag listings on the admin dashboard.</p>
         </div>
         <div className="flex items-end">
-          <label className="flex items-center gap-3 cursor-pointer bg-slate-950 border border-slate-800 rounded p-3 w-full">
+          <label className="flex items-center gap-3 cursor-pointer surface-dark border border-edge rounded p-3 w-full">
             <input
               type="checkbox"
               checked={form.featured}
               onChange={(e) => setForm((f) => ({ ...f, featured: e.target.checked }))}
-              className="w-4 h-4 rounded border-slate-700 text-amber-500 focus:ring-amber-500"
+              className="w-4 h-4 rounded border-edge text-accent focus:ring-accent"
             />
-            <span className="text-sm font-bold text-white">Feature on homepage</span>
+            <span className="text-sm font-bold text-ink">Feature on homepage</span>
           </label>
         </div>
         <div className="md:col-span-2">
@@ -339,10 +344,10 @@ const AdminItemForm = ({ item, onSave, onCancel }) => {
           <textarea rows="6" className={inputCls + " font-mono"} value={form.features} onChange={e => setForm(f => ({...f, features: e.target.value}))} />
         </div>
 
-        <div className="md:col-span-2 bg-slate-950 border border-slate-800 rounded-xl p-5 space-y-6">
+        <div className="md:col-span-2 surface-dark border border-edge rounded p-5 space-y-6">
           <div>
             <label className={labelCls}>Listing photos</label>
-            <p className="text-xs text-slate-500 mt-1">Drag photos to reorder. The first photo is the shop catalog cover.</p>
+            <p className="text-xs text-subtle mt-1">Drag photos to reorder. The first photo is the shop catalog cover.</p>
           </div>
           {form.images.length > 0 && (
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
@@ -361,26 +366,26 @@ const AdminItemForm = ({ item, onSave, onCancel }) => {
                     setDragIndex(null);
                   }}
                   onDragEnd={() => setDragIndex(null)}
-                  className={`relative group rounded-lg overflow-hidden border aspect-square bg-slate-900 cursor-grab active:cursor-grabbing transition-all ${
-                    dragIndex === idx ? 'border-amber-500 opacity-60 scale-95' : 'border-slate-800'
-                  } ${dragIndex !== null && dragIndex !== idx ? 'hover:border-amber-500/50' : ''}`}
+                  className={`relative group rounded overflow-hidden border aspect-square surface-dark cursor-grab active:cursor-grabbing transition-all ${
+                    dragIndex === idx ? 'border-accent opacity-60 scale-95' : 'border-edge'
+                  } ${dragIndex !== null && dragIndex !== idx ? 'hover:border-accent/50' : ''}`}
                 >
                   <img src={src} alt={`Listing photo ${idx + 1}`} className="w-full h-full object-cover pointer-events-none" draggable={false} />
                   {idx === 0 && (
-                    <span className="absolute top-2 left-2 text-[10px] font-black uppercase tracking-wider bg-amber-500 text-slate-950 px-2 py-0.5 rounded">
+                    <span className="absolute top-2 left-2 text-[10px] font-extrabold uppercase tracking-wider bg-rust text-ink px-2 py-0.5 rounded">
                       Cover
                     </span>
                   )}
-                  <div className="absolute top-2 right-2 bg-slate-950/80 rounded p-1 text-slate-400">
+                  <div className="absolute top-2 right-2 bg-charcoal/80 rounded p-1 text-subtle">
                     <GripVertical className="w-4 h-4" />
                   </div>
-                  <div className="absolute inset-x-0 bottom-0 bg-black/70 p-2 flex items-center justify-between gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                  <div className="absolute inset-x-0 bottom-0 bg-charcoal/70 p-2 flex items-center justify-between gap-1 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                     <div className="flex gap-1">
                       <button
                         type="button"
                         disabled={idx === 0}
                         onClick={() => moveImageByOffset(idx, -1)}
-                        className="text-[10px] font-bold bg-slate-700 hover:bg-slate-600 disabled:opacity-40 text-white px-2 py-1 rounded"
+                        className="text-[10px] font-bold bg-charcoal hover:bg-charcoal disabled:opacity-40 text-ink px-2 py-1 rounded"
                       >
                         ←
                       </button>
@@ -388,12 +393,12 @@ const AdminItemForm = ({ item, onSave, onCancel }) => {
                         type="button"
                         disabled={idx === form.images.length - 1}
                         onClick={() => moveImageByOffset(idx, 1)}
-                        className="text-[10px] font-bold bg-slate-700 hover:bg-slate-600 disabled:opacity-40 text-white px-2 py-1 rounded"
+                        className="text-[10px] font-bold bg-charcoal hover:bg-charcoal disabled:opacity-40 text-ink px-2 py-1 rounded"
                       >
                         →
                       </button>
                     </div>
-                    <button type="button" onClick={() => removeImageAt(idx)} className="text-[10px] font-bold bg-red-600 hover:bg-red-500 text-white px-2 py-1 rounded">
+                    <button type="button" onClick={() => removeImageAt(idx)} className="text-[10px] font-bold bg-red-600 hover:bg-red-500 text-ink px-2 py-1 rounded">
                       Remove
                     </button>
                   </div>
@@ -402,21 +407,21 @@ const AdminItemForm = ({ item, onSave, onCancel }) => {
             </div>
           )}
           <div className="flex gap-3">
-            <button type="button" onClick={() => fileInputRef.current?.click()} className="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold px-4 py-3 rounded">
+            <button type="button" onClick={() => fileInputRef.current?.click()} className="btn-secondary flex items-center gap-2 text-sm px-4 py-3">
               <Upload className="w-4 h-4" /> {uploadProgress !== null ? `Uploading ${uploadProgress}%` : 'Add photos'}
             </button>
             <input ref={fileInputRef} type="file" accept="image/*" multiple className="hidden" onChange={handlePhotosUpload} />
           </div>
         </div>
 
-        <div className="md:col-span-2 bg-slate-950 border border-slate-800 rounded-xl p-5 space-y-4">
+        <div className="md:col-span-2 surface-dark border border-edge rounded p-5 space-y-4">
           <div>
             <label className={labelCls}>YouTube video (optional)</label>
-            <p className="text-xs text-slate-500 mt-1">Paste a YouTube link to embed a walkthrough on the product page.</p>
+            <p className="text-xs text-subtle mt-1">Paste a YouTube link to embed a walkthrough on the product page.</p>
           </div>
           <div className="flex gap-2">
             <div className="relative flex-1">
-              <Video className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Video className="w-4 h-4 text-subtle absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="url"
                 placeholder="https://www.youtube.com/watch?v=..."
@@ -429,17 +434,17 @@ const AdminItemForm = ({ item, onSave, onCancel }) => {
               <button
                 type="button"
                 onClick={() => setForm((f) => ({ ...f, youtubeUrl: '' }))}
-                className="shrink-0 bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold px-4 py-3 rounded"
+                className="btn-secondary shrink-0 text-sm px-4 py-3"
               >
                 Clear
               </button>
             )}
           </div>
           {form.youtubeUrl && !youtubeEmbedPreview && (
-            <p className="text-xs text-amber-500 font-medium">Could not parse that URL. Use a standard YouTube watch or youtu.be link.</p>
+            <p className="text-xs text-accent font-medium">Could not parse that URL. Use a standard YouTube watch or youtu.be link.</p>
           )}
           {youtubeEmbedPreview && (
-            <div className="aspect-video rounded-lg overflow-hidden border border-slate-800 bg-black">
+            <div className="aspect-video rounded overflow-hidden border border-edge surface-dark">
               <iframe
                 src={youtubeEmbedPreview}
                 title="YouTube preview"
@@ -453,10 +458,10 @@ const AdminItemForm = ({ item, onSave, onCancel }) => {
       </div>
 
       <div className="flex gap-3 pt-2">
-        <button type="submit" disabled={saving} className="flex items-center gap-2 bg-amber-500 hover:bg-amber-400 disabled:opacity-60 text-slate-950 font-black px-6 py-3 rounded transition-colors">
+        <button type="submit" disabled={saving} className="btn-primary flex items-center gap-2 disabled:opacity-60 px-6 py-3 transition-colors">
           <Save className="w-4 h-4" /> {saving ? 'Saving...' : 'Save Changes'}
         </button>
-        <button type="button" onClick={onCancel} className="bg-slate-800 hover:bg-slate-700 text-white font-bold px-6 py-3 rounded transition-colors">Cancel</button>
+        <button type="button" onClick={onCancel} className="btn-secondary px-6 py-3 transition-colors">Cancel</button>
       </div>
     </form>
   );
@@ -465,7 +470,7 @@ const AdminItemForm = ({ item, onSave, onCancel }) => {
 export default function AdminPage() {
   const router = useRouter();
   const [isAdmin, setIsAdmin] = useState(false);
-  const [authChecked, setAuthChecked] = useState(false);
+  const [authChecked, setAuthChecked] = useState(!auth);
   const [inventory, setInventory] = useState([]);
   const [editingItem, setEditingItem] = useState(null);
   const [showNewForm, setShowNewForm] = useState(false);
@@ -541,7 +546,7 @@ export default function AdminPage() {
     try {
       await setDoc(
         doc(db, 'scs_inventory', item.id),
-        { featured: nextFeatured, id: item.id, updatedAt: Date.now() },
+        { featured: nextFeatured, id: item.id, updatedAt: nowMs() },
         { merge: true }
       );
       setInventory((prev) =>
@@ -553,7 +558,7 @@ export default function AdminPage() {
   };
 
   useEffect(() => {
-    if (!auth) return setAuthChecked(true);
+    if (!auth) return;
     const unsub = onAuthStateChanged(auth, (user) => {
       setIsAdmin(!!user && !user.isAnonymous);
       setAuthChecked(true);
@@ -571,44 +576,44 @@ export default function AdminPage() {
     fetchInventory();
   };
 
-  if (!authChecked) return <div className="min-h-screen bg-slate-950"></div>;
+  if (!authChecked) return <div className="min-h-screen surface-dark"></div>;
   if (!isAdmin) return <AdminLogin onLoginSuccess={() => setIsAdmin(true)} />;
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white animate-in fade-in duration-300">
-      <div className="bg-slate-900 border-b border-slate-800 px-6 py-4 flex justify-between items-center">
+    <div className="min-h-screen surface-dark text-ink animate-in fade-in duration-300">
+      <div className="surface-dark border-b border-edge px-6 py-4 flex justify-between items-center">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-amber-500 rounded flex items-center justify-center"><PackageOpen className="w-5 h-5 text-slate-950" /></div>
-          <div><div className="font-black text-sm">Admin Dashboard</div><div className="text-slate-500 text-xs">Southern Container Solutions</div></div>
+          <div className="w-8 h-8 bg-rust rounded flex items-center justify-center"><PackageOpen className="w-5 h-5 text-ink" /></div>
+          <div><div className="font-extrabold text-sm">Admin Dashboard</div><div className="text-subtle text-xs">Southern Container Solutions</div></div>
         </div>
         <div className="flex items-center gap-3">
-          <Link href="/" className="flex items-center gap-1.5 text-amber-500 hover:text-amber-400 text-xs font-bold border border-amber-500/40 rounded px-3 py-1.5">View website</Link>
-          <button onClick={() => { signOut(auth); router.push('/'); }} className="flex items-center gap-1.5 bg-slate-800 hover:bg-red-900 px-3 py-1.5 rounded text-xs font-bold transition-colors"><LogOut className="w-3.5 h-3.5" /> Sign Out</button>
+          <Link href="/" className="flex items-center gap-1.5 text-accent hover:text-accent text-xs font-bold border border-accent/40 rounded px-3 py-1.5">View website</Link>
+          <button onClick={() => { signOut(auth); router.push('/'); }} className="flex items-center gap-1.5 bg-charcoal hover:bg-red-900 px-3 py-1.5 rounded text-xs font-bold transition-colors"><LogOut className="w-3.5 h-3.5" /> Sign Out</button>
         </div>
       </div>
 
       <div className="max-w-5xl mx-auto px-4 py-10">
         {showNewForm ? (
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-8 mb-8">
-            <h2 className="text-xl font-black text-white mb-6 border-b border-slate-800 pb-4">Add New Listing</h2>
+          <div className="surface-dark border border-edge rounded p-8 mb-8">
+            <h2 className="text-xl font-extrabold text-ink mb-6 border-b border-edge pb-4">Add New Listing</h2>
             <AdminItemForm item={null} onSave={() => { setShowNewForm(false); fetchInventory(); }} onCancel={() => setShowNewForm(false)} />
           </div>
         ) : editingItem ? (
-          <div className="bg-slate-900 border border-amber-500/30 rounded-2xl p-8 mb-8">
-            <h2 className="text-xl font-black text-white mb-6 border-b border-slate-800 pb-4">Editing: {editingItem.title}</h2>
+          <div className="surface-dark border border-accent/30 rounded p-8 mb-8">
+            <h2 className="text-xl font-extrabold text-ink mb-6 border-b border-edge pb-4">Editing: {editingItem.title}</h2>
             <AdminItemForm item={editingItem} onSave={() => { setEditingItem(null); fetchInventory(); }} onCancel={() => setEditingItem(null)} />
           </div>
         ) : (
           <>
             <div className="flex justify-between items-center mb-4">
               <div>
-                <h1 className="text-2xl font-black">Inventory Listings</h1>
-                <p className="text-slate-500 text-sm mt-1">Drag to reorder the shop page. Star up to two listings for the homepage featured section.</p>
+                <h1 className="text-2xl font-extrabold">Inventory Listings</h1>
+                <p className="text-subtle text-sm mt-1">Drag to reorder the shop page. Star up to two listings for the homepage featured section.</p>
               </div>
-              <button onClick={() => setShowNewForm(true)} className="flex items-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black px-5 py-2.5 rounded text-sm shrink-0"><Plus className="w-4 h-4" /> Add Listing</button>
+              <button onClick={() => setShowNewForm(true)} className="btn-primary flex items-center gap-2 px-5 py-2.5 text-sm shrink-0"><Plus className="w-4 h-4" /> Add Listing</button>
             </div>
             {orderSaving && (
-              <div className="mb-4 text-xs font-bold text-amber-500">Saving shop order...</div>
+              <div className="mb-4 text-xs font-bold text-accent">Saving shop order...</div>
             )}
             <div className="space-y-3">
               {inventory.map((item, idx) => (
@@ -622,19 +627,19 @@ export default function AdminPage() {
                     e.preventDefault();
                     handleListingDrop(idx);
                   }}
-                  className={`bg-slate-900 border rounded-xl flex overflow-hidden p-4 transition-all ${
-                    listDragIndex === idx ? 'border-amber-500 opacity-60 scale-[0.99]' : 'border-slate-800'
-                  } ${listDragIndex !== null && listDragIndex !== idx ? 'hover:border-amber-500/40' : ''}`}
+                  className={`surface-dark border rounded flex overflow-hidden p-4 transition-all ${
+                    listDragIndex === idx ? 'border-accent opacity-60 scale-[0.99]' : 'border-edge'
+                  } ${listDragIndex !== null && listDragIndex !== idx ? 'hover:border-accent/40' : ''}`}
                 >
                   <div
                     draggable
                     onDragStart={() => setListDragIndex(idx)}
                     onDragEnd={() => setListDragIndex(null)}
-                    className="flex items-center pr-3 text-slate-500 cursor-grab active:cursor-grabbing"
+                    className="flex items-center pr-3 text-subtle cursor-grab active:cursor-grabbing"
                   >
                     <GripVertical className="w-5 h-5" />
                   </div>
-                  <div className="w-32 h-24 bg-slate-800 rounded shrink-0 overflow-hidden">
+                  <div className="w-32 h-24 bg-charcoal rounded shrink-0 overflow-hidden">
                     {listingImageUrls(item)[0] && (
                       <img
                         src={listingImageUrls(item)[0]}
@@ -646,16 +651,16 @@ export default function AdminPage() {
                   <div className="flex-1 ml-4 flex justify-between gap-4 min-w-0">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h3 className="font-black text-lg truncate">{item.title}</h3>
+                        <h3 className="font-extrabold text-lg truncate">{item.title}</h3>
                         {item.featured && (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider bg-amber-500/20 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider bg-accent/20 text-accent border border-accent/30 px-2 py-0.5 rounded">
                             <Star className="w-3 h-3 fill-current" /> Homepage
                           </span>
                         )}
                       </div>
-                      <div className="text-amber-500 font-black">{item.priceStr}</div>
-                      <div className="text-xs text-slate-500 mt-1">{item.availability}</div>
-                      <div className="text-xs text-slate-600 mt-1">Shop position: {idx + 1}</div>
+                      <div className="text-accent font-extrabold">{item.priceStr}</div>
+                      <div className="text-xs text-subtle mt-1">{item.availability}</div>
+                      <div className="text-xs text-subtle mt-1">Shop position: {idx + 1}</div>
                     </div>
                     <div className="flex flex-col gap-2 shrink-0">
                       <button
@@ -663,28 +668,28 @@ export default function AdminPage() {
                         onClick={() => toggleFeatured(item)}
                         className={`flex items-center justify-center gap-1 text-xs font-bold px-3 py-1.5 rounded transition-colors ${
                           item.featured
-                            ? 'bg-amber-500 text-slate-950 hover:bg-amber-400'
-                            : 'bg-slate-800 hover:bg-slate-700 text-slate-300'
+                            ? 'bg-rust text-ink hover:bg-rust-hover'
+                            : 'bg-charcoal hover:bg-charcoal text-subtle'
                         }`}
                         title="Toggle homepage featured"
                       >
                         <Star className={`w-3.5 h-3.5 ${item.featured ? 'fill-current' : ''}`} />
                         {item.featured ? 'Featured' : 'Feature'}
                       </button>
-                      <button onClick={() => setEditingItem(item)} className="bg-slate-800 hover:bg-amber-500 text-xs font-bold px-3 py-1.5 rounded transition-colors">Edit</button>
-                      <button onClick={() => handleDelete(item.id)} className="bg-slate-800 hover:bg-red-700 text-xs font-bold px-3 py-1.5 rounded transition-colors">Delete</button>
+                      <button onClick={() => setEditingItem(item)} className="bg-charcoal hover:bg-rust text-xs font-bold px-3 py-1.5 rounded transition-colors">Edit</button>
+                      <button onClick={() => handleDelete(item.id)} className="bg-charcoal hover:bg-red-700 text-xs font-bold px-3 py-1.5 rounded transition-colors">Delete</button>
                     </div>
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="mt-12 bg-slate-900 border border-slate-800 rounded-2xl p-8">
-              <div className="flex items-center gap-3 mb-6 border-b border-slate-800 pb-4">
-                <Video className="w-6 h-6 text-amber-500" />
+            <div className="mt-12 surface-dark border border-edge rounded p-8">
+              <div className="flex items-center gap-3 mb-6 border-b border-edge pb-4">
+                <Video className="w-6 h-6 text-accent" />
                 <div>
-                  <h2 className="text-xl font-black text-white">Delivery Page Video</h2>
-                  <p className="text-slate-500 text-sm mt-0.5">Embed a YouTube walkthrough on the public Delivery page.</p>
+                  <h2 className="text-xl font-extrabold text-ink">Delivery Page Video</h2>
+                  <p className="text-subtle text-sm mt-0.5">Embed a YouTube walkthrough on the public Delivery page.</p>
                 </div>
               </div>
               <AdminDeliveryVideo

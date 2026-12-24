@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { pageOpenGraph } from "@/lib/pageOpenGraph";
+import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/phone";
 
 export const metadata = {
   title: "Terms of Use | Southern Container Solutions",
@@ -12,15 +13,15 @@ export const metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-white">
-      <header className="bg-slate-950 py-14 border-b-4 border-amber-500">
+    <div className="min-h-screen bg-bone">
+      <header className="bg-concrete py-14 border-b-4 border-accent">
         <div className="max-w-3xl mx-auto px-4 md:px-8">
-          <h1 className="text-3xl md:text-4xl font-black text-white">Terms of Use</h1>
+          <h1 className="text-3xl md:text-4xl font-extrabold text-ink">Terms of Use</h1>
         </div>
       </header>
 
-      <article className="max-w-3xl mx-auto px-4 md:px-8 py-12 md:py-16 prose prose-slate prose-headings:font-black">
-        <p className="lead text-slate-600">
+      <article className="max-w-3xl mx-auto px-4 md:px-8 py-12 md:py-16 prose">
+        <p className="lead text-subtle">
           By using southerncontainersolutions.com, you agree to these terms. If you do not agree, please do not use the
           site.
         </p>
@@ -64,11 +65,11 @@ export default function TermsPage() {
 
         <h2>Contact</h2>
         <p>
-          <a href="mailto:info@southerncontainersolutions.com">info@southerncontainersolutions.com</a> ·{" "}
-          <a href="tel:985-251-2316">(985) 251-2316</a> · <Link href="/privacy">Privacy Policy</Link>
+          <a href="mailto:info@southerncontainersolutions.com">info<wbr />@southerncontainersolutions.com</a> ·{" "}
+          <a href={PHONE_TEL}>{PHONE_DISPLAY}</a> · <Link href="/privacy">Privacy Policy</Link>
         </p>
 
-        <p className="text-sm text-slate-500">Last updated: November 16, 2025</p>
+        <p className="text-sm text-subtle">Last updated: November 16, 2025</p>
       </article>
     </div>
   );

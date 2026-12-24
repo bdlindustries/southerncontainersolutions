@@ -190,7 +190,7 @@ export const CAMERON_DELIVERY_PHOTOS: LocationPhoto[] = [
   },
   {
     src: "/deliveries/cameron-cp2/delivery-4.webp",
-    alt: "Container office delivery in Cameron Parish, Louisiana",
+    alt: "Spray foam insulated climate-controlled container delivered in Cameron Parish, Louisiana",
     kind: "delivery",
     deliveryPlace: "cameron",
     width: 768,

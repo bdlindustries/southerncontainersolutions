@@ -1,13 +1,34 @@
-const SITE_LEADS_EMAIL = 'bdlindustriesllc@gmail.com';
+import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
+import { db } from '@/lib/firebase';
+import { PHONE_DISPLAY } from '@/lib/phone';
 
+const SITE_LEADS_EMAIL = process.env.NEXT_PUBLIC_LEADS_EMAIL || 'bdlindustriesllc@gmail.com';
+
+const SAVE_TIMEOUT_MS = 8000;
+const EMAIL_FALLBACK_TIMEOUT_MS = 20000;
+
+export const LEAD_SUCCESS_MESSAGE =
+  "Thanks, we got your request. We'll get back to you within one business day.";
+
+export const LEAD_ERROR_MESSAGE = `Something went wrong sending your request. Please call us at ${PHONE_DISPLAY} or email info@southerncontainersolutions.com.`;
+
+/**
+ * Form-encoded (not JSON) so the request needs no CORS preflight,
+ * which keepalive fetches can't always send.
+ */
 async function postFormSubmit(recipient, payload) {
+  const body = new URLSearchParams();
+  for (const [key, value] of Object.entries({ _captcha: 'false', ...payload })) {
+    if (value != null) body.append(key, String(value));
+  }
   const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`, {
     method: 'POST',
-    headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-    body: JSON.stringify({ _captcha: false, ...payload }),
+    headers: { Accept: 'application/json' },
+    body,
+    keepalive: true,
   });
   if (!res.ok) {
-    console.warn(`FormSubmit to ${recipient} returned`, res.status);
+    console.error(`FormSubmit to ${recipient} returned`, res.status);
     return false;
   }
   return true;
@@ -18,9 +39,10 @@ function buildSmsAlert(fields) {
   const parts = [
     fields.formType,
     fields.name,
+    fields.company,
     fields.phone,
     fields.email,
-    fields.deliveryZip || fields.zip,
+    fields.deliveryZip || fields.zip || fields.address,
     fields.product || fields.productTitle,
   ].filter(Boolean);
 
@@ -38,10 +60,11 @@ async function sendSmsAlert(fields) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ message }),
+    keepalive: true,
   });
 
   if (!res.ok) {
-    console.warn('SMS lead alert failed:', res.status, await res.text().catch(() => ''));
+    console.error('SMS lead alert failed:', res.status, await res.text().catch(() => ''));
     return false;
   }
   return true;
@@ -51,20 +74,60 @@ async function sendSmsAlert(fields) {
  * Sends lead alerts on every form submit:
  * 1. Full table email → FormSubmit → SITE_LEADS_EMAIL
  * 2. Short text alert → /api/lead-sms → Gmail SMTP → 9852374667@vtext.com
+ * Resolves once the email is accepted; the SMS runs on its own. Throws if the email fails.
  */
 export async function sendSiteLeadEmail(subject, fields) {
+  sendSmsAlert(fields).catch((err) => console.error('SMS lead alert failed:', err));
+
   const emailOk = await postFormSubmit(SITE_LEADS_EMAIL, {
     _subject: subject,
     _template: 'table',
     ...fields,
+  }).catch((err) => {
+    console.error('Lead email failed:', err);
+    return false;
   });
-
-  const smsOk = await sendSmsAlert(fields);
 
   if (!emailOk) {
     throw new Error('Primary lead email failed to send.');
   }
-  if (!smsOk) {
-    console.warn('SMS lead alert failed. Configure LEAD_ALERT_GMAIL_* env vars for text alerts.');
+}
+
+function timeout(ms, value) {
+  return new Promise((resolve) => setTimeout(() => resolve(value), ms));
+}
+
+/**
+ * Saves a lead to Firestore 'scs_leads' and sends the email/SMS alerts.
+ * Resolves true as soon as the Firestore save succeeds (alerts continue in the background).
+ * If the save fails or takes longer than 8s, waits up to 20s for the email instead.
+ * Resolves false only when both the save and the email fail.
+ */
+export async function submitLead({ lead, subject, emailFields }) {
+  let saved = false;
+  const save = addDoc(collection(db, 'scs_leads'), { ...lead, submittedAt: serverTimestamp() }).then(() => {
+    saved = true;
+    return 'saved';
+  });
+
+  const saveResult = await Promise.race([save, timeout(SAVE_TIMEOUT_MS, 'timeout')]).catch((err) => {
+    console.error('Lead save failed:', err);
+    return 'failed';
+  });
+  if (saveResult === 'timeout') {
+    save.catch((err) => console.error('Lead save failed:', err));
   }
+
+  const emailSent = sendSiteLeadEmail(subject, emailFields).then(
+    () => true,
+    (err) => {
+      console.error('Lead email failed:', err);
+      return false;
+    },
+  );
+
+  if (saveResult === 'saved') return true;
+
+  const emailOk = await Promise.race([emailSent, timeout(EMAIL_FALLBACK_TIMEOUT_MS, false)]);
+  return emailOk || saved;
 }

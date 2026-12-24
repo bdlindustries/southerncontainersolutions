@@ -9,6 +9,7 @@ import {
   TIER1_LOCATION_SLUGS,
 } from "@/lib/data/tier1LocationContent";
 import { formatCatalogUsd, getMinOfficePrice } from "@/lib/officeProducts";
+import { PHONE_DISPLAY } from "@/lib/phone";
 
 export function buildLocationPageTitle(city: string, state: string): string {
   const long = `Shipping Container Offices in ${city}, ${state} | Southern Container Solutions`;
@@ -100,19 +101,18 @@ function buildDefaultUniqueIntro(area: ServiceArea): string {
 const FAR_FROM_COVINGTON_RENTAL_STATES = new Set(["TX", "MS", "AL", "FL"]);
 
 export function buildFarShopRentalsParagraph(city: string, state: string): string {
-  return `Browse shipping container offices for sale on our shop page. Long-term container office rentals are available through our partner Big Rentals with transportation quoted by distance from our Covington yard—call (985) 251-2316 for a delivery quote to ${city}, ${state}.`;
+  return `Browse shipping container offices for sale on our shop page. Long-term container office rentals are available through our partner Big Rentals with transportation quoted by distance from our Covington yard—call ${PHONE_DISPLAY} for a delivery quote to ${city}, ${state}.`;
 }
 
 function buildDefaultShopRentalsParagraph(area: ServiceArea): string {
   if (FAR_FROM_COVINGTON_RENTAL_STATES.has(area.state)) {
     return buildFarShopRentalsParagraph(area.city, area.state);
   }
-  return `Ready to buy? Browse published pricing on shipping container offices in our shop. For shorter jobs closer to Covington, explore container office rentals on our rentals page or call (985) 251-2316.`;
+  return `Ready to buy? Browse published pricing on shipping container offices in our shop. For shorter jobs closer to Covington, explore container office rentals on our rentals page or call ${PHONE_DISPLAY}.`;
 }
 
 const TIER1_SLUG_SET = new Set<string>(TIER1_LOCATION_SLUGS);
 
-const PHONE_DISPLAY = "(985) 251-2316";
 
 function truncateMetaDescription(text: string, max = 160): string {
   if (text.length <= max) return text;

@@ -1,6 +1,7 @@
 import { getOfficeProductById } from "@/lib/officeProducts";
+import { PHONE_DISPLAY } from "@/lib/phone";
+import { LEAD_TIME_ANSWER } from "@/lib/siteMessages";
 
-const PHONE_DISPLAY = "(985) 251-2316";
 
 /** Visible + JSON-LD FAQ copy (built from product prices when available). */
 export function buildContainerOfficeFaqs(products) {
@@ -10,7 +11,7 @@ export function buildContainerOfficeFaqs(products) {
 
   let costAnswer = "";
   if (p20?.priceStr && p40?.priceStr && combo?.priceStr) {
-    costAnswer = `Our finished 20' office container is ${p20.priceStr} and our 40' office container is ${p40.priceStr}, plus freight. The 40' office/storage combo is ${combo.priceStr} plus freight. See our container office cost guide at /resources/container-office-cost for what adds to your total. Current prices are always listed on our shop page.`;
+    costAnswer = `Our finished 20' office container is ${p20.priceStr} and our 40' office container is ${p40.priceStr}, plus freight. The 40' office/storage combo is ${combo.priceStr} + freight. See our container office cost guide at /resources/container-office-cost for what adds to your total. Current prices are always listed on our shop page.`;
   } else if (p20?.priceStr && p40?.priceStr) {
     costAnswer = `Our finished 20' office container is ${p20.priceStr} and our 40' office container is ${p40.priceStr}, plus freight. Current prices are always listed on our shop page.`;
   }
@@ -33,7 +34,7 @@ export function buildContainerOfficeFaqs(products) {
     {
       question: "How fast can I get a container office?",
       answer:
-        "In-stock units are ready to ship. Custom builds typically take 4 to 6 weeks, and we often finish sooner depending on inventory and materials.",
+        LEAD_TIME_ANSWER,
     },
     {
       question: "Do you deliver?",

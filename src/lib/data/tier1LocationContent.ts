@@ -1,4 +1,6 @@
 import type { ServiceAreaFaq } from "@/lib/serviceAreaDefaults";
+import { PHONE_DISPLAY } from "@/lib/phone";
+import { LEAD_TIME_ANSWER } from "@/lib/siteMessages";
 
 export type Tier1LocationConfig = {
   locationPageTitle: string;
@@ -44,12 +46,12 @@ export const TIER1_LOCATION_CONTENT: Record<
   "covington-la": {
     locationPageTitle: "Container Offices for Sale in Covington, LA | Built Here",
     locationMetaDescription:
-      "Container offices built in Covington, LA for Northshore jobsites—steel units from our yard, not a distant depot. View by appointment only. (985) 251-2316.",
+      `Container offices built in Covington, LA for Northshore jobsites—steel units from our yard, not a distant depot. View by appointment only. ${PHONE_DISPLAY}.`,
     heroHeadline: "Shipping Container Offices Built in Covington, LA",
     heroSub:
       "Finished container offices from the Southern Container Solutions build yard on the Northshore—offices, combos, and climate storage delivered across St. Tammany Parish.",
     localUniqueIntro:
-      "Southern Container Solutions builds its container offices right here in Covington. If your jobsite or business is on the Northshore, your office comes from our yard, not a depot hundreds of miles away. Want to see one? Units can be seen by appointment only. Call (985) 251-2316.",
+      `Southern Container Solutions builds its container offices right here in Covington. If your jobsite or business is on the Northshore, your office comes from our yard, not a depot hundreds of miles away. Want to see one? Units can be seen by appointment only. Call ${PHONE_DISPLAY}.`,
     uniqueIntroMode: "lead",
     sectionHeadings: {
       industry: "Built on the Northshore",
@@ -87,7 +89,7 @@ export const TIER1_LOCATION_CONTENT: Record<
       {
         question: "Can I tour a finished container office in Covington?",
         answer:
-          "Yes, by appointment only. Call (985) 251-2316 to schedule a viewing at our Covington build yard—we do not maintain a walk-in retail showroom.",
+          `Yes, by appointment only. Call ${PHONE_DISPLAY} to schedule a viewing at our Covington build yard—we do not maintain a walk-in retail showroom.`,
       },
       {
         question: "How do you deliver container offices around St. Tammany Parish?",
@@ -97,7 +99,7 @@ export const TIER1_LOCATION_CONTENT: Record<
       {
         question: "How fast can a Covington-built office ship after I order?",
         answer:
-          "In-stock finished units are ready to ship. Custom and build-to-order offices typically take four to six weeks, often sooner depending on inventory and materials.",
+          LEAD_TIME_ANSWER,
       },
       {
         question: "Do you offer payment plans or financing on Northshore purchases?",
@@ -107,14 +109,14 @@ export const TIER1_LOCATION_CONTENT: Record<
       {
         question: "Are rentals available for short jobs near Covington?",
         answer:
-          "Louisiana rentals for shorter mobilizations are arranged through our partner Big Rentals—see our rentals page or call (985) 251-2316 to discuss what fits your schedule close to Covington.",
+          `Louisiana rentals for shorter mobilizations are arranged through our partner Big Rentals—see our rentals page or call ${PHONE_DISPLAY} to discuss what fits your schedule close to Covington.`,
       },
     ],
   },
   "mandeville-la": {
     locationPageTitle: "Container Offices in Mandeville, LA | Built in Covington",
     locationMetaDescription:
-      "Mandeville, LA container offices built in Covington—ground-level steel for Northshore jobsites and retail corridors. View by appointment only. (985) 251-2316.",
+      `Mandeville, LA container offices built in Covington—ground-level steel for Northshore jobsites and retail corridors. View by appointment only. ${PHONE_DISPLAY}.`,
     heroHeadline: "Container Offices for Mandeville, LA Jobsites",
     heroSub:
       "Professional container offices built next door in Covington for Mandeville commercial builds and St. Tammany field operations.",
@@ -138,7 +140,7 @@ export const TIER1_LOCATION_CONTENT: Record<
       {
         question: "Where can I see a finished container office before ordering for Mandeville?",
         answer:
-          "Units are viewed by appointment only at our Covington build yard. Call (985) 251-2316 to schedule—there is no walk-in sales floor.",
+          `Units are viewed by appointment only at our Covington build yard. Call ${PHONE_DISPLAY} to schedule—there is no walk-in sales floor.`,
       },
       {
         question: "Do Mandeville deliveries use tilt-bed placement?",
@@ -158,14 +160,14 @@ export const TIER1_LOCATION_CONTENT: Record<
       {
         question: "Can I rent a container office for a short Mandeville build?",
         answer:
-          "Louisiana rentals for tighter schedules are handled through Big Rentals—visit our rentals page or call (985) 251-2316 to see if rental timing fits your Mandeville job.",
+          `Louisiana rentals for tighter schedules are handled through Big Rentals—visit our rentals page or call ${PHONE_DISPLAY} to see if rental timing fits your Mandeville job.`,
       },
     ],
   },
   "slidell-la": {
     locationPageTitle: "Container Offices in Slidell, LA | Northshore Builder",
     locationMetaDescription:
-      "Slidell, LA container offices for East St. Tammany jobsites—steel builds from Covington with tilt-bed delivery. Big Rentals for shorter jobs. (985) 251-2316.",
+      `Slidell, LA container offices for East St. Tammany jobsites—steel builds from Covington with tilt-bed delivery. Big Rentals for shorter jobs. ${PHONE_DISPLAY}.`,
     heroHeadline: "Container Offices for Slidell, LA Industrial and Infrastructure Jobs",
     heroSub:
       "Secure, ground-level container offices for eastern St. Tammany corridors—built in Covington and set with tilt-bed delivery.",
@@ -212,14 +214,14 @@ export const TIER1_LOCATION_CONTENT: Record<
       {
         question: "Are short-term rentals available near Slidell?",
         answer:
-          "Louisiana rentals for shorter jobs are arranged through Big Rentals. Long-term rentals outside the local band are quoted with transportation by distance—call (985) 251-2316.",
+          `Louisiana rentals for shorter jobs are arranged through Big Rentals. Long-term rentals outside the local band are quoted with transportation by distance—call ${PHONE_DISPLAY}.`,
       },
     ],
   },
   "hammond-la": {
     locationPageTitle: "Container Offices in Hammond, LA | Tangipahoa Delivery",
     locationMetaDescription:
-      "Container offices for Tangipahoa Parish jobsites in Hammond, LA—20′ and 40′ builds from Covington via I-12 and I-55. Ground-level delivery. Call (985) 251-2316.",
+      `Container offices for Tangipahoa Parish jobsites in Hammond, LA—20′ and 40′ builds from Covington via I-12 and I-55. Ground-level delivery. Call ${PHONE_DISPLAY}.`,
     heroHeadline: "Container Offices for Hammond, LA Distribution and Dirt-Work Sites",
     heroSub:
       "Ground-level container offices for Tangipahoa Parish industrial yards—twenty-foot standard height or forty-foot high cube builds from Covington.",
@@ -253,7 +255,7 @@ export const TIER1_LOCATION_CONTENT: Record<
       {
         question: "How soon can a Hammond-bound office ship?",
         answer:
-          "In-stock finished units are ready to ship. Custom and build-to-order offices typically take four to six weeks, often sooner depending on inventory and materials.",
+          LEAD_TIME_ANSWER,
       },
       {
         question: "Do you offer payment plans on Hammond container office purchases?",
@@ -263,14 +265,14 @@ export const TIER1_LOCATION_CONTENT: Record<
       {
         question: "Can Hammond crews rent instead of buy?",
         answer:
-          "Shorter Louisiana jobs can use Big Rentals container offices—visit our rentals page or call (985) 251-2316 to discuss timing.",
+          `Shorter Louisiana jobs can use Big Rentals container offices—visit our rentals page or call ${PHONE_DISPLAY} to discuss timing.`,
       },
     ],
   },
   "new-orleans-la": {
     locationPageTitle: "Container Offices for Sale in New Orleans, LA | SCS",
     locationMetaDescription:
-      "New Orleans, LA container offices for tight lots and theft-prone sites—ground-level steel from Covington. Plaquemines deliveries on Projects. (985) 251-2316.",
+      `New Orleans, LA container offices for tight lots and theft-prone sites—ground-level steel from Covington. Plaquemines deliveries on Projects. ${PHONE_DISPLAY}.`,
     heroHeadline: "Container Offices for New Orleans, LA Urban and Industrial Jobsites",
     heroSub:
       "Ground-level steel container offices for tight Orleans Parish lots, port-adjacent yards, and infill where trailer ramps waste sidewalk space.",
@@ -314,14 +316,14 @@ export const TIER1_LOCATION_CONTENT: Record<
       {
         question: "Do you rent container offices inside New Orleans city limits?",
         answer:
-          "Louisiana rentals for shorter mobilizations run through Big Rentals—see our rentals page. Call (985) 251-2316 for timing questions.",
+          `Louisiana rentals for shorter mobilizations run through Big Rentals—see our rentals page. Call ${PHONE_DISPLAY} for timing questions.`,
       },
     ],
   },
   "baton-rouge-la": {
     locationPageTitle: "Container Offices for Sale in Baton Rouge, LA | SCS",
     locationMetaDescription:
-      "Baton Rouge, LA container offices for plant and industrial jobsites—built in Covington with climate storage options and turnaround resources. (985) 251-2316.",
+      `Baton Rouge, LA container offices for plant and industrial jobsites—built in Covington with climate storage options and turnaround resources. ${PHONE_DISPLAY}.`,
     heroHeadline: "Container Offices for Baton Rouge, LA Plant and Industrial Jobsites",
     heroSub:
       "Lockable ground-level container offices for Capital Region turnarounds, river corridor construction, and commercial yards along I-10 and Airline Highway.",
@@ -360,7 +362,7 @@ export const TIER1_LOCATION_CONTENT: Record<
       {
         question: "What lead time should Capital Region buyers expect?",
         answer:
-          "In-stock finished units are ready to ship. Custom and build-to-order offices typically take four to six weeks, often sooner depending on inventory and materials.",
+          LEAD_TIME_ANSWER,
       },
       {
         question: "Is financing offered on Baton Rouge container office purchases?",
@@ -370,14 +372,14 @@ export const TIER1_LOCATION_CONTENT: Record<
       {
         question: "How do rentals work for East Baton Rouge industrial schedules?",
         answer:
-          "Louisiana rentals for shorter jobs are available through Big Rentals on our rentals page. Call (985) 251-2316 to discuss timing.",
+          `Louisiana rentals for shorter jobs are available through Big Rentals on our rentals page. Call ${PHONE_DISPLAY} to discuss timing.`,
       },
     ],
   },
   "houma-la": {
     locationPageTitle: "Container Offices in Houma, LA | Delivered in Terrebonne",
     locationMetaDescription:
-      "Documented 40′ container office deliveries in Houma, LA for Terrebonne maritime yards—tilt-bed, HVAC, and security. View project photos. (985) 251-2316.",
+      `Documented 40′ container office deliveries in Houma, LA for Terrebonne maritime yards—tilt-bed, HVAC, and security. View project photos. ${PHONE_DISPLAY}.`,
     heroHeadline: "Container Offices Delivered on Terrebonne Parish Maritime Yards",
     heroSub:
       "Ground-level container offices for Houma offshore supply, fabrication, and canal-side logistics—with delivery photos and build details from real Terrebonne placements.",
@@ -419,7 +421,7 @@ export const TIER1_LOCATION_CONTENT: Record<
       {
         question: "What lead time applies to Houma-bound custom offices?",
         answer:
-          "In-stock units ship when available. Custom and build-to-order builds typically take four to six weeks, often sooner depending on inventory and materials.",
+          LEAD_TIME_ANSWER,
       },
       {
         question: "Are financing or payment plans available for Houma purchases?",
@@ -431,7 +433,7 @@ export const TIER1_LOCATION_CONTENT: Record<
   "cameron-la": {
     locationPageTitle: "Container Offices & Climate Storage in Cameron, LA",
     locationMetaDescription:
-      "Container offices and climate-controlled storage delivered to Cameron Parish, LA LNG and coastal sites—long-term Big Rentals quoted by distance. (985) 251-2316.",
+      `Container offices and climate-controlled storage delivered to Cameron Parish, LA LNG and coastal sites—long-term Big Rentals quoted by distance. ${PHONE_DISPLAY}.`,
     heroHeadline: "Container Offices and Climate Storage for Cameron Parish, LA Sites",
     heroSub:
       "Finished container offices and climate-controlled storage builds for coastal industrial work—with a documented climate storage delivery to an LNG project site in Cameron Parish.",
@@ -453,7 +455,7 @@ export const TIER1_LOCATION_CONTENT: Record<
     localClimateSpecs:
       "Our climate-controlled storage builds include insulated envelopes and HVAC suited to Cameron Parish humidity and Gulf exposure—see the Cameron Parish project gallery for exterior and placement detail, then match shop inventory to your instrument or materials strategy.",
     localShopRentalsParagraph:
-      "Purchase finished offices or climate-controlled storage with published shop pricing—paid in full before delivery. Cameron is far from our Covington yard; long-term rentals through our partner Big Rentals make the most sense here, with delivery quoted by distance. Call (985) 251-2316 for a freight quote.",
+      `Purchase finished offices or climate-controlled storage with published shop pricing—paid in full before delivery. Cameron is far from our Covington yard; long-term rentals through our partner Big Rentals make the most sense here, with delivery quoted by distance. Call ${PHONE_DISPLAY} for a freight quote.`,
     nearbySlugs: ["lake-charles-la", "sulphur-la", "houma-la", "port-fourchon-la"],
     faqs: [
       {
@@ -474,7 +476,7 @@ export const TIER1_LOCATION_CONTENT: Record<
       {
         question: "What lead time applies to Cameron-bound builds?",
         answer:
-          "In-stock units ship when ready. Custom and build-to-order builds typically take four to six weeks, often sooner depending on inventory and materials.",
+          LEAD_TIME_ANSWER,
       },
       {
         question: "Who confirms permits for Cameron Parish placement?",

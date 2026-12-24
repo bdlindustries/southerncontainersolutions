@@ -1,8 +1,8 @@
 import { pageOpenGraph } from "@/lib/pageOpenGraph";
 import type { ProjectCatalogEntry } from "@/lib/projectsCatalog";
+import { PHONE_DISPLAY } from "@/lib/phone";
 
-const BRAND = "Southern Container Solutions";
-const BRAND_SHORT = "Southern Container";
+const BRAND_SHORT = "SCS";
 
 function truncateMeta(text: string, max = 160) {
   if (text.length <= max) return text;
@@ -12,19 +12,7 @@ function truncateMeta(text: string, max = 160) {
 }
 
 export function buildProjectPageTitle(project: ProjectCatalogEntry): string {
-  const full = `${project.h1} | ${BRAND}`;
-  if (full.length <= 60) return full;
-
-  const medium = `${project.h1} | ${BRAND_SHORT}`;
-  if (medium.length <= 60) return medium;
-
-  const maxH1Len = 60 - ` | ${BRAND_SHORT}`.length;
-  const shortH1 =
-    project.h1.length > maxH1Len
-      ? `${project.h1.slice(0, Math.max(20, maxH1Len - 1)).trim()}…`
-      : project.h1;
-  const tight = `${shortH1} | ${BRAND_SHORT}`;
-  return tight.length <= 60 ? tight : `${BRAND_SHORT} project delivery`;
+  return `${project.metaTitle ?? project.h1} | ${BRAND_SHORT}`;
 }
 
 export function buildProjectPageMetadata(project: ProjectCatalogEntry) {
@@ -45,7 +33,7 @@ export function buildProjectsIndexMetadata() {
   const path = "/projects";
   const title = "Container Office Projects & Deliveries | Southern Container";
   const description =
-    "Louisiana container office and climate storage deliveries—Plaquemines LNG and CP2 LNG included—with tilt-bed placement. Built in Covington. (985) 251-2316.";
+    `Louisiana container office and climate storage deliveries—Plaquemines LNG and CP2 LNG included—with tilt-bed placement. Built in Covington. ${PHONE_DISPLAY}.`;
 
   return {
     title,

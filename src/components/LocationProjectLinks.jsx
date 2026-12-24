@@ -7,17 +7,17 @@ export default function LocationProjectLinks({ slug }) {
   if (!block?.links?.length) return null;
 
   return (
-    <section className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8 md:p-10">
-      <h2 className="text-xl font-black text-slate-950 mb-3">Project write-ups</h2>
+    <section className="bg-white rounded border border-edge p-8 md:p-10">
+      <h2 className="text-xl font-extrabold text-ink mb-3">Project write-ups</h2>
       {block.intro ? (
-        <p className="text-slate-700 mb-3 font-medium">{block.intro}</p>
+        <p className="text-ink mb-3 font-medium">{block.intro}</p>
       ) : null}
       <ul className="space-y-2">
         {block.links.map((link) => (
           <li key={link.href}>
             <Link
               href={link.href}
-              className="font-bold text-amber-700 hover:text-amber-800 underline"
+              className="font-bold text-accent hover:text-accent underline"
             >
               {link.label}
             </Link>

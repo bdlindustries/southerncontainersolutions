@@ -19,18 +19,18 @@ export const metadata = {
 
 export default function GalleryPage() {
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="bg-slate-950 py-16 md:py-20 border-b-4 border-amber-500">
+    <div className="min-h-screen bg-bone">
+      <header className="bg-concrete py-16 md:py-20 border-b-4 border-accent">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
-          <h1 className="text-4xl md:text-5xl font-black text-white leading-tight mb-4">
+          <h1 className="text-4xl md:text-5xl font-extrabold text-ink leading-tight mb-4">
             Build &amp; Delivery Gallery
           </h1>
-          <p className="text-lg text-slate-300 max-w-2xl leading-relaxed">
+          <p className="text-lg text-subtle max-w-2xl leading-relaxed">
             Real jobsite photos from finished office and climate storage units we have built and
             delivered.{" "}
             <Link
               href="/projects"
-              className="text-amber-400 font-bold underline hover:text-amber-300"
+              className="text-accent font-bold underline hover:text-accent"
             >
               Read the project write-ups →
             </Link>
@@ -43,9 +43,9 @@ export default function GalleryPage() {
           {GALLERY_IMAGES.map((image) => (
             <figure
               key={image.src}
-              className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm"
+              className="bg-white rounded border border-edge overflow-hidden"
             >
-              <div className="relative w-full h-56 bg-slate-100">
+              <div className="relative w-full h-56 bg-concrete">
                 <ScsImage
                   src={image.src}
                   alt={image.alt}
@@ -55,11 +55,11 @@ export default function GalleryPage() {
                 />
               </div>
               {image.caption ? (
-                <figcaption className="px-4 py-3 text-sm font-medium text-slate-600 border-t border-slate-100">
+                <figcaption className="px-4 py-3 text-sm font-medium text-subtle border-t border-edge">
                   {image.projectSlug ? (
                     <Link
                       href={`/projects/${image.projectSlug}`}
-                      className="hover:text-amber-700 underline decoration-amber-500/50"
+                      className="hover:text-accent underline decoration-accent/50"
                     >
                       {image.caption}
                     </Link>

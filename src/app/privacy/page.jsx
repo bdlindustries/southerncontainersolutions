@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { pageOpenGraph } from "@/lib/pageOpenGraph";
+import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/phone";
 
 export const metadata = {
   title: "Privacy Policy | Southern Container Solutions",
@@ -13,18 +14,19 @@ export const metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-bone">
       <LegalHeader title="Privacy Policy" />
 
-      <article className="max-w-3xl mx-auto px-4 md:px-8 py-12 md:py-16 prose prose-slate prose-headings:font-black">
-        <p className="lead text-slate-600">
+      <article className="max-w-3xl mx-auto px-4 md:px-8 py-12 md:py-16 prose">
+        <p className="lead text-subtle">
           Southern Container Solutions (&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) operates southerncontainersolutions.com. This policy
           explains what we collect when you use our site or submit a quote or contact form, and how we use that information.
         </p>
 
         <h2>Information we collect</h2>
         <p>
-          When you submit a form on our website, we may collect your email address, delivery address or ZIP code, product
+          When you submit a form on our website, we may collect your name, email address, phone number, company name,
+          delivery address or ZIP code, product
           interest, project details you provide in a message field, and whether the site is commercial or residential. We
           also collect standard server and analytics data (such as pages visited and referring URLs) through cookies and
           similar technologies used for site performance and advertising measurement.
@@ -61,12 +63,12 @@ export default function PrivacyPage() {
         <h2>Contact</h2>
         <p>
           Questions about this policy:{" "}
-          <a href="mailto:info@southerncontainersolutions.com">info@southerncontainersolutions.com</a> or{" "}
-          <a href="tel:985-251-2316">(985) 251-2316</a>. See also our{" "}
+          <a href="mailto:info@southerncontainersolutions.com">info<wbr />@southerncontainersolutions.com</a> or{" "}
+          <a href={PHONE_TEL}>{PHONE_DISPLAY}</a>. See also our{" "}
           <Link href="/terms">Terms of Use</Link>.
         </p>
 
-        <p className="text-sm text-slate-500">Last updated: November 16, 2025</p>
+        <p className="text-sm text-subtle">Last updated: December 20, 2026</p>
       </article>
     </div>
   );
@@ -74,9 +76,9 @@ export default function PrivacyPage() {
 
 function LegalHeader({ title }) {
   return (
-    <header className="bg-slate-950 py-14 border-b-4 border-amber-500">
+    <header className="bg-concrete py-14 border-b-4 border-accent">
       <div className="max-w-3xl mx-auto px-4 md:px-8">
-        <h1 className="text-3xl md:text-4xl font-black text-white">{title}</h1>
+        <h1 className="text-3xl md:text-4xl font-extrabold text-ink">{title}</h1>
       </div>
     </header>
   );

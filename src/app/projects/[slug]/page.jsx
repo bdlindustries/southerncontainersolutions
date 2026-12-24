@@ -39,7 +39,7 @@ export default async function ProjectPage({ params }) {
   const article = buildProjectArticleJsonLd(project, images);
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-bone">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }}
@@ -49,10 +49,10 @@ export default async function ProjectPage({ params }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(article) }}
       />
 
-      <header className="bg-slate-950 py-16 md:py-20 border-b-4 border-amber-500">
+      <header className="bg-concrete py-16 md:py-20 border-b-4 border-accent">
         <div className="max-w-4xl mx-auto px-4 md:px-8">
-          <p className="text-xs font-bold uppercase tracking-widest text-amber-500 mb-4">Project</p>
-          <h1 className="text-3xl md:text-4xl font-black text-white leading-tight">{project.h1}</h1>
+          <p className="text-xs font-bold uppercase tracking-widest text-accent mb-4">Project</p>
+          <h1 className="text-3xl md:text-4xl font-extrabold text-ink leading-tight">{project.h1}</h1>
         </div>
       </header>
 
