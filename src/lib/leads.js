@@ -13,19 +13,23 @@ export const LEAD_SUCCESS_MESSAGE =
 
 export const LEAD_ERROR_MESSAGE = `Something went wrong sending your request. Please call us at ${PHONE_DISPLAY} or email info@southerncontainersolutions.com.`;
 
+const SUBJECT_MAX_LENGTH = 120;
+
 /**
- * Form-encoded (not JSON) so the request needs no CORS preflight,
- * which keepalive fetches can't always send.
+ * Subject line for lead emails: "New lead: <form type> - <name or email> - <product>".
+ * Must differ between leads; the inbox drops repeats that share a subject.
  */
+export function buildLeadSubject(formType, { name, email, product } = {}) {
+  const who = name?.trim() || email?.trim();
+  const subject = [`New lead: ${formType}`, who, product?.trim()].filter(Boolean).join(' - ');
+  return subject.length > SUBJECT_MAX_LENGTH ? `${subject.slice(0, SUBJECT_MAX_LENGTH - 3)}...` : subject;
+}
+
 async function postFormSubmit(recipient, payload) {
-  const body = new URLSearchParams();
-  for (const [key, value] of Object.entries({ _captcha: 'false', ...payload })) {
-    if (value != null) body.append(key, String(value));
-  }
   const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(recipient)}`, {
     method: 'POST',
-    headers: { Accept: 'application/json' },
-    body,
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ _captcha: false, ...payload }),
     keepalive: true,
   });
   if (!res.ok) {
@@ -83,6 +87,7 @@ export async function sendSiteLeadEmail(subject, fields) {
   const emailOk = await postFormSubmit(SITE_LEADS_EMAIL, {
     _subject: subject,
     _template: 'table',
+    ...(fields.email ? { _replyto: fields.email } : {}),
     ...fields,
   }).catch((err) => {
     console.error('Lead email failed:', err);

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AlertTriangle, CheckCircle2 } from "lucide-react";
-import { LEAD_ERROR_MESSAGE, LEAD_SUCCESS_MESSAGE, submitLead } from "@/lib/leads";
+import { LEAD_ERROR_MESSAGE, LEAD_SUCCESS_MESSAGE, buildLeadSubject, submitLead } from "@/lib/leads";
 import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/phone";
 import { SHOP_PRODUCT_FORM_OPTIONS } from "@/lib/productSpecs";
 
@@ -22,7 +22,11 @@ export default function DeliveryQuoteForm() {
         company: formData.company.trim(),
         formType: 'delivery-quote',
       },
-      subject: 'Southern Container Solutions - Delivery quote',
+      subject: buildLeadSubject('Delivery quote', {
+        name: formData.name,
+        email: formData.email,
+        product: SHOP_PRODUCT_FORM_OPTIONS.find((opt) => opt.value === formData.product)?.label,
+      }),
       emailFields: {
         formType: 'delivery-quote',
         name: formData.name.trim(),

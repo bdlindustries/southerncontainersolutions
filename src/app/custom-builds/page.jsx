@@ -2,9 +2,11 @@
 import { useState } from "react";
 import Link from "next/link";
 import { AlertTriangle, CheckCircle2, BookOpen, ArrowRight } from "lucide-react";
-import { LEAD_ERROR_MESSAGE, LEAD_SUCCESS_MESSAGE, submitLead } from "@/lib/leads";
+import { LEAD_ERROR_MESSAGE, LEAD_SUCCESS_MESSAGE, buildLeadSubject, submitLead } from "@/lib/leads";
 import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/phone";
 import ScsImage from "@/components/ScsImage";
+
+const SIZE_SUBJECT_LABELS = { "20ft": "20' Container", "40ft": "40' Container" };
 
 export default function CustomBuildsPage() {
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', details: '', size: '20ft' });
@@ -16,7 +18,11 @@ export default function CustomBuildsPage() {
     setStatus('submitting');
     const ok = await submitLead({
       lead: { ...formData, formType: 'custom-build-quote' },
-      subject: 'Southern Container Solutions - Custom build quote',
+      subject: buildLeadSubject('Custom build', {
+        name: formData.name,
+        email: formData.email,
+        product: SIZE_SUBJECT_LABELS[formData.size],
+      }),
       emailFields: {
         formType: 'custom-build-quote',
         name: formData.name.trim(),

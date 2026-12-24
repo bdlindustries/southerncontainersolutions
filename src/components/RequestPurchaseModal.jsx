@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AlertTriangle, FileText, X } from "lucide-react";
-import { LEAD_ERROR_MESSAGE, submitLead } from "@/lib/leads";
+import { LEAD_ERROR_MESSAGE, buildLeadSubject, submitLead } from "@/lib/leads";
 
 const SITE_CONDITIONS = [
   "Hard Gravel/Concrete",
@@ -69,7 +69,11 @@ export default function RequestPurchaseModal({ open, onClose, onSuccess, product
 
     const ok = await submitLead({
       lead: { ...formData, formType: "purchase-request" },
-      subject: "Southern Container Solutions - Purchase request",
+      subject: buildLeadSubject("Purchase request", {
+        name: formData.name,
+        email: formData.email,
+        product: formData.productTitle,
+      }),
       emailFields: {
         formType: "purchase-request",
         name: formData.name,
