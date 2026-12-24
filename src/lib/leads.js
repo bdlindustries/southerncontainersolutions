@@ -2,7 +2,8 @@ import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { PHONE_DISPLAY } from '@/lib/phone';
 
-const SITE_LEADS_EMAIL = process.env.NEXT_PUBLIC_LEADS_EMAIL || 'admin@southerncontainersolutions.com';
+// FormSubmit alias for admin@southerncontainersolutions.com (keeps the address out of page source).
+const SITE_LEADS_EMAIL = process.env.NEXT_PUBLIC_LEADS_EMAIL || '46534883ed966760ff09726b3387e24e';
 
 const SAVE_TIMEOUT_MS = 8000;
 const EMAIL_FALLBACK_TIMEOUT_MS = 20000;
