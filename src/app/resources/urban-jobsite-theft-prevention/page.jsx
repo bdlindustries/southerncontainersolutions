@@ -5,7 +5,7 @@ import { pageOpenGraph } from '@/lib/pageOpenGraph';
 import ResourceOfficeCrossLink from '@/components/ResourceOfficeCrossLink';
 
 export const metadata = {
-  title: 'Urban Jobsite Theft Prevention: Secure Container Offices | Southern Container Solutions',
+  title: 'Urban Jobsite Theft Prevention: Container Offices | SCS',
   description: 'How ground level steel container offices prevent jobsite theft on urban infill projects and zero lot line commercial builds in New Orleans, Houston, and Baton Rouge.',
   alternates: {
     canonical: '/resources/urban-jobsite-theft-prevention',

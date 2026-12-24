@@ -149,8 +149,10 @@ export default function RequestPurchaseModal({ open, onClose, onSuccess, product
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className={labelCls}>First &amp; Last Name *</label>
+              <label htmlFor="rp-name" className={labelCls}>First &amp; Last Name *</label>
               <input
+                id="rp-name"
+                name="name"
                 required
                 type="text"
                 autoComplete="name"
@@ -161,8 +163,10 @@ export default function RequestPurchaseModal({ open, onClose, onSuccess, product
             </div>
 
             <div>
-              <label className={labelCls}>Company Name</label>
+              <label htmlFor="rp-company" className={labelCls}>Company Name</label>
               <input
+                id="rp-company"
+                name="organization"
                 type="text"
                 autoComplete="organization"
                 className={inputCls}
@@ -173,8 +177,10 @@ export default function RequestPurchaseModal({ open, onClose, onSuccess, product
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label className={labelCls}>Email Address *</label>
+                <label htmlFor="rp-email" className={labelCls}>Email Address *</label>
                 <input
+                  id="rp-email"
+                  name="email"
                   required
                   type="email"
                   autoComplete="email"
@@ -184,8 +190,10 @@ export default function RequestPurchaseModal({ open, onClose, onSuccess, product
                 />
               </div>
               <div>
-                <label className={labelCls}>Phone Number *</label>
+                <label htmlFor="rp-phone" className={labelCls}>Phone Number *</label>
                 <input
+                  id="rp-phone"
+                  name="tel"
                   required
                   type="tel"
                   autoComplete="tel"
@@ -197,8 +205,10 @@ export default function RequestPurchaseModal({ open, onClose, onSuccess, product
             </div>
 
             <div>
-              <label className={labelCls}>Delivery ZIP Code *</label>
+              <label htmlFor="rp-zip" className={labelCls}>Delivery ZIP Code *</label>
               <input
+                id="rp-zip"
+                name="postal-code"
                 required
                 type="text"
                 inputMode="numeric"
@@ -210,8 +220,10 @@ export default function RequestPurchaseModal({ open, onClose, onSuccess, product
             </div>
 
             <div>
-              <label className={labelCls}>Site Conditions *</label>
+              <label htmlFor="rp-site" className={labelCls}>Site Conditions *</label>
               <select
+                id="rp-site"
+                name="siteConditions"
                 required
                 className={inputCls}
                 value={form.siteConditions}

@@ -9,7 +9,7 @@ import { isOfficeCatalogProduct, officeProductsForPage } from "@/lib/officeProdu
 import { climateStorageForPage, isClimateStorageProduct } from "@/lib/climateStorageProducts";
 import { PHONE_DISPLAY } from "@/lib/phone";
 
-const SHOP_TITLE = "Container Office & Climate Storage Prices | Southern Container Solutions";
+const SHOP_TITLE = "Container Office & Climate Storage Prices | SCS";
 const SHOP_DESCRIPTION =
   `Published prices on 20' and 40' container offices, office/storage combo, and climate storage—built in Covington, LA. Freight quoted by distance. ${PHONE_DISPLAY}.`;
 

@@ -2,7 +2,7 @@ import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { PHONE_DISPLAY } from '@/lib/phone';
 
-const SITE_LEADS_EMAIL = process.env.NEXT_PUBLIC_LEADS_EMAIL || 'bdlindustriesllc@gmail.com';
+const SITE_LEADS_EMAIL = process.env.NEXT_PUBLIC_LEADS_EMAIL || 'admin@southerncontainersolutions.com';
 
 const SAVE_TIMEOUT_MS = 8000;
 const EMAIL_FALLBACK_TIMEOUT_MS = 20000;

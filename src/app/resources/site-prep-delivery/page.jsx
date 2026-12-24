@@ -90,7 +90,7 @@ export default function SitePrepArticle() {
 
           <h3>Local Delivery Terrain Considerations</h3>
           <p>
-            Every region presents unique logistical challenges. For tight, zero-lot-line urban builds in <Link href="/service-areas/metairie-la">Metairie</Link>, our ground-level containers bypass the need for sprawling trailer ramps. If you are setting up on the soft, unpaved clay of the Northshore in <Link href="/service-areas/covington-la">Covington</Link> or managing heavy civil dirt-work in <Link href="/service-areas/shreveport-la">Shreveport</Link>, our tilt-bed delivery ensures your office is dropped perfectly without sinking into the mud. We also run heavy transport directly to Golden Triangle staging sites like <Link href="/service-areas/beaumont-tx">Beaumont</Link>.
+            Every region presents unique logistical challenges. For tight, zero-lot-line urban builds in <Link href="/locations/metairie-la">Metairie</Link>, our ground-level containers bypass the need for sprawling trailer ramps. If you are setting up on the soft, unpaved clay of the Northshore in <Link href="/locations/covington-la">Covington</Link> or managing heavy civil dirt-work in <Link href="/locations/shreveport-la">Shreveport</Link>, our tilt-bed delivery ensures your office is dropped perfectly without sinking into the mud. We also run heavy transport directly to Golden Triangle staging sites like <Link href="/locations/beaumont-tx">Beaumont</Link>.
           </p>
 
           <hr className="my-12 border-edge" />

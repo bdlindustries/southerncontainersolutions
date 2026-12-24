@@ -5,7 +5,7 @@ import { pageOpenGraph } from '@/lib/pageOpenGraph';
 import ResourceOfficeCrossLink from '@/components/ResourceOfficeCrossLink';
 
 export const metadata = {
-  title: 'Mega Project Jobsite Offices: Container Specs for Data Centers & Industrial Sites',
+  title: 'Mega Project Jobsite Offices: Container Specs | SCS',
   description: 'Why mega projects in Texas and Louisiana are replacing modular trailers with secure, climate controlled shipping container command centers.',
   alternates: {
     canonical: '/resources/industrial-jobsite-offices',

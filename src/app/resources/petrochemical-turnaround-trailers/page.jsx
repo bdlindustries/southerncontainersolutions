@@ -5,7 +5,7 @@ import { pageOpenGraph } from '@/lib/pageOpenGraph';
 import ResourceOfficeCrossLink from '@/components/ResourceOfficeCrossLink';
 
 export const metadata = {
-  title: 'Petrochemical Turnaround Trailers vs Ground Level Container Offices | Southern Container Solutions',
+  title: 'Petrochemical Turnaround Trailers vs Container Offices | SCS',
   description: 'Why standard mobile trailers fail during Gulf Coast refinery turnarounds and how ground level steel container offices solve staging, power, and safety challenges.',
   alternates: {
     canonical: '/resources/petrochemical-turnaround-trailers',

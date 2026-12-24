@@ -5,7 +5,7 @@ import { pageOpenGraph } from '@/lib/pageOpenGraph';
 import ResourceOfficeCrossLink from '@/components/ResourceOfficeCrossLink';
 
 export const metadata = {
-  title: 'Stop Shipping Container Condensation: The Only Insulation Method That Works in the South',
+  title: 'Shipping Container Condensation Fix for the South | SCS',
   description: 'Learn why shipping containers sweat, why fiberglass insulation fails in metal buildings, and how to permanently stop container condensation.',
   alternates: {
     canonical: '/resources/container-condensation',
@@ -99,7 +99,7 @@ export default function ContainerCondensationArticle() {
 
           <h3>Deploying in High-Humidity Gulf Coast Markets</h3>
           <p>
-            Standard fiberglass insulation fails fastest in heavy coastal and river moisture. If you are staging a project in <Link href="/service-areas/new-orleans-la">New Orleans</Link>, navigating the riverfront humidity of <Link href="/service-areas/baton-rouge-la">Baton Rouge</Link>, or managing a ship channel project in <Link href="/service-areas/houston-tx">Houston</Link>, our closed-cell spray foam is the only way to protect your IT gear. We also supply coastal operators down to <Link href="/service-areas/corpus-christi-tx">Corpus Christi</Link> with turnkey, moisture-proof office solutions.
+            Standard fiberglass insulation fails fastest in heavy coastal and river moisture. If you are staging a project in <Link href="/locations/new-orleans-la">New Orleans</Link>, navigating the riverfront humidity of <Link href="/locations/baton-rouge-la">Baton Rouge</Link>, or managing a ship channel project in <Link href="/locations/houston-tx">Houston</Link>, our closed-cell spray foam is the only way to protect your IT gear. We also supply coastal operators down to <Link href="/locations/corpus-christi-tx">Corpus Christi</Link> with turnkey, moisture-proof office solutions.
           </p>
 
           <hr className="my-12 border-edge" />

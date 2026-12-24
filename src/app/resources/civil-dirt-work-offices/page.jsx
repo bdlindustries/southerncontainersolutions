@@ -5,7 +5,7 @@ import { pageOpenGraph } from '@/lib/pageOpenGraph';
 import ResourceOfficeCrossLink from '@/components/ResourceOfficeCrossLink';
 
 export const metadata = {
-  title: 'Civil Dirt Work Offices: Container Specs for Unpaved Jobsites | Southern Container Solutions',
+  title: 'Civil Dirt Work Offices: Container Specs | SCS',
   description: 'How moisture resistant PVC interiors and closed cell spray foam make container offices the best choice for heavy civil, distribution, and unpaved construction sites.',
   alternates: {
     canonical: '/resources/civil-dirt-work-offices',

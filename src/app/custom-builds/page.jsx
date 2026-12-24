@@ -90,29 +90,29 @@ export default function CustomBuildsPage() {
               )}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-xs font-bold text-subtle uppercase tracking-wider mb-2">Full Name</label>
-                  <input required type="text" className="w-full bg-white border border-line rounded p-4 text-ink outline-none focus:border-rust focus:ring-2 focus:ring-rust" onChange={e => setFormData({...formData, name: e.target.value})} />
+                  <label htmlFor="cb-name" className="block text-xs font-bold text-subtle uppercase tracking-wider mb-2">Full Name</label>
+                  <input id="cb-name" name="name" autoComplete="name" required type="text" className="w-full bg-white border border-line rounded p-4 text-ink outline-none focus:border-rust focus:ring-2 focus:ring-rust" onChange={e => setFormData({...formData, name: e.target.value})} />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-subtle uppercase tracking-wider mb-2">Phone</label>
-                  <input required type="tel" className="w-full bg-white border border-line rounded p-4 text-ink outline-none focus:border-rust focus:ring-2 focus:ring-rust" onChange={e => setFormData({...formData, phone: e.target.value})} />
+                  <label htmlFor="cb-phone" className="block text-xs font-bold text-subtle uppercase tracking-wider mb-2">Phone</label>
+                  <input id="cb-phone" name="phone" autoComplete="tel" required type="tel" className="w-full bg-white border border-line rounded p-4 text-ink outline-none focus:border-rust focus:ring-2 focus:ring-rust" onChange={e => setFormData({...formData, phone: e.target.value})} />
                 </div>
               </div>
               <div>
-                <label className="block text-xs font-bold text-subtle uppercase tracking-wider mb-2">Email</label>
-                <input required type="email" className="w-full bg-white border border-line rounded p-4 text-ink outline-none focus:border-rust focus:ring-2 focus:ring-rust" onChange={e => setFormData({...formData, email: e.target.value})} />
+                <label htmlFor="cb-email" className="block text-xs font-bold text-subtle uppercase tracking-wider mb-2">Email</label>
+                <input id="cb-email" name="email" autoComplete="email" required type="email" className="w-full bg-white border border-line rounded p-4 text-ink outline-none focus:border-rust focus:ring-2 focus:ring-rust" onChange={e => setFormData({...formData, email: e.target.value})} />
               </div>
               <div>
-                <label className="block text-xs font-bold text-subtle uppercase tracking-wider mb-2">Container Size</label>
-                <select className="w-full bg-white border border-line rounded p-4 text-ink outline-none focus:border-rust focus:ring-2 focus:ring-rust" onChange={e => setFormData({...formData, size: e.target.value})}>
+                <label htmlFor="cb-size" className="block text-xs font-bold text-subtle uppercase tracking-wider mb-2">Container Size</label>
+                <select id="cb-size" name="size" className="w-full bg-white border border-line rounded p-4 text-ink outline-none focus:border-rust focus:ring-2 focus:ring-rust" onChange={e => setFormData({...formData, size: e.target.value})}>
                   <option value="20ft">20-Foot Container</option>
                   <option value="40ft">40-Foot Container</option>
                   <option value="unsure">Not Sure Yet</option>
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-bold text-subtle uppercase tracking-wider mb-2">Project Details</label>
-                <textarea required rows={4} className="w-full bg-white border border-line rounded p-4 text-ink outline-none focus:border-rust focus:ring-2 focus:ring-rust" onChange={e => setFormData({...formData, details: e.target.value})}></textarea>
+                <label htmlFor="cb-details" className="block text-xs font-bold text-subtle uppercase tracking-wider mb-2">Project Details</label>
+                <textarea id="cb-details" name="details" required rows={4} className="w-full bg-white border border-line rounded p-4 text-ink outline-none focus:border-rust focus:ring-2 focus:ring-rust" onChange={e => setFormData({...formData, details: e.target.value})}></textarea>
               </div>
               <button disabled={status === 'submitting'} className="btn-primary w-full py-4 text-lg transition-colors flex justify-center items-center">
                 {status === 'submitting' ? 'Submitting...' : 'Submit Specs'}

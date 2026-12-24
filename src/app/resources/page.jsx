@@ -4,7 +4,7 @@ import { pageOpenGraph } from '@/lib/pageOpenGraph';
 import { PackageOpen, ArrowRight, Droplets, Map, ShieldCheck, HardHat, Lock, Shovel, DollarSign, Scale, Ruler } from 'lucide-react';
 
 export const metadata = {
-  title: 'Shipping Container Resources & Guides | Southern Container Solutions',
+  title: 'Shipping Container Resources & Guides | SCS',
   description: 'Expert guides on shipping container offices, custom builds, delivery requirements, and insulation in the Gulf South.',
   alternates: {
     canonical: '/resources',
