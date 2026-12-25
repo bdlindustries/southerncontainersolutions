@@ -15,6 +15,7 @@ import {
 import { ref, uploadBytesResumable, getDownloadURL } from "firebase/storage";
 import { db, auth, storage, DELIVERY_PAGE_SETTINGS_ID } from "@/lib/firebase";
 import { listingImageUrls } from "@/lib/data";
+import { LISTING_CATEGORIES, listingCategory } from "@/lib/listingCategory";
 import { getYoutubeEmbedUrl, getYoutubeVideoId } from "@/lib/youtube";
 
 function coerceImageList(raw) {
@@ -210,6 +211,7 @@ const AdminItemForm = ({ item, onSave, onCancel }) => {
     description: item?.description || '',
     features: Array.isArray(item?.features) ? item.features.join('\n') : '',
     availability: item?.availability || 'In Stock - Ready to Ship',
+    category: listingCategory(item),
     images: initialImages(),
     order: item?.order ?? 99,
     youtubeUrl: item?.youtubeUrl || item?.videoUrl || '',
@@ -276,6 +278,7 @@ const AdminItemForm = ({ item, onSave, onCancel }) => {
       description: form.description.trim(),
       features: form.features.split('\n').map(x => x.trim()).filter(Boolean),
       availability: form.availability.trim(),
+      category: form.category,
       images: imgs,
       image: imgs[0] || '',
       order: parseInt(form.order, 10) || 0,
@@ -330,6 +333,20 @@ const AdminItemForm = ({ item, onSave, onCancel }) => {
             />
             <span className="text-sm font-bold text-ink">Feature on homepage</span>
           </label>
+        </div>
+        <div>
+          <label htmlFor="listing-category" className={labelCls}>Category</label>
+          <select
+            id="listing-category"
+            className={inputCls}
+            value={form.category}
+            onChange={e => setForm(f => ({...f, category: e.target.value}))}
+          >
+            {LISTING_CATEGORIES.map((category) => (
+              <option key={category} value={category}>{category}</option>
+            ))}
+          </select>
+          <p className="text-xs text-subtle mt-1">Shown as the label on the shop page card.</p>
         </div>
         <div className="md:col-span-2">
           <label className={labelCls}>Availability Status</label>

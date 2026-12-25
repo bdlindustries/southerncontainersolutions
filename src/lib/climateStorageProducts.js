@@ -1,4 +1,5 @@
 import { SEED_INVENTORY, listingImageUrls } from "@/lib/data";
+import { CLIMATE_STORAGE_CATEGORY, CONTAINER_OFFICE_CATEGORY } from "@/lib/listingCategory";
 
 export const CLIMATE_STORAGE_PRODUCT_IDS = [
   "scs-20-climate-storage",
@@ -11,6 +12,8 @@ const CLIMATE_SLUGS = new Set(["scs-20-climate-storage", "scs-40-climate-storage
 
 export function isClimateStorageProduct(product) {
   if (!product) return false;
+  if (product.category === CONTAINER_OFFICE_CATEGORY) return false;
+  if (product.category === CLIMATE_STORAGE_CATEGORY) return true;
   if (CLIMATE_STORAGE_PRODUCT_IDS.includes(product.id)) return true;
   const slug = typeof product.slug === "string" ? product.slug.trim() : "";
   return CLIMATE_SLUGS.has(slug) || /climate/i.test(product.title || "");

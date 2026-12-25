@@ -5,8 +5,7 @@ import { pageOpenGraph } from "@/lib/pageOpenGraph";
 import { SHOP_BUYER_GUIDE_PARAGRAPHS } from "@/lib/shopPageContent";
 import { buildShopPageJsonLdGraph } from "@/lib/shopPageJsonLd";
 import InventoryCard from "@/components/InventoryCard";
-import { isOfficeCatalogProduct, officeProductsForPage } from "@/lib/officeProducts";
-import { climateStorageForPage, isClimateStorageProduct } from "@/lib/climateStorageProducts";
+import { listingCategory } from "@/lib/listingCategory";
 import { PHONE_DISPLAY } from "@/lib/phone";
 
 const SHOP_TITLE = "Container Offices & Climate Storage | In-Stock Units";
@@ -31,12 +30,8 @@ export const metadata = {
 };
 
 export default async function ShopPage() {
+  // Every listing saved in /admin, already sorted by its Display Order.
   const inventory = await getLiveInventory();
-  const products = [
-    ...officeProductsForPage(inventory),
-    ...climateStorageForPage(inventory),
-    ...inventory.filter((p) => !isOfficeCatalogProduct(p) && !isClimateStorageProduct(p)),
-  ];
   return (
     <div className="min-h-screen bg-bone">
       <header className="bg-concrete border-b border-edge">
@@ -60,12 +55,12 @@ export default async function ShopPage() {
       <div className="max-w-7xl mx-auto px-4 md:px-8 pt-6 md:pt-8 pb-16 md:pb-20">
         <section aria-label="Inventory" className="mb-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {products.map((product) => (
+            {inventory.map((product) => (
               <InventoryCard
                 key={product.id}
                 product={product}
                 headingLevel={2}
-                category={isClimateStorageProduct(product) ? "Climate Storage" : "Container Office"}
+                category={listingCategory(product)}
               />
             ))}
           </div>
