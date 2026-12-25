@@ -18,6 +18,55 @@
   status = 301
   force = true
 
+# Favicon and legacy root .html pages (mirrored in next.config.mjs)
+[[redirects]]
+  from = "/favicon.ico"
+  to = "/brand/icon.png"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/about.html"
+  to = "/about"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact.html"
+  to = "/contact"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/shop.html"
+  to = "/shop"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/rentals.html"
+  to = "/rentals"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/resources.html"
+  to = "/resources"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/faq.html"
+  to = "/faq"
+  status = 301
+  force = true
+
 # Legacy URLs — force redirect even if a static file exists
 [[redirects]]
   from = "/home"

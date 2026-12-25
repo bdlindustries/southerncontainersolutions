@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { AlertTriangle, ShieldCheck, Truck, Video } from "lucide-react";
 import { getDeliveryPageSettings } from "@/lib/firebase";
 import { getYoutubeEmbedUrl } from "@/lib/youtube";
@@ -23,9 +24,12 @@ export default async function DeliveryPage() {
             </div>
           </div>
           <div className="relative rounded overflow-hidden h-96 border border-edge">
-            <img
+            <Image
               src="/delivery-container-office.png"
-              alt="Modified office container on a flatbed trailer, ready for delivery"
+              alt="40-foot shipping container office with barred windows and a steel door loaded on a delivery trailer"
+              width={682}
+              height={1024}
+              sizes="(min-width: 1024px) 50vw, 100vw"
               className="w-full h-full object-cover object-center"
             />
             <div className="absolute inset-0 to-transparent"></div>

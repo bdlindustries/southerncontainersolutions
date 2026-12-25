@@ -18,6 +18,17 @@ function buildTier3LocationRedirects() {
   return rows;
 }
 
+// Mirrored in netlify.toml.
+const LEGACY_ROOT_HTML_REDIRECTS = [
+  ['/index.html', '/'],
+  ['/about.html', '/about'],
+  ['/contact.html', '/contact'],
+  ['/shop.html', '/shop'],
+  ['/rentals.html', '/rentals'],
+  ['/resources.html', '/resources'],
+  ['/faq.html', '/faq'],
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
@@ -53,9 +64,14 @@ const nextConfig = {
       ...legacyShopRedirects,
       {
         source: '/favicon.ico',
-        destination: '/favicon.svg',
-        permanent: true,
+        destination: '/brand/icon.png',
+        statusCode: 301,
       },
+      ...LEGACY_ROOT_HTML_REDIRECTS.map(([source, destination]) => ({
+        source,
+        destination,
+        statusCode: 301,
+      })),
       // www → apex (non-www), all paths
       {
         source: '/:path*',

@@ -24,10 +24,7 @@ export default function RentalsPage() {
             <ShieldCheck className="w-4 h-4"/> Fleet Managed by Big Rentals
           </div>
           <h1 className="text-4xl md:text-6xl font-extrabold text-ink tracking-tight mb-6 leading-tight">
-            Heavy-Duty{" "}
-            <span>Mobile Offices</span>
-            {" "}&{" "}
-            Portable Buildings
+            Shipping Container Office Rentals
           </h1>
           <p className="text-xl text-subtle font-medium max-w-3xl mx-auto mb-10 leading-relaxed">
             Stop renting flimsy wooden trailers that get broken into. Our Corten steel containerized offices provide vault-like security for commercial jobsites across the South.

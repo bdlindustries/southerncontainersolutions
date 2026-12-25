@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import { ShoppingCart, ChevronRight, CalendarClock, Wrench, ExternalLink, MapPin } from "lucide-react";
 import { GOOGLE_LISTING_URL } from "@/lib/googleListing";
@@ -26,6 +27,15 @@ const DELIVERY_AREAS = [
   { name: "Baton Rouge", href: "/locations/baton-rouge-la" },
   { name: "Houma", href: "/locations/houma-la" },
   { name: "Lake Charles", href: "/locations/lake-charles-la" },
+  { name: "Beaumont", href: "/locations/beaumont-tx" },
+  { name: "Mobile", href: "/locations/mobile-al" },
+];
+
+const STATE_HUBS = [
+  { name: "Texas", href: "/locations/texas" },
+  { name: "Mississippi", href: "/locations/mississippi" },
+  { name: "Alabama", href: "/locations/alabama" },
+  { name: "Florida", href: "/locations/florida" },
 ];
 
 export async function generateMetadata() {
@@ -74,7 +84,7 @@ export default async function HomePage() {
               Finished 20&apos; and 40&apos; offices{startingPrice ? ` from ${startingPrice} + freight` : ""}. In stock and ready to ship.
             </p>
             <p className="text-lg text-subtle mb-8 max-w-2xl leading-relaxed font-medium">
-              Climate-controlled container offices delivered to Gulf Coast jobsites, built for refinery turnarounds, plant expansions, and commercial construction.
+              Shipping container offices for sale, climate-controlled and delivered to Gulf Coast jobsites, built for refinery turnarounds, plant expansions, and commercial construction.
             </p>
             <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 lg:gap-3">
               <Link href="/shop" className="btn-primary px-8 lg:px-6 py-4 text-lg lg:text-base whitespace-nowrap transition-all flex items-center justify-center">
@@ -214,7 +224,16 @@ export default async function HomePage() {
             ))}
           </ul>
           <p className="mt-8 text-subtle font-medium">
-            Delivering across Louisiana, Texas, Mississippi, Alabama, Florida and the continental US.
+            Delivering across Louisiana,{" "}
+            {STATE_HUBS.map((state) => (
+              <Fragment key={state.href}>
+                <Link href={state.href} className="font-bold text-ink underline hover:text-accent transition-colors">
+                  {state.name}
+                </Link>
+                {state.name === "Florida" ? " " : ", "}
+              </Fragment>
+            ))}
+            and the continental US.
           </p>
           <Link
             href="/locations"
